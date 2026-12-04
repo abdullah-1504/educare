@@ -1,0 +1,122 @@
+// =====================================================================================================
+// Login: an evergreen brand panel beside a clean form.
+// =====================================================================================================
+
+body.pagelayout-login {
+    #page {
+        background-color: $edu-paper;
+    }
+
+    #page .login-layout-left {
+        @include edu-deep-surface;
+        background-image:
+            radial-gradient(55% 75% at 100% 0%, rgba($edu-accent, .26), transparent 62%),
+            radial-gradient(45% 70% at 0% 100%, rgba($edu-sage, .22), transparent 60%),
+            linear-gradient(140deg, $edu-brand 0%, #184a43 55%, $edu-brand-deep 100%) !important;
+
+        &::after {
+            content: none !important;  // Its caption describes Boost's photograph, which is not shown.
+        }
+    }
+
+    .login-layout-left-content {
+        background-color: transparent;
+        color: #fff;
+
+        h1, h2, h3, p, li, span, blockquote {
+            color: inherit;
+        }
+
+        p, li {
+            color: $edu-on-brand-muted;
+        }
+
+        a {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        blockquote {
+            border-inline-start-color: $edu-accent;
+        }
+    }
+
+    // EduCare panel copy (templates/core/login_panel.mustache).
+    .edu-login-panel {
+        max-width: 30rem;
+        text-align: start;
+
+        .edu-hero__eyebrow {
+            color: $edu-accent-soft;
+        }
+
+        .edu-login-panel__title {
+            margin: 0 0 $edu-space-4;
+            font-size: unquote("clamp(2.5rem, 1.8rem + 2vw, 3.5rem)");
+            font-weight: 500;
+            line-height: 1.05;
+            letter-spacing: -.025em;
+            color: #fff;
+            font-variation-settings: "SOFT" 50, "WONK" 1;
+        }
+
+        .edu-login-panel__lede {
+            margin-bottom: $edu-space-6;
+            font-size: 1.125rem;
+        }
+
+        .edu-login-panel__points {
+            margin: 0;
+            padding: $edu-space-5 0 0;
+            border-top: 1px solid rgba(255, 255, 255, .16);
+            list-style: none;
+
+            li {
+                display: flex;
+                align-items: center;
+                gap: $edu-space-3;
+                margin-bottom: $edu-space-3;
+                color: #fff;
+                font-weight: $edu-weight-medium;
+
+                // A saffron tick; decorative, so the alternative-text form keeps it out of the spoken text.
+                &::before {
+                    content: "\2713";
+                    content: unquote('"\\2713" / ""');
+                    flex: none;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 1.5rem;
+                    height: 1.5rem;
+                    border-radius: 50%;
+                    background-color: $edu-accent-soft;
+                    color: $edu-brand-deep;
+                    font-size: .8125rem;
+                    font-weight: $edu-weight-bold;
+                }
+            }
+        }
+    }
+
+    .login-container {
+        h1,
+        .login-heading {
+            font-size: $edu-h1;
+            font-weight: 540;
+        }
+
+        .login-logo .navbar-brand,
+        .login-logo {
+            font-family: $edu-font-display;
+        }
+
+        .form-control {
+            min-height: 2.875rem;
+        }
+
+        .btn {
+            min-height: 2.875rem;
+        }
+    }
+}

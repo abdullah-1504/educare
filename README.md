@@ -43,6 +43,14 @@ mdc start             # start it again
 mdc down              # remove the containers and all demo data
 ```
 
+To apply the EduCare theme to a demo that was set up before the theme existed (`setup.sh` does this for new installs):
+
+```sh
+source ./env.sh
+mdc exec -T webserver php /var/www/html/admin/cli/upgrade.php --non-interactive
+mdc exec -T webserver php < scripts/apply-theme.php
+```
+
 If port 8085 is taken, or another copy of the demo runs on the same computer, export a different port and project name first, and keep them set in any shell you use `mdc` from:
 
 ```sh
@@ -58,6 +66,7 @@ export COMPOSE_PROJECT_NAME=educare2 MOODLE_DOCKER_WEB_PORT=127.0.0.1:8086
 | `moodle-docker/` | [moodlehq/moodle-docker](https://github.com/moodlehq/moodle-docker) at `f0583ec` |
 | `data/educare-db.sql.gz` | The demo site's PostgreSQL database |
 | `data/moodledata.tar.gz` | Uploaded files and the French language packs |
+| `moodle/public/theme/educare/` | The EduCare theme: a Boost child theme with its own design system, dashboard and course headers (see its README) |
 | `setup.sh`, `env.sh`, `scripts/` | Setup and environment |
 
 All accounts and data are synthetic. The exported database contains no passwords, sessions, site keys or salts: `setup.sh` sets the password you choose and generates new keys for each install.

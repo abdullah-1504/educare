@@ -1,0 +1,103 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_educare/header_course
+
+    The course home page header: artwork, title, summary, outline and the learner's progress.
+
+    Example context (json):
+    {
+        "contextheader": "<div class=\"page-context-header\"><div class=\"page-header-headings\"><h1 class=\"h2 mb-0\">Course</h1></div></div>",
+        "category": "Category 1",
+        "image": "",
+        "summary": "<p>Course summary</p>",
+        "hasoutline": true,
+        "outline": ["9 sections", "21 activities"],
+        "progress": {"percent": 75, "dash": "75 100", "progresstext": "12 of 16 activities complete",
+            "started": true, "complete": false,
+            "next": {"name": "Lesson 3", "url": "#", "modname": "Page", "iconurl": "", "purpose": "content",
+                "cta": "Continue"} },
+        "headeractions": []
+    }
+}}
+<header id="page-header" class="edu-hero edu-hero--course header-maxwidth d-print-none" data-for="page-heading">
+    {{#hasnavbar}}
+    <div id="page-navbar">{{{navbar}}}</div>
+    {{/hasnavbar}}
+    <div class="edu-course-hero{{#sidecard}} edu-course-hero--progress{{/sidecard}}">
+        <div class="edu-course-hero__art" style="background-image: url('{{{image}}}');" aria-hidden="true"></div>
+        <div class="edu-course-hero__body">
+            {{#category}}<p class="edu-hero__eyebrow">{{{category}}}</p>{{/category}}
+            {{{contextheader}}}
+            {{#summary}}
+            <div class="edu-course-hero__summary">{{{summary}}}</div>
+            {{/summary}}
+            {{#hasoutline}}
+            <ul class="edu-course-hero__outline">
+                {{#rolelabel}}<li class="edu-course-hero__role">{{#str}}yourrole, theme_educare{{/str}}: <strong>{{rolelabel}}</strong></li>{{/rolelabel}}
+                {{#outline}}<li>{{.}}</li>{{/outline}}
+            </ul>
+            {{/hasoutline}}
+        </div>
+        {{#progress}}
+        <section class="edu-course-progress" aria-labelledby="edu-course-progress-title">
+            <h2 class="edu-course-progress__title" id="edu-course-progress-title">{{#str}}yourprogress, theme_educare{{/str}}</h2>
+            <div class="edu-course-progress__summary">
+                <svg class="edu-ring" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+                    <circle class="edu-ring__track" cx="18" cy="18" r="15.9155"></circle>
+                    <circle class="edu-ring__value" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="{{dash}}"></circle>
+                </svg>
+                <p class="edu-course-progress__figures">
+                    <span class="edu-course-progress__percent">{{percent}}%</span>
+                    <span class="edu-course-progress__text">{{progresstext}}</span>
+                </p>
+            </div>
+            {{#next}}
+            <a class="btn btn-primary edu-cta" href="{{url}}">
+                <span class="edu-cta__text">
+                    <span class="edu-cta__label">{{cta}}</span>
+                    <span class="edu-cta__name">{{{name}}}</span>
+                </span>
+                <span class="edu-cta__arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            {{/next}}
+            {{#complete}}
+            <p class="edu-course-progress__done">{{#str}}allcomplete, theme_educare{{/str}}</p>
+            {{/complete}}
+        </section>
+        {{/progress}}
+        {{^progress}}
+        {{#access}}
+        <section class="edu-course-progress edu-course-access" aria-labelledby="edu-course-access-title">
+            <h2 class="edu-course-progress__title" id="edu-course-access-title">{{#str}}youraccess, theme_educare{{/str}}</h2>
+            {{#hascan}}
+            <ul class="edu-access edu-access--can" aria-label="{{#str}}youcan, theme_educare{{/str}}">
+                {{#can}}<li>{{label}}</li>{{/can}}
+            </ul>
+            {{/hascan}}
+            {{#hascannot}}
+            <p class="edu-access__heading">{{#str}}notforrole, theme_educare{{/str}}</p>
+            <ul class="edu-access edu-access--cannot">
+                {{#cannot}}<li>{{label}}</li>{{/cannot}}
+            </ul>
+            {{/hascannot}}
+        </section>
+        {{/access}}
+        {{/progress}}
+    </div>
+    {{> theme_educare/header_actions }}
+</header>

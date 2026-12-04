@@ -1,0 +1,115 @@
+// =====================================================================================================
+// Base: custom properties, typography, links, focus.
+// =====================================================================================================
+
+// Tokens as CSS custom properties, for course authors and for the rules below.
+:root {
+    --edu-paper: #{$edu-paper};
+    --edu-paper-deep: #{$edu-paper-deep};
+    --edu-surface: #{$edu-surface};
+    --edu-ink: #{$edu-ink};
+    --edu-ink-soft: #{$edu-ink-soft};
+    --edu-ink-muted: #{$edu-ink-muted};
+    --edu-line: #{$edu-line};
+    --edu-brand: #{$edu-brand};
+    --edu-brand-strong: #{$edu-brand-strong};
+    --edu-brand-deep: #{$edu-brand-deep};
+    --edu-brand-tint: #{$edu-brand-tint};
+    --edu-accent: #{$edu-accent};
+    --edu-accent-tint: #{$edu-accent-tint};
+    --edu-clay: #{$edu-clay};
+    --edu-clay-tint: #{$edu-clay-tint};
+    --edu-sage: #{$edu-sage};
+    --edu-radius: #{$edu-radius};
+    --edu-radius-lg: #{$edu-radius-lg};
+    --edu-shadow-1: #{$edu-shadow-1};
+    --edu-shadow-2: #{$edu-shadow-2};
+    --edu-font-display: #{$edu-font-display};
+    --edu-focus-color: #{$edu-focus-color};
+}
+
+body {
+    font-feature-settings: "cv11", "ss03";  // Inter: rounder quotes and a calmer reading texture.
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+// Display serif for the three main heading levels; smaller headings stay in Inter for interface clarity.
+h1, h2, h3,
+.h1, .h2, .h3 {
+    font-family: $edu-font-display;
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" 30, "WONK" 0;
+    font-weight: 560;
+    letter-spacing: -.012em;
+    text-wrap: balance;
+}
+
+h4, h5, h6,
+.h4, .h5, .h6 {
+    font-family: $edu-font-sans;
+    font-weight: $edu-weight-semibold;
+    letter-spacing: -.005em;
+}
+
+p, li {
+    text-wrap: pretty;
+}
+
+.text-muted,
+.dimmed_text,
+.form-text {
+    color: $edu-ink-muted !important;  // Bootstrap's own .text-muted is !important; matched, not escalated.
+}
+
+// Saffron is a fill colour; as text on white it would fail contrast.
+.text-warning {
+    color: $edu-warning !important;
+}
+
+.text-danger {
+    color: $edu-danger !important;
+}
+
+.text-success {
+    color: $edu-success !important;
+}
+
+a {
+    text-underline-offset: .2em;
+    text-decoration-thickness: from-font;
+    transition: $edu-transition;
+}
+
+::selection {
+    background-color: $edu-accent-tint;
+    color: $edu-ink;
+}
+
+hr {
+    border-color: $edu-line;
+    opacity: 1;
+}
+
+// One visible focus ring everywhere: 3px evergreen with a 2px gap.
+:is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: $edu-focus-width solid var(--edu-focus-color);
+    outline-offset: $edu-focus-offset;
+}
+
+.btn-icon.icons-collapse-expand:focus-visible {
+    outline-color: var(--edu-focus-color);
+}
+
+// A small uppercase label above headings.
+.edu-eyebrow,
+.edu-hero__eyebrow {
+    margin: 0 0 $edu-space-2;
+    font-family: $edu-font-sans;
+    font-size: $edu-eyebrow-size;
+    font-weight: $edu-weight-semibold;
+    letter-spacing: $edu-eyebrow-tracking;
+    text-transform: uppercase;
+    color: $edu-clay-text;
+}

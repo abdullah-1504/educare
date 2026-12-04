@@ -1,0 +1,117 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+/**
+ * EduCare theme strings (French).
+ *
+ * @package   theme_educare
+ * @copyright 2026 EduCare
+ * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+defined('MOODLE_INTERNAL') || die();
+
+$string['activitiesdone'] = '{$a->done} activités requises terminées sur {$a->total}';
+$string['allcomplete'] = 'Toutes les activités sont terminées. Bravo.';
+$string['browsecourses'] = 'Parcourir les cours';
+$string['catalogue'] = 'Catalogue des cours';
+$string['choosereadme'] = 'EduCare est un thème chaleureux et éditorial pour la plateforme d\'apprentissage EduCare : surfaces ivoire, accents vert sapin et safran, titres en Fraunces et texte en Inter. Il est basé sur Boost et conserve son balisage accessible.';
+$string['configtitle'] = 'EduCare';
+$string['continue'] = 'Continuer';
+$string['continuelearning'] = 'Poursuivre l\'apprentissage';
+$string['dashboardlede'] = 'Voici où en est votre apprentissage aujourd\'hui.';
+$string['dashboardledeuntracked'] = 'Vos cours sont présentés ci-dessous.';
+$string['greetingafternoon'] = 'Bon après-midi,';
+$string['greetingevening'] = 'Bonsoir,';
+$string['greetingmorning'] = 'Bonjour,';
+$string['loginpaneleyebrow'] = 'Plateforme d\'apprentissage EduCare';
+$string['loginpanellede'] = 'Connectez-vous pour poursuivre vos cours en anglais ou en français, à votre rythme.';
+$string['loginpanelpoint1'] = 'Reprenez là où vous en étiez';
+$string['loginpanelpoint2'] = 'Suivez votre progression dans chaque cours';
+$string['loginpanelpoint3'] = 'Apprenez en anglais ou en français';
+$string['loginpaneltitle'] = 'Apprendre ensemble.';
+$string['nextup'] = 'À suivre';
+$string['nocourses'] = 'Vous n\'êtes inscrit à aucun cours pour le moment.';
+$string['opencourse'] = 'Ouvrir le cours';
+$string['outlineactivities'] = '{$a} activités';
+$string['outlinesections'] = '{$a} sections';
+$string['pluginname'] = 'EduCare';
+$string['privacy:metadata'] = 'Le thème EduCare ne stocke aucune donnée personnelle.';
+$string['reviewcourse'] = 'Revoir le cours';
+$string['start'] = 'Commencer';
+$string['statactivities'] = 'Activités terminées';
+$string['statcompleted'] = 'Terminés';
+$string['statcourses'] = 'Cours';
+$string['statinprogress'] = 'En cours';
+$string['youraccount'] = 'Votre compte';
+$string['yourprogress'] = 'Votre progression';
+
+// Rôles : noms, tableaux de bord et liste des accès dans le cours.
+$string['ability_accommodate'] = 'Définir des mesures d\'adaptation, comme du temps supplémentaire';
+$string['ability_announce'] = 'Publier des annonces pour le groupe';
+$string['ability_edit'] = 'Ajouter et modifier le contenu du cours';
+$string['ability_participants'] = 'Voir les personnes inscrites';
+$string['ability_preview'] = 'Prévisualiser les éléments non publiés';
+$string['ability_questions'] = 'Créer des tests et des banques de questions';
+$string['ability_records'] = 'Voir l\'activité et les notes individuelles';
+$string['ability_restricted'] = 'Ouvrir tous les éléments restreints, y compris les enregistrements';
+$string['ability_schedule'] = 'Planifier des séances dans le calendrier';
+$string['ability_track'] = 'Faire les activités, avec suivi de la progression';
+$string['action_announce'] = 'Publier une annonce';
+$string['action_contentbank'] = 'Banque de contenus';
+$string['action_coursesettings'] = 'Paramètres du cours';
+$string['action_managecourses'] = 'Gérer les cours et les catégories';
+$string['action_opencourse'] = 'Ouvrir le cours';
+$string['action_participants'] = 'Participants';
+$string['action_preferences'] = 'Préférences d\'affichage et de langue';
+$string['action_preview'] = 'Prévisualiser les éléments non publiés';
+$string['action_previewquiz'] = 'Prévisualiser le test';
+$string['action_questionbank'] = 'Banques de questions';
+$string['action_reports'] = 'Rapports de cohorte';
+$string['action_schedule'] = 'Planifier une séance';
+$string['action_siteadmin'] = 'Administration du site';
+$string['action_toolkit'] = 'Outils d\'accessibilité';
+$string['action_users'] = 'Comptes';
+$string['lede_accessibility'] = 'Évaluez et testez chaque page et chaque élément, y compris les médias restreints et les aperçus de tests.';
+$string['lede_admin'] = 'Gérez la plateforme : cours, comptes, mesures d\'adaptation et rapports de cohorte.';
+$string['lede_coach'] = 'Consultez le contenu des modules pour soutenir les personnes que vous accompagnez.';
+$string['lede_contentdeveloper'] = 'Créez et mettez à jour le programme : leçons, tests, SCORM et H5P.';
+$string['lede_facilitator'] = 'Animez vos séances et ajoutez du contenu au cours.';
+$string['lede_reviewer'] = 'Examinez les ressources d\'apprentissage et prévisualisez les modules avant leur publication.';
+$string['limit_accessibility'] = 'Les dossiers des apprenant·es et les mesures d\'adaptation ne sont pas visibles pour votre rôle.';
+$string['limit_admin'] = 'Vous et l\'apprenant·e êtes les seules personnes à voir son activité individuelle.';
+$string['limit_coach'] = 'Les dossiers des apprenant·es, les enregistrements des groupes restreints et les modules non publiés ne sont pas visibles pour votre rôle.';
+$string['limit_contentdeveloper'] = 'Les dossiers, les notes et les mesures d\'adaptation ne sont pas visibles pour votre rôle.';
+$string['limit_facilitator'] = 'L\'activité individuelle, les notes et les mesures d\'adaptation sont visibles uniquement par les administrateur·rices.';
+$string['limit_reviewer'] = 'Les enregistrements et les dossiers des apprenant·es ne sont pas visibles pour votre rôle.';
+$string['notforrole'] = 'Non disponible pour votre rôle';
+$string['role_accessibility'] = 'Spécialiste de l\'accessibilité';
+$string['role_admin'] = 'Administrateur·rice';
+$string['role_coach'] = 'Coach';
+$string['role_contentdeveloper'] = 'Développeur·euse de contenu';
+$string['role_facilitator'] = 'Facilitateur·rice';
+$string['role_learner'] = 'Apprenant·e';
+$string['role_reviewer'] = 'Membre du Conseil consultatif';
+$string['stataccommodations'] = 'Mesures d\'adaptation';
+$string['stataccounts'] = 'Comptes';
+$string['statactivitiesall'] = 'Activités';
+$string['statlearners'] = 'Apprenant·es';
+$string['statmodules'] = 'Modules';
+$string['statrestricted'] = 'Éléments restreints';
+$string['statunpublished'] = 'Non publiés';
+$string['youcan'] = 'Vous pouvez';
+$string['youraccess'] = 'Vos accès';
+$string['yourrole'] = 'Votre rôle';

@@ -1,0 +1,151 @@
+// =====================================================================================================
+// Dashboard and "My courses": wider canvas, blocks as open sections, course cards with artwork.
+// =====================================================================================================
+
+#page-my-index,
+#page-my-courses {
+    #topofscroll.main-inner {
+        max-width: $edu-content-width;
+        margin-inline: auto;
+    }
+
+    // Blocks in the main column read as open sections on the paper, not boxes inside boxes.
+    #region-main .block.card {
+        margin-bottom: $edu-space-6;
+        border: 0;
+        background-color: transparent;
+        box-shadow: none;
+
+        > .card-body {
+            padding: 0;
+        }
+
+        .card-title {
+            margin-bottom: $edu-space-4;
+            font-family: $edu-font-display;
+            font-size: $edu-h2;
+            font-weight: 560;
+            letter-spacing: -.015em;
+        }
+    }
+}
+
+#page-my-index #page-header.edu-hero {
+    max-width: none;
+}
+
+// Course overview filters sit on a quiet toolbar.
+.block_myoverview {
+    [data-region="filter"] {
+        margin-bottom: $edu-space-4;
+    }
+}
+
+// ---- Course cards. ----
+.course-card {
+    overflow: hidden;
+    border: 1px solid $edu-line;
+    border-radius: $edu-radius-lg;
+    background-color: $edu-surface;
+    box-shadow: $edu-shadow-1;
+    transition: box-shadow $edu-duration $edu-ease, transform $edu-duration $edu-ease,
+        border-color $edu-duration $edu-ease;
+
+    &:hover,
+    &:focus-within {
+        border-color: $edu-line-strong;
+        box-shadow: $edu-shadow-2;
+        transform: translateY(-2px);
+    }
+
+    .card-img-top {
+        height: 9.5rem;
+        background-size: cover;
+        background-position: center 65%;
+        border-radius: 0;
+    }
+
+    .course-info-container {
+        padding: $edu-space-4 $edu-space-4 $edu-space-2;
+
+        .w-100.text-truncate {
+            display: flex;
+            flex-direction: column;
+            white-space: normal;
+        }
+
+        // The category reads as an eyebrow above the title.
+        .text-muted.muted {
+            order: -1;
+            margin-bottom: $edu-space-2;
+            font-size: $edu-eyebrow-size;
+            font-weight: $edu-weight-semibold;
+            letter-spacing: $edu-eyebrow-tracking;
+            text-transform: uppercase;
+            color: $edu-clay-text !important;
+        }
+    }
+
+    .coursename {
+        font-family: $edu-font-display;
+        font-size: 1.1875rem;
+        font-weight: 560;
+        line-height: 1.3;
+        letter-spacing: -.01em;
+        color: $edu-ink;
+
+        &:hover {
+            color: $edu-brand;
+            text-decoration: none;
+        }
+    }
+
+    .card-footer {
+        padding: $edu-space-2 $edu-space-4 $edu-space-4;
+        background-color: transparent !important;
+    }
+
+    .progress-text {
+        margin-bottom: $edu-space-2;
+        font-size: $edu-font-size-sm;
+        font-weight: $edu-weight-medium;
+        color: $edu-ink-soft;
+    }
+}
+
+.edu-progress--card > span {
+    background: linear-gradient(90deg, $edu-accent, #e08f2c);
+}
+
+// List and summary views of the course overview.
+.block_myoverview .list-group-item.course-listitem {
+    border-color: $edu-line;
+}
+
+// ---- Timeline and other dashboard blocks: empty states that feel intentional. ----
+.block_timeline,
+.block_recentlyaccesseditems,
+.block_calendar_month {
+    [data-region="empty-message"] img,
+    .empty-placeholder-image-lg {
+        opacity: .55;
+        filter: sepia(.35) hue-rotate(110deg) saturate(.7);
+    }
+}
+
+.block_timeline [data-region="timeline-view"],
+.block_timeline [data-region="event-list-wrapper"] {
+    border-radius: $edu-radius-lg;
+}
+
+.block_timeline .card-body > div:has([data-region="day-filter"]) {
+    margin-bottom: $edu-space-3;
+}
+
+#page-my-index .block_timeline [data-region="timeline"] {
+    padding: $edu-space-4 $edu-space-5;
+    border: 1px solid $edu-line;
+    border-radius: $edu-radius-lg;
+    background-color: $edu-surface;
+    box-shadow: $edu-shadow-1;
+}

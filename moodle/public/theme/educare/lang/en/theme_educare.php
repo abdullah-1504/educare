@@ -1,0 +1,117 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+/**
+ * EduCare theme strings (English).
+ *
+ * @package   theme_educare
+ * @copyright 2026 EduCare
+ * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+defined('MOODLE_INTERNAL') || die();
+
+$string['activitiesdone'] = '{$a->done} of {$a->total} required activities complete';
+$string['allcomplete'] = 'Every activity is complete. Well done.';
+$string['browsecourses'] = 'Browse courses';
+$string['catalogue'] = 'Course catalogue';
+$string['choosereadme'] = 'EduCare is a warm, editorial theme for the EduCare learning platform: ivory surfaces, evergreen and saffron accents, Fraunces headings and Inter text. It is built on Boost and keeps its accessible markup.';
+$string['configtitle'] = 'EduCare';
+$string['continue'] = 'Continue';
+$string['continuelearning'] = 'Continue learning';
+$string['dashboardlede'] = 'Here is where your learning stands today.';
+$string['dashboardledeuntracked'] = 'Your courses are below.';
+$string['greetingafternoon'] = 'Good afternoon,';
+$string['greetingevening'] = 'Good evening,';
+$string['greetingmorning'] = 'Good morning,';
+$string['loginpaneleyebrow'] = 'EduCare learning platform';
+$string['loginpanellede'] = 'Sign in to continue your courses in English or French, at your own pace.';
+$string['loginpanelpoint1'] = 'Pick up where you left off';
+$string['loginpanelpoint2'] = 'See your progress in every course';
+$string['loginpanelpoint3'] = 'Learn in English or French';
+$string['loginpaneltitle'] = 'Learn together.';
+$string['nextup'] = 'Next up';
+$string['nocourses'] = 'You are not enrolled in any courses yet.';
+$string['opencourse'] = 'Open course';
+$string['outlineactivities'] = '{$a} activities';
+$string['outlinesections'] = '{$a} sections';
+$string['pluginname'] = 'EduCare';
+$string['privacy:metadata'] = 'The EduCare theme does not store any personal data.';
+$string['reviewcourse'] = 'Review course';
+$string['start'] = 'Start';
+$string['statactivities'] = 'Activities done';
+$string['statcompleted'] = 'Completed';
+$string['statcourses'] = 'Courses';
+$string['statinprogress'] = 'In progress';
+$string['youraccount'] = 'Your account';
+$string['yourprogress'] = 'Your progress';
+
+// Roles: names, dashboards and the course access list.
+$string['ability_accommodate'] = 'Set accommodations, such as extra time';
+$string['ability_announce'] = 'Post announcements to the class';
+$string['ability_edit'] = 'Add and edit course content';
+$string['ability_participants'] = 'See who is enrolled';
+$string['ability_preview'] = 'Preview unpublished items';
+$string['ability_questions'] = 'Build quizzes and question banks';
+$string['ability_records'] = 'See individual learner activity and grades';
+$string['ability_restricted'] = 'Open every restricted item, including recordings';
+$string['ability_schedule'] = 'Schedule sessions in the calendar';
+$string['ability_track'] = 'Take the activities, with progress tracked';
+$string['action_announce'] = 'Post an announcement';
+$string['action_contentbank'] = 'Content bank';
+$string['action_coursesettings'] = 'Course settings';
+$string['action_managecourses'] = 'Manage courses and categories';
+$string['action_opencourse'] = 'Open the course';
+$string['action_participants'] = 'Participants';
+$string['action_preferences'] = 'Display and language preferences';
+$string['action_preview'] = 'Preview unpublished items';
+$string['action_previewquiz'] = 'Preview the quiz';
+$string['action_questionbank'] = 'Question banks';
+$string['action_reports'] = 'Cohort reports';
+$string['action_schedule'] = 'Schedule a session';
+$string['action_siteadmin'] = 'Site administration';
+$string['action_toolkit'] = 'Accessibility toolkit';
+$string['action_users'] = 'Accounts';
+$string['lede_accessibility'] = 'Review and test every page and item, including restricted media and quiz previews.';
+$string['lede_admin'] = 'Run the platform: courses, accounts, accommodations and cohort reports.';
+$string['lede_coach'] = 'Browse the module content to support the people you coach.';
+$string['lede_contentdeveloper'] = 'Build and update the curriculum: lessons, quizzes, SCORM and H5P.';
+$string['lede_facilitator'] = 'Teach your sessions and contribute content to the course.';
+$string['lede_reviewer'] = 'Review the learning resources and preview modules before they are published.';
+$string['limit_accessibility'] = 'Learner records and accommodations are not visible to your role.';
+$string['limit_admin'] = 'You and the learner are the only people who can see a learner\'s individual activity.';
+$string['limit_coach'] = 'Learner records, recordings in restricted groups and unpublished modules are not visible to your role.';
+$string['limit_contentdeveloper'] = 'Learner records, grades and accommodations are not visible to your role.';
+$string['limit_facilitator'] = 'Individual learner activity, grades and accommodations are visible only to administrators.';
+$string['limit_reviewer'] = 'Recordings and learner records are not visible to your role.';
+$string['notforrole'] = 'Not available to your role';
+$string['role_accessibility'] = 'Accessibility specialist';
+$string['role_admin'] = 'Administrator';
+$string['role_coach'] = 'Coach';
+$string['role_contentdeveloper'] = 'Content developer';
+$string['role_facilitator'] = 'Facilitator';
+$string['role_learner'] = 'Learner';
+$string['role_reviewer'] = 'Advisory Council reviewer';
+$string['stataccommodations'] = 'Accommodations';
+$string['stataccounts'] = 'Accounts';
+$string['statactivitiesall'] = 'Activities';
+$string['statlearners'] = 'Learners';
+$string['statmodules'] = 'Modules';
+$string['statrestricted'] = 'Restricted items';
+$string['statunpublished'] = 'Unpublished';
+$string['youcan'] = 'You can';
+$string['youraccess'] = 'Your access';
+$string['yourrole'] = 'Your role';

@@ -1,0 +1,558 @@
+// =====================================================================================================
+// EduCare headers: the dashboard hero and the course hero (templates in theme/educare/templates).
+// =====================================================================================================
+
+.edu-hero {
+    padding-top: $edu-space-5;
+    padding-bottom: $edu-space-5;
+
+    #page-navbar:empty {
+        display: none;
+    }
+}
+
+// The deep evergreen surface shared by the hero panels.
+@mixin edu-deep-surface {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: #fff;
+    background:
+        radial-gradient(55% 75% at 100% 0%, rgba($edu-accent, .26), transparent 62%),
+        radial-gradient(45% 70% at 0% 100%, rgba($edu-sage, .22), transparent 60%),
+        linear-gradient(140deg, $edu-brand 0%, #184a43 55%, $edu-brand-deep 100%);
+    // Text and controls on the dark surface use a saffron focus ring (4.4:1 against evergreen).
+    --edu-focus-color: #{$edu-accent-soft};
+
+    // Fine contour lines, like a topographic map: depth without decoration that competes with text.
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: repeating-radial-gradient(circle at 88% 120%, rgba(255, 255, 255, .07) 0 1px, transparent 1px 30px);
+        pointer-events: none;
+    }
+}
+
+// ---- Dashboard. ----
+.edu-hero__panel {
+    @include edu-deep-surface;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: $edu-space-7;
+    align-items: center;
+    padding: $edu-space-7;
+    border-radius: $edu-radius-xl;
+    box-shadow: $edu-shadow-2;
+
+    .edu-hero__eyebrow {
+        color: $edu-on-brand-muted;
+    }
+}
+
+.edu-hero__title {
+    margin: 0 0 $edu-space-3;
+    font-size: $edu-display;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -.025em;
+    color: #fff;
+    font-variation-settings: "SOFT" 50, "WONK" 1;
+
+    .edu-hero__greeting {
+        display: block;
+        font-weight: 400;
+    }
+
+    .edu-hero__name {
+        display: block;
+        font-style: italic;
+        color: $edu-accent-soft;
+    }
+}
+
+.edu-hero__lede {
+    max-width: 30rem;
+    margin: 0 0 $edu-space-6;
+    font-size: 1.125rem;
+    color: $edu-on-brand-muted;
+}
+
+.edu-btn-onhero {
+    background-color: #fff;
+    color: $edu-brand-strong;
+    border: 0;
+
+    &:hover {
+        background-color: $edu-accent-tint;
+        color: $edu-brand-deep;
+    }
+}
+
+// Real progress figures, read from Moodle's completion data.
+.edu-stats {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding-top: $edu-space-5;
+    border-top: 1px solid rgba(255, 255, 255, .16);
+
+    .edu-stats__item {
+        display: flex;
+        flex-direction: column-reverse;
+        padding: 0 $edu-space-5;
+
+        &:first-child {
+            padding-inline-start: 0;
+        }
+
+        & + .edu-stats__item {
+            border-inline-start: 1px solid rgba(255, 255, 255, .16);
+        }
+    }
+
+    dt {
+        font-size: $edu-font-size-xs;
+        font-weight: $edu-weight-medium;
+        color: $edu-on-brand-muted;
+        letter-spacing: .02em;
+    }
+
+    dd {
+        margin: 0;
+        font-family: $edu-font-display;
+        font-size: 2rem;
+        font-weight: 500;
+        line-height: 1.1;
+        color: #fff;
+    }
+}
+
+// The course to continue: a white card resting on the hero.
+.edu-continue {
+    --edu-focus-color: #{$edu-brand};
+    overflow: hidden;
+    border-radius: $edu-radius-lg;
+    background-color: $edu-surface;
+    color: $edu-ink;
+    box-shadow: $edu-shadow-3;
+}
+
+.edu-continue__art {
+    aspect-ratio: 16 / 6;
+    background-color: $edu-brand-tint;
+    background-size: cover;
+    background-position: center;
+}
+
+.edu-continue__body {
+    padding: $edu-space-5;
+}
+
+.edu-continue__eyebrow {
+    margin: 0 0 $edu-space-2;
+    font-size: $edu-eyebrow-size;
+    font-weight: $edu-weight-semibold;
+    letter-spacing: $edu-eyebrow-tracking;
+    text-transform: uppercase;
+    color: $edu-clay-text;
+}
+
+.edu-continue__title {
+    margin: 0 0 $edu-space-1;
+    font-size: 1.375rem;
+    line-height: 1.25;
+
+    a {
+        color: $edu-ink;
+
+        &:hover {
+            color: $edu-brand;
+        }
+    }
+}
+
+.edu-continue__category {
+    margin: 0 0 $edu-space-4;
+    font-size: $edu-font-size-sm;
+    color: $edu-ink-muted;
+}
+
+.edu-continue__meta {
+    margin: $edu-space-2 0 $edu-space-4;
+    font-size: $edu-font-size-sm;
+    color: $edu-ink-muted;
+}
+
+.edu-continue .edu-cta {
+    width: 100%;
+    justify-content: space-between;
+}
+
+// "Next up": the activity the learner will open.
+.edu-next {
+    display: flex;
+    align-items: center;
+    gap: $edu-space-3;
+    margin-bottom: $edu-space-4;
+    padding: $edu-space-3;
+    border-radius: $edu-radius;
+    background-color: $edu-paper;
+
+    .edu-next__icon {
+        flex: none;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: $edu-radius;
+    }
+
+    .edu-next__text {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .edu-next__label {
+        font-size: $edu-font-size-xs;
+        color: $edu-ink-muted;
+    }
+
+    .edu-next__name {
+        font-weight: $edu-weight-semibold;
+        color: $edu-ink;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+// Header buttons Boost places beside the heading (for example in edit mode).
+.edu-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: $edu-space-2;
+
+    &:has(.header-action, .header-extra, .singlebutton, form, a, button) {
+        margin-top: $edu-space-4;
+    }
+
+    .header-actions-container,
+    .header-extras-container {
+        display: flex;
+        gap: $edu-space-2;
+    }
+}
+
+// ---- Course. ----
+.edu-course-hero {
+    @include edu-deep-surface;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: $edu-radius-xl;
+    box-shadow: $edu-shadow-2;
+
+    &.edu-course-hero--progress {
+        grid-template-columns: minmax(0, 1fr) 17rem;
+    }
+}
+
+// The course artwork is a full cover behind a deep evergreen veil. The veil is at least 88% opaque under the
+// text, so white text keeps a contrast of 7:1 or more whatever the artwork's colours.
+.edu-course-hero__art {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-color: $edu-brand-strong;
+    background-size: cover;
+    background-position: center;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            linear-gradient(90deg, rgba($edu-brand-deep, .96) 0%, rgba($edu-brand-deep, .9) 48%,
+                rgba($edu-brand-deep, .55) 78%, rgba($edu-brand-deep, .25) 100%),
+            linear-gradient(0deg, rgba($edu-brand-deep, .4), transparent 50%);
+    }
+}
+
+.edu-course-hero__body {
+    position: relative;
+    padding: $edu-space-7 $edu-space-7 $edu-space-6;
+
+    .edu-hero__eyebrow {
+        color: $edu-accent-soft;
+    }
+
+    .page-context-header {
+        margin: 0 0 $edu-space-3 !important;
+    }
+
+    h1,
+    .page-header-headings h1 {
+        margin: 0;
+        font-size: unquote("clamp(1.875rem, 1.4rem + 1.6vw, 2.625rem)");
+        font-weight: 500;
+        line-height: 1.12;
+        letter-spacing: -.022em;
+        color: #fff;
+        font-variation-settings: "SOFT" 50, "WONK" 0;
+    }
+}
+
+.edu-course-hero__summary {
+    max-width: 38rem;
+    font-size: 1.0625rem;
+    color: $edu-on-brand-muted;
+
+    p {
+        margin-bottom: $edu-space-1;
+    }
+
+    p:last-child {
+        margin-bottom: 0;
+    }
+
+    a {
+        color: #fff;
+        text-decoration: underline;
+    }
+}
+
+.edu-course-hero__outline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $edu-space-2;
+    margin: $edu-space-5 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        padding: .25rem .75rem;
+        border: 1px solid rgba(255, 255, 255, .22);
+        border-radius: $edu-radius-pill;
+        font-size: $edu-font-size-sm;
+        font-weight: $edu-weight-medium;
+        color: #fff;
+        background-color: rgba(255, 255, 255, .06);
+    }
+}
+
+// The learner's progress in this course.
+.edu-course-progress {
+    --edu-focus-color: #{$edu-brand};
+    position: relative;
+    align-self: center;
+    margin: $edu-space-5 $edu-space-5 $edu-space-5 0;
+    padding: $edu-space-5;
+    border-radius: $edu-radius-lg;
+    background-color: $edu-surface;
+    color: $edu-ink;
+    box-shadow: $edu-shadow-3;
+
+    .edu-course-progress__title {
+        margin: 0 0 $edu-space-3;
+        font-family: $edu-font-sans;
+        font-size: $edu-eyebrow-size;
+        font-weight: $edu-weight-semibold;
+        letter-spacing: $edu-eyebrow-tracking;
+        text-transform: uppercase;
+        color: $edu-clay-text;
+    }
+
+    .edu-course-progress__summary {
+        display: flex;
+        align-items: center;
+        gap: $edu-space-3;
+        margin-bottom: $edu-space-4;
+    }
+
+    .edu-course-progress__figures {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+    }
+
+    .edu-course-progress__percent {
+        font-family: $edu-font-display;
+        font-size: 1.75rem;
+        font-weight: 500;
+        line-height: 1.1;
+    }
+
+    .edu-course-progress__text {
+        font-size: $edu-font-size-sm;
+        color: $edu-ink-muted;
+        line-height: 1.35;
+    }
+
+    .edu-course-progress__done {
+        margin: 0;
+        font-size: $edu-font-size-sm;
+        font-weight: $edu-weight-semibold;
+        color: $edu-success;
+    }
+
+    .edu-cta {
+        width: 100%;
+    }
+}
+
+// Progress ring: a 100-unit circle whose dash is the percentage.
+.edu-ring {
+    flex: none;
+    width: 4rem;
+    height: 4rem;
+    transform: rotate(-90deg);
+
+    circle {
+        fill: none;
+        stroke-width: 3.6;
+    }
+
+    .edu-ring__track {
+        stroke: $edu-paper-deep;
+    }
+
+    .edu-ring__value {
+        stroke: $edu-accent;
+        stroke-linecap: round;
+    }
+}
+
+// ---- Roles: the "Your role" card on the dashboard and the access list in the course header. ----
+.edu-rolecard__actions {
+    margin: $edu-space-4 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid $edu-line;
+
+    li {
+        border-bottom: 1px solid $edu-line;
+    }
+
+    a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: $edu-space-3;
+        padding: .625rem 0;
+        color: $edu-ink;
+        font-weight: $edu-weight-medium;
+        text-decoration: none;
+        transition: $edu-transition;
+
+        &:hover,
+        &:focus-visible {
+            color: $edu-brand;
+        }
+
+        &:hover .edu-rolecard__arrow {
+            transform: translateX(3px);
+        }
+    }
+}
+
+.edu-rolecard__arrow {
+    color: $edu-brand;
+    transition: transform $edu-duration $edu-ease;
+}
+
+.edu-rolecard__limit {
+    display: flex;
+    gap: $edu-space-2;
+    margin: $edu-space-4 0 0;
+    color: $edu-ink-muted;
+    font-size: $edu-font-size-sm;
+
+    // A small lock: these limits are set by the permissions, not by the interface.
+    &::before {
+        content: "";
+        flex: none;
+        width: .75rem;
+        height: .875rem;
+        margin-top: .2rem;
+        border: 2px solid currentColor;
+        border-top-width: 5px;
+        border-radius: 3px;
+    }
+}
+
+.edu-course-hero__outline .edu-course-hero__role {
+    border-color: rgba($edu-accent-soft, .6);
+    background-color: rgba($edu-accent-soft, .14);
+
+    strong {
+        font-weight: $edu-weight-semibold;
+    }
+}
+
+.edu-course-hero--progress:has(.edu-course-access) {
+    grid-template-columns: minmax(0, 1fr) 19rem;
+}
+
+.edu-course-access {
+    .edu-access {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: $edu-font-size-sm;
+
+        li {
+            display: flex;
+            gap: $edu-space-2;
+            padding: .3rem 0;
+            line-height: 1.4;
+
+            &::before {
+                flex: none;
+                width: 1.125rem;
+                height: 1.125rem;
+                margin-top: .05rem;
+                border-radius: 50%;
+                font-size: .6875rem;
+                font-weight: $edu-weight-bold;
+                line-height: 1.125rem;
+                text-align: center;
+            }
+        }
+    }
+
+    // Decorative marks; each list is labelled, so the marks carry no meaning of their own.
+    .edu-access--can li {
+        color: $edu-ink;
+
+        &::before {
+            content: "\2713";
+            content: unquote('"\2713" / ""');
+            background-color: $edu-success-tint;
+            color: $edu-success;
+        }
+    }
+
+    .edu-access--cannot li {
+        color: $edu-ink-muted;
+
+        &::before {
+            content: "\2013";
+            content: unquote('"\2013" / ""');
+            background-color: $edu-paper-deep;
+            color: $edu-ink-muted;
+        }
+    }
+
+    .edu-access__heading {
+        margin: $edu-space-3 0 $edu-space-1;
+        padding-top: $edu-space-3;
+        border-top: 1px solid $edu-line;
+        color: $edu-ink-muted;
+        font-size: $edu-eyebrow-size;
+        font-weight: $edu-weight-semibold;
+        letter-spacing: $edu-eyebrow-tracking;
+        text-transform: uppercase;
+    }
+}

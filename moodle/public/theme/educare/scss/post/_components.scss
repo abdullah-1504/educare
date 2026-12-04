@@ -1,0 +1,435 @@
+// =====================================================================================================
+// Components: buttons, cards, forms, tables, menus, dialogs, feedback.
+// =====================================================================================================
+
+// ---- Buttons. ----
+.btn {
+    letter-spacing: -.003em;
+}
+
+// Primary: evergreen with white text (7.9:1).
+.btn-primary {
+    @include button-variant(
+        $edu-brand,
+        $edu-brand,
+        $color: #fff,
+        $hover-background: $edu-brand-strong,
+        $hover-border: $edu-brand-strong,
+        $hover-color: #fff,
+        $active-background: $edu-brand-deep,
+        $active-border: $edu-brand-deep,
+        $active-color: #fff,
+        $disabled-background: #a9c2bc,
+        $disabled-border: #a9c2bc,
+        $disabled-color: $edu-brand-deep
+    );
+    box-shadow: 0 1px 0 rgba(255, 255, 255, .12) inset, $edu-shadow-1;
+}
+
+// Secondary: white with a quiet border.
+.btn-secondary {
+    @include button-variant(
+        $edu-surface,
+        $edu-line-strong,
+        $color: $edu-ink,
+        $hover-background: $edu-paper,
+        $hover-border: $edu-line-control,
+        $hover-color: $edu-ink,
+        $active-background: $edu-paper-deep,
+        $active-border: $edu-line-control,
+        $active-color: $edu-ink,
+        $disabled-background: $edu-surface,
+        $disabled-border: $edu-line,
+        $disabled-color: $edu-ink-muted
+    );
+}
+
+.btn-outline-secondary {
+    @include button-outline-variant($edu-ink-soft, $color-hover: $edu-ink, $active-background: $edu-paper);
+    --#{$prefix}btn-hover-bg: #{$edu-paper};
+    --#{$prefix}btn-hover-border-color: #{$edu-line-control};
+    border-color: $edu-line-control;
+}
+
+.btn-outline-primary {
+    @include button-outline-variant($edu-brand, $color-hover: $edu-brand-strong, $active-background: $edu-brand-tint);
+    --#{$prefix}btn-hover-bg: #{$edu-brand-wash};
+    --#{$prefix}btn-hover-border-color: #{$edu-brand};
+}
+
+// Destructive: reserved for irreversible actions.
+.btn-danger {
+    @include button-variant(
+        $edu-danger,
+        $edu-danger,
+        $color: #fff,
+        $hover-background: $edu-danger-strong,
+        $hover-border: $edu-danger-strong,
+        $hover-color: #fff,
+        $active-background: #721c19,
+        $active-border: #721c19,
+        $active-color: #fff,
+        $disabled-background: #e8b9b5,
+        $disabled-border: #e8b9b5,
+        $disabled-color: #721c19
+    );
+}
+
+.btn-outline-danger {
+    @include button-outline-variant($edu-danger, $color-hover: $edu-danger-strong, $active-background: $edu-danger-tint);
+    --#{$prefix}btn-hover-bg: #{$edu-danger-tint};
+    --#{$prefix}btn-hover-border-color: #{$edu-danger};
+}
+
+.btn-link {
+    --#{$prefix}btn-color: #{$edu-brand};
+    --#{$prefix}btn-hover-color: #{$edu-brand-strong};
+    font-weight: $edu-weight-medium;
+}
+
+.btn:disabled,
+.btn.disabled {
+    opacity: 1;  // Disabled states use their own readable colours instead of fading text.
+    cursor: not-allowed;
+}
+
+// Design-system (MDS) buttons follow the same roles.
+.mds-btn.btn.btn-secondary {
+    background-color: $edu-surface;
+    border: 1px solid $edu-line-strong;
+    color: $edu-ink;
+
+    &:hover {
+        background-color: $edu-paper;
+        border-color: $edu-line-control;
+    }
+}
+
+// The call-to-action button used in the EduCare headers: label, optional activity name and an arrow.
+.edu-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: $edu-space-3;
+    padding: .6875rem 1.125rem .6875rem 1.25rem;
+    text-align: start;
+
+    .edu-cta__text {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .edu-cta__label {
+        font-size: $edu-font-size-xs;
+        font-weight: $edu-weight-medium;
+        opacity: .85;
+    }
+
+    .edu-cta__name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .edu-cta__arrow {
+        margin-inline-start: auto;
+        font-size: 1.125rem;
+        line-height: 1;
+        transition: transform $edu-duration $edu-ease;
+    }
+
+    &:hover .edu-cta__arrow {
+        transform: translateX(3px);
+    }
+}
+
+// ---- Cards and blocks: white surfaces, hairline, the lightest shadow. ----
+.card {
+    box-shadow: $edu-shadow-1;
+}
+
+.block.card {
+    border-color: $edu-line;
+
+    .card-title {
+        font-family: $edu-font-sans;
+        font-size: $edu-font-size-label;
+        font-weight: $edu-weight-semibold;
+        letter-spacing: 0;
+        color: $edu-ink;
+    }
+}
+
+// ---- Forms. ----
+.form-control,
+.form-select {
+    min-height: 2.625rem;
+
+    &:hover:not(:disabled):not(:focus) {
+        border-color: $edu-ink-muted;
+    }
+
+    &:focus {
+        box-shadow: 0 0 0 .25rem rgba($edu-brand, .18);
+    }
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid,
+.was-validated .form-control:invalid {
+    border-color: $edu-danger;
+    background-color: #fffaf9;
+}
+
+.invalid-feedback,
+.mform .error {
+    color: $edu-danger;
+    font-size: $edu-font-size-sm;
+    font-weight: $edu-weight-medium;
+}
+
+.form-check-input:checked {
+    background-color: $edu-brand;
+    border-color: $edu-brand;
+}
+
+.mform {
+    .col-form-label,
+    .form-label {
+        font-weight: $edu-weight-medium;
+        color: $edu-ink;
+    }
+
+    fieldset legend,
+    .fheader,
+    .ftoggler .fheader {
+        font-family: $edu-font-display;
+        font-size: $edu-h4;
+        font-weight: 560;
+        color: $edu-ink;
+    }
+
+    fieldset.collapsible {
+        border-bottom: 1px solid $edu-line;
+        padding-bottom: $edu-space-2;
+    }
+
+    .form-label-addon .icon.fa-circle-exclamation,
+    .req {
+        color: $edu-danger;
+    }
+}
+
+// ---- Tables (generaltable, flexible tables and Report Builder share one look). ----
+.generaltable,
+.flexible,
+.reportbuilder-table,
+table.table {
+    --#{$prefix}table-bg: #{$edu-surface};
+    --#{$prefix}table-hover-bg: #{$edu-brand-wash};
+    font-size: $edu-font-size-sm;
+    color: $edu-ink;
+
+    thead th,
+    thead td,
+    > tr:first-child > th {
+        background-color: $edu-paper;
+        color: $edu-ink-soft;
+        font-size: $edu-font-size-xs;
+        font-weight: $edu-weight-semibold;
+        letter-spacing: .02em;
+        border-bottom: 1px solid $edu-line-strong;
+        vertical-align: bottom;
+    }
+
+    td,
+    th {
+        border-color: $edu-line;
+        vertical-align: middle;
+    }
+}
+
+.table-responsive,
+.no-overflow {
+    border-radius: $edu-radius-lg;
+}
+
+// ---- Tabs and pills. ----
+.nav-tabs .nav-link {
+    color: $edu-ink-soft;
+    font-weight: $edu-weight-medium;
+
+    &.active {
+        color: $edu-brand-strong;
+        border-bottom-color: $edu-surface;
+    }
+}
+
+.nav-pills .nav-link.active {
+    background-color: $edu-brand-tint;
+    color: $edu-brand-strong;
+}
+
+// ---- Dropdowns and menus. ----
+.dropdown-menu {
+    --#{$prefix}dropdown-link-hover-color: #{$edu-ink};
+    --#{$prefix}dropdown-link-hover-bg: #{$edu-brand-wash};
+    --#{$prefix}dropdown-link-active-color: #{$edu-brand-strong};
+    --#{$prefix}dropdown-link-active-bg: #{$edu-brand-tint};
+    padding: $edu-space-1;
+    border-color: $edu-line;
+
+    .dropdown-item {
+        border-radius: $edu-radius-sm;
+        transition: $edu-transition;
+
+        &:focus-visible {
+            outline-offset: -2px;
+        }
+    }
+
+    .dropdown-divider {
+        border-color: $edu-line;
+    }
+}
+
+// ---- Modals. ----
+.modal-header {
+    padding: $edu-space-4 $edu-space-5;
+
+    .modal-title {
+        font-family: $edu-font-display;
+        font-size: $edu-h3;
+        font-weight: 560;
+    }
+}
+
+.modal-body {
+    padding: $edu-space-5;
+}
+
+.modal-footer {
+    padding: $edu-space-3 $edu-space-5;
+    background-color: $edu-paper;
+    border-bottom-left-radius: $edu-radius-xl;
+    border-bottom-right-radius: $edu-radius-xl;
+}
+
+// ---- Alerts: tint surface, readable text, an accent edge. ----
+.alert {
+    border-width: 1px;
+    border-inline-start-width: 4px;
+    color: $edu-ink;
+
+    a:not(.btn) {
+        color: inherit;
+        text-decoration: underline;
+    }
+}
+
+.alert-info,
+.alert-primary {
+    border-inline-start-color: $edu-brand;
+}
+
+.alert-success {
+    border-inline-start-color: $edu-success;
+}
+
+.alert-warning {
+    border-inline-start-color: $edu-accent;
+}
+
+.alert-danger {
+    border-inline-start-color: $edu-danger;
+}
+
+.toast {
+    border-color: $edu-line;
+    box-shadow: $edu-shadow-3;
+}
+
+// ---- Badges: tint chips with dark text. ----
+.badge {
+    font-weight: $edu-weight-semibold;
+    letter-spacing: .01em;
+
+    &.bg-primary,
+    &.text-bg-primary,
+    &.bg-info,
+    &.text-bg-info {
+        background-color: $edu-brand-tint !important;
+        color: $edu-brand-strong !important;
+    }
+
+    &.bg-secondary,
+    &.text-bg-secondary,
+    &.bg-light,
+    &.text-bg-light {
+        background-color: $edu-paper-deep !important;
+        color: $edu-ink-soft !important;
+    }
+
+    &.bg-success,
+    &.text-bg-success {
+        background-color: $edu-success-tint !important;
+        color: $edu-success !important;
+    }
+
+    &.bg-warning,
+    &.text-bg-warning {
+        background-color: $edu-warning-tint !important;
+        color: $edu-warning !important;
+    }
+
+    &.bg-danger,
+    &.text-bg-danger {
+        background-color: $edu-danger-tint !important;
+        color: $edu-danger !important;
+    }
+}
+
+.tag_list .badge,
+a.badge.bg-info[href*="/tag/"] {
+    background-color: $edu-clay-tint !important;
+    color: $edu-clay-text !important;
+}
+
+// ---- Pagination, progress, loading, empty states. ----
+.pagination .page-link {
+    border-radius: $edu-radius;
+    margin: 0 2px;
+}
+
+.progress {
+    border-radius: $edu-radius-pill;
+}
+
+// A slim progress bar used in the EduCare headers and course cards.
+.edu-progress {
+    position: relative;
+    height: .375rem;
+    border-radius: $edu-radius-pill;
+    background-color: $edu-paper-deep;
+    overflow: hidden;
+
+    > span {
+        display: block;
+        height: 100%;
+        min-width: .375rem;
+        border-radius: inherit;
+        background: linear-gradient(90deg, $edu-brand, #2f7a6e);
+    }
+}
+
+.loading-icon .icon,
+.spinner-border {
+    color: $edu-brand;
+}
+
+.empty-placeholder,
+[data-region="empty-message"] {
+    color: $edu-ink-muted;
+    text-align: center;
+    padding: $edu-space-6 $edu-space-4;
+}

@@ -1,0 +1,160 @@
+// =====================================================================================================
+// Shell: top bar, primary and secondary navigation, page header, drawers, footer.
+// =====================================================================================================
+
+// ---- Top bar: translucent white over the paper page, with a hairline. ----
+.navbar.fixed-top {
+    background-color: rgba(255, 255, 255, .92) !important;
+    border-bottom: 1px solid $edu-line;
+    box-shadow: none;
+
+    @supports (backdrop-filter: blur(1px)) {
+        background-color: rgba(255, 255, 255, .8) !important;
+        backdrop-filter: saturate(1.4) blur(12px);
+    }
+
+    .navbar-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        font-family: $edu-font-display;
+        font-size: 1.375rem;
+        font-weight: 600;
+        font-variation-settings: "SOFT" 60, "WONK" 0;
+        letter-spacing: -.02em;
+        color: $edu-ink;
+
+        // The brand mark: a saffron sun over an evergreen hill, drawn in CSS so there is no extra request.
+        &::before {
+            content: "";
+            flex: none;
+            width: 1.625rem;
+            height: 1.625rem;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 50% 38%, $edu-accent 0 26%, transparent 27%),
+                radial-gradient(ellipse 90% 60% at 50% 100%, $edu-brand-strong 0 62%, transparent 63%),
+                $edu-brand-tint;
+        }
+    }
+}
+
+// Primary navigation pills.
+.primary-navigation .navigation .nav-link,
+.navbar .mds-nav-pill {
+    font-weight: $edu-weight-medium;
+}
+
+.mds-nav-pill {
+    transition: $edu-transition;
+}
+
+.mds-nav-pill--selected {
+    font-weight: $edu-weight-semibold;
+}
+
+.mds-nav-pill__indicator {
+    background-color: $edu-accent;
+}
+
+// Avatars: initials on an evergreen tint.
+.userinitials,
+.avatar .userinitials {
+    background-color: $edu-brand-tint;
+    color: $edu-brand-strong;
+    font-weight: $edu-weight-semibold;
+}
+
+// ---- Page header on standard pages. ----
+#page-header:not(.edu-hero) {
+    padding-top: $edu-space-5;
+    padding-bottom: $edu-space-3;
+
+    h1,
+    .h1,
+    .page-header-headings h1 {
+        font-size: $edu-h1;
+        margin-bottom: 0;
+        color: $edu-ink;
+    }
+}
+
+.breadcrumb {
+    font-size: $edu-font-size-sm;
+    margin-bottom: $edu-space-2;
+
+    .breadcrumb-item a {
+        color: $edu-ink-muted;
+
+        &:hover {
+            color: $edu-brand;
+        }
+    }
+}
+
+// ---- Secondary navigation (course and settings tabs): a quiet row of pills on a hairline. ----
+.secondary-navigation {
+    margin-bottom: $edu-space-5;
+
+    .navigation {
+        background-color: transparent;
+        border-bottom: 1px solid $edu-line;
+        padding-bottom: $edu-space-2;
+    }
+
+    .mds-nav-pill {
+        border-radius: $edu-radius-pill;
+        color: $edu-ink-soft;
+
+        &:hover {
+            color: $edu-brand-strong;
+        }
+    }
+
+    .mds-nav-pill--selected {
+        color: $edu-brand-strong;
+    }
+}
+
+.tertiary-navigation {
+    margin-bottom: $edu-space-4;
+}
+
+// ---- Drawers: white panels floating on the paper page. ----
+.drawer {
+    &.drawer-left,
+    &.drawer-right {
+        background-color: $edu-surface;
+        border: 1px solid $edu-line;
+        box-shadow: $edu-shadow-1;
+    }
+}
+
+.drawer-toggles .drawer-toggler .btn,
+.drawerheader .btn.drawertoggle,
+.drawer .drawertoggle {
+    background-color: $edu-surface;
+    border: 1px solid $edu-line;
+    color: $edu-ink-soft;
+    box-shadow: $edu-shadow-1;
+
+    &:hover {
+        background-color: $edu-brand-wash;
+        border-color: $edu-line-strong;
+        color: $edu-brand;
+    }
+}
+
+// ---- Footer. ----
+#page-footer {
+    background-color: $edu-paper-deep;
+    border-top: 1px solid $edu-line;
+    color: $edu-ink-soft;
+}
+
+.btn-footer-popover,
+.btn-footer-communication {
+    background-color: $edu-ink !important;
+    color: #fff !important;
+    box-shadow: $edu-shadow-2;
+}

@@ -1,0 +1,202 @@
+// =====================================================================================================
+// Responsive refinements and user preferences (reduced motion, forced colours).
+// =====================================================================================================
+
+@include media-breakpoint-down(lg) {
+    .edu-hero__panel {
+        grid-template-columns: minmax(0, 1fr);
+        gap: $edu-space-6;
+        padding: $edu-space-6;
+    }
+
+    .edu-course-hero.edu-course-hero--progress {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .edu-course-progress {
+        margin: 0 $edu-space-5 $edu-space-5;
+    }
+
+    .edu-course-hero__body {
+        padding: $edu-space-6 $edu-space-6 $edu-space-5;
+    }
+
+    .edu-course-hero__art::after {
+        background: linear-gradient(180deg, rgba($edu-brand-deep, .9), rgba($edu-brand-deep, .94));
+    }
+}
+
+@include media-breakpoint-down(md) {
+    .edu-hero {
+        padding-top: $edu-space-3;
+    }
+
+    .edu-hero__panel {
+        padding: $edu-space-5;
+        border-radius: $edu-radius-lg;
+    }
+
+    .edu-hero__lede {
+        margin-bottom: $edu-space-5;
+        font-size: 1rem;
+    }
+
+    .edu-stats {
+        row-gap: $edu-space-4;
+
+        .edu-stats__item {
+            padding: 0 $edu-space-4;
+        }
+
+        dd {
+            font-size: 1.625rem;
+        }
+    }
+
+    .edu-course-hero {
+        border-radius: $edu-radius-lg;
+    }
+
+    // Text spans the full width on small screens, so the veil is even across it.
+    .edu-course-hero__art::after {
+        background: rgba($edu-brand-deep, .9);
+    }
+
+    .edu-course-hero__body {
+        padding: $edu-space-4 $edu-space-5 $edu-space-5;
+    }
+
+    .edu-course-progress {
+        margin: 0 $edu-space-3 $edu-space-3;
+        padding: $edu-space-4;
+    }
+
+    .course-content {
+        ul.topics,
+        ul.weeks,
+        [data-for="course_sectionlist"] {
+            padding: 0 $edu-space-3;
+            border-radius: $edu-radius-lg;
+        }
+    }
+
+    .course-section .course-content-item-content {
+        padding-inline-start: 0;
+    }
+
+    .course-section-header .sectionname,
+    .course-section-header h3.sectionname {
+        font-size: 1.1875rem;
+    }
+
+    .educare-welcome {
+        padding: $edu-space-5 $edu-space-4;
+    }
+
+    .path-mod-page #region-main [role="main"] > .box.generalbox,
+    .path-mod-book #region-main .book_content,
+    .path-mod-lesson #region-main .contents,
+    .path-mod-resource #region-main [role="main"] > .box.generalbox,
+    .path-mod-url #region-main [role="main"] > .box.generalbox {
+        padding: $edu-space-5 $edu-space-4;
+        border-radius: $edu-radius-lg;
+        font-size: 1rem;
+    }
+
+    .modal-body {
+        padding: $edu-space-4;
+    }
+}
+
+@include media-breakpoint-down(sm) {
+    .edu-stats .edu-stats__item {
+        flex: 1 1 40%;
+        padding: 0;
+
+        & + .edu-stats__item {
+            border-inline-start: 0;
+        }
+    }
+
+    .edu-cta {
+        width: 100%;
+    }
+
+    #sticky-footer .course-linear-navigation-link,
+    .course-linear-navigation-link {
+        padding: .4375rem .75rem;
+    }
+
+    // Boost spaces the footer with !important utilities; tighten them so Next stays on screen at 320px.
+    [data-for="course-linear-navigation-footer"] {
+        gap: $edu-space-2 !important;
+    }
+
+    .course-linear-navigation-footer-content .vr {
+        display: none;
+    }
+}
+
+// Touch targets: at least 44px for primary interactive rows on coarse pointers.
+@media (pointer: coarse) {
+    .courseindex .courseindex-item,
+    .course-linear-navigation-link,
+    .btn {
+        min-height: 2.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+
+    .course-card:hover,
+    .course-card:focus-within,
+    .edu-cta:hover .edu-cta__arrow {
+        transform: none;
+    }
+}
+
+@media (forced-colors: active) {
+    // Backgrounds are dropped in forced-colours mode; keep every boundary and state visible.
+    .card,
+    .course-card,
+    .edu-hero__panel,
+    .edu-course-hero,
+    .edu-continue,
+    .edu-course-progress,
+    .edu-next,
+    .course-content ul.topics,
+    .alert,
+    .badge,
+    .btn,
+    .dropdown-menu,
+    .modal-content,
+    .educare-welcome,
+    .educare-welcome__tags span,
+    .course-linear-navigation-link {
+        border: 1px solid CanvasText;
+    }
+
+    .edu-progress,
+    .edu-ring {
+        border: 1px solid CanvasText;
+        forced-color-adjust: none;
+    }
+
+    :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+        outline: 3px solid Highlight;
+    }
+
+    #courseindex .pageitem,
+    .mds-nav-pill--selected,
+    .nav-pills .nav-link.active {
+        outline: 2px solid Highlight;
+    }
+}

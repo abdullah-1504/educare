@@ -32,7 +32,7 @@ Do not describe the recording requirement as complete. Do not describe the stati
 ### 0:00–2:00 — Welcome and language
 
 - Start on the EduCare course page and introduce the course as a bilingual local prototype.
-- Point out the welcome panel, readable navy-on-light styling, and course navigation.
+- Point out the personalised dashboard (greeting, real progress and "Continue learning"), the course header with progress, the welcome panel and course navigation. The EduCare theme is built on Moodle's audited Boost theme.
 - Use Moodle’s language menu to switch English to Canadian French and back. Confirm you remain on the course and can still see the course progress indicators.
 
 **Say:** “The interface language and course materials support English and Canadian French. This local language-switch scenario has been checked; a full accessibility audit has not.”
@@ -61,13 +61,15 @@ Do not describe the recording requirement as complete. Do not describe the stati
 
 ### 9:00–12:00 — Role boundaries and privacy
 
-Use separate private windows and one account at a time:
+Use separate private windows and one account at a time. Each account's dashboard names its role and shows that role's tasks. The course header shows "Your access": what the account's permissions allow and what they don't. `scripts/apply-roles.php` sets these permissions from the client's account table.
 
-- **Learner — `demo_learner`:** can access learner course content; should not see the reviewer-only preview or other learners’ individual records.
-- **Coach — `demo_coach`:** demonstrate the course view; verify that individual logs/records are not available.
-- **Reviewer — `demo_reviewer`:** demonstrate the reviewer preview; verify that learner records and recordings are not available.
-- **Facilitator — `demo_facilitator`:** verify the intended course/facilitation view and that individual logs are not exposed.
-- **Administrator — `demo_admin` or `demo_admin_2`:** use only for administrator tasks.
+- **Learner — `demo_learner`:** sees their own progress and "Continue learning", and the captioned recording (their group). Should not see the reviewer preview, the Participants page or anyone else's records.
+- **Facilitator — `demo_facilitator`:** "Your role · Facilitator": open the course, Participants, post an announcement, schedule a session; can add and edit content. Verify that grades, logs, quiz reports and accommodations are not available.
+- **Content developer — `demo_content`:** "Your role · Content developer": course settings, question banks, content bank; can build quizzes, SCORM and H5P. Verify that Participants, grades and learner records are not available.
+- **Coach — `demo_coach`:** "Your role · Coach": course content only. Verify that the recording, the reviewer preview, Participants and learner records are not available.
+- **Reviewer — `demo_reviewer`:** "Your role · Advisory Council reviewer": the reviewer preview (an unpublished item). Verify that the recording and learner records are not available.
+- **Accessibility specialist — `demo_accessibility`:** "Your role · Accessibility specialist": every item including the restricted recording, quiz preview. Verify that learner records and accommodations are not available.
+- **Administrator — `demo_admin` or `demo_admin_2`:** "Your role · Administrator": accounts, cohort reports, course management, the accommodation (extra time for Demo Learner 1). The only accounts besides the learner that see individual activity.
 
 If an account sees information outside its intended role, stop the demo of that scenario and record the result for correction. Do not infer privacy compliance from the role names alone.
 

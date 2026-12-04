@@ -1,0 +1,115 @@
+// =====================================================================================================
+// EduCare design tokens: the single source of truth for colour, type, space, shape, depth and motion.
+// Every other file refers to these names. Change a value here and purge caches to restyle the site.
+//
+// Identity: warm ivory paper, deep evergreen, a saffron highlight and a touch of clay.
+// Contrast (WCAG 2.2) is noted for every text pairing.
+// =====================================================================================================
+
+// ---- Neutrals: warm paper and ink. ----
+$edu-paper: #f7f4ee;          // Page background.
+$edu-paper-deep: #efeae1;     // Recessed bands: table heads, footers, quiet panels.
+$edu-surface: #ffffff;        // Content surfaces.
+$edu-ink: #18282d;            // Text. 13.9:1 on paper, 15.6:1 on white.
+$edu-ink-soft: #33454b;       // Strong secondary text, labels.
+$edu-ink-muted: #5a676c;      // Secondary text. 5.9:1 on white, 5.3:1 on paper, 4.9:1 on paper-deep.
+$edu-line: #e6e0d5;           // Hairlines and dividers (decorative only).
+$edu-line-strong: #d6cec0;    // Stronger dividers.
+$edu-line-control: #7f8a8e;   // Form-control borders: 3.5:1 on white (WCAG 1.4.11).
+
+// ---- Brand: evergreen. ----
+$edu-brand: #1f5a52;          // Primary actions, links, focus. 7.9:1 on white; white text on it 7.9:1.
+$edu-brand-strong: #174841;   // Hover. White text on it 10.3:1.
+$edu-brand-deep: #0f302c;     // Hero depths, pressed.
+$edu-brand-tint: #e4efeb;     // Selected states. Brand text on it 6.8:1.
+$edu-brand-wash: #f1f7f4;     // Hover washes.
+$edu-on-brand-muted: #cfe3dc; // Secondary text on the brand colour: 5.9:1 on brand, 10.6:1 on deep.
+
+// ---- Accent: saffron (highlights, progress, focus on dark). Never used for text on light surfaces. ----
+$edu-accent: #e9a23b;
+$edu-accent-soft: #f2b552;    // Focus ring on the brand colour: 4.4:1 against it.
+$edu-accent-tint: #fbefd8;
+$edu-accent-text: #8a5a0b;    // Text on accent tint: 5.2:1.
+
+// ---- Clay: a warm second accent for eyebrows and categories. ----
+$edu-clay: #c2603d;
+$edu-clay-tint: #f8e6de;
+$edu-clay-text: #9a4527;      // 6.5:1 on white, 5.3:1 on clay tint.
+
+// ---- Sage: calm support colour for artwork and decoration. ----
+$edu-sage: #8fb3a0;
+
+// ---- Status. Each has a tint background and a text colour that reads on it (AA). ----
+$edu-success: #276b4a;        // On success tint: 5.5:1.
+$edu-success-tint: #e3f1e8;
+$edu-warning: $edu-accent-text;
+$edu-warning-tint: $edu-accent-tint;
+$edu-danger: #b0302b;         // On white 6.4:1, on danger tint 5.2:1. White text on it 6.4:1.
+$edu-danger-strong: #8f2420;
+$edu-danger-tint: #f9e3e0;
+$edu-info: $edu-brand;
+$edu-info-tint: $edu-brand-tint;
+
+// ---- Typography. Fraunces (display serif) for headings, Inter for interface and reading. ----
+$edu-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$edu-font-display: "Fraunces", Georgia, "Times New Roman", serif;
+$edu-font-size-base: 1rem;
+$edu-font-size-sm: .875rem;
+$edu-font-size-xs: .8125rem;
+$edu-font-size-label: .9375rem;
+$edu-line-height-base: 1.6;
+$edu-line-height-tight: 1.2;
+$edu-weight-regular: 400;
+$edu-weight-medium: 500;
+$edu-weight-semibold: 600;
+$edu-weight-bold: 700;
+
+// Type scale (about 1.2), used by Bootstrap's h1–h6 and the display sizes for heroes.
+$edu-display: unquote("clamp(2.25rem, 1.6rem + 2.2vw, 3.25rem)");
+$edu-h1: 2.125rem;
+$edu-h2: 1.625rem;
+$edu-h3: 1.3125rem;
+$edu-h4: 1.125rem;
+$edu-h5: 1rem;
+$edu-h6: .9375rem;
+$edu-eyebrow-size: .75rem;
+$edu-eyebrow-tracking: .12em;
+$edu-reading-width: 44rem;    // About 70 characters: comfortable line length for lessons.
+
+// ---- Spacing: a 4px scale. ----
+$edu-space-1: .25rem;
+$edu-space-2: .5rem;
+$edu-space-3: .75rem;
+$edu-space-4: 1rem;
+$edu-space-5: 1.5rem;
+$edu-space-6: 2rem;
+$edu-space-7: 3rem;
+$edu-space-8: 4rem;
+
+// ---- Shape. Small radii for controls, a little more for surfaces, most for heroes. ----
+$edu-radius-sm: .375rem;
+$edu-radius: .5rem;
+$edu-radius-lg: .875rem;
+$edu-radius-xl: 1.25rem;
+$edu-radius-pill: 999px;
+
+// ---- Elevation: three levels, tinted with ink rather than black. ----
+$edu-shadow-1: 0 1px 2px rgba(24, 40, 45, .05), 0 1px 1px rgba(24, 40, 45, .03);
+$edu-shadow-2: 0 2px 4px rgba(24, 40, 45, .04), 0 8px 24px -6px rgba(24, 40, 45, .10);
+$edu-shadow-3: 0 4px 8px rgba(24, 40, 45, .05), 0 24px 48px -12px rgba(24, 40, 45, .22);
+
+// ---- Focus. ----
+$edu-focus-color: $edu-brand;
+$edu-focus-width: 3px;
+$edu-focus-offset: 2px;
+
+// ---- Motion. Colour, shadow and small movements only; switched off for reduced motion. ----
+$edu-duration: 180ms;
+$edu-ease: cubic-bezier(.2, .7, .2, 1);
+$edu-transition: color $edu-duration $edu-ease, background-color $edu-duration $edu-ease,
+    border-color $edu-duration $edu-ease, box-shadow $edu-duration $edu-ease;
+
+// ---- Layout. ----
+$edu-content-width: 1180px;   // Dashboard and wide pages.
+$edu-course-width: 960px;     // Course home and activity pages.
+$edu-index-width: 320px;      // Course index drawer.

@@ -1,0 +1,320 @@
+// =====================================================================================================
+// Map the EduCare tokens onto the Moodle Design System (MDS) and Bootstrap variables.
+// This file is prepended before Boost compiles, so these values win over Boost's `!default`s and restyle
+// every core component consistently. Component rules live in the post/ partials.
+// =====================================================================================================
+
+// ---- MDS primitives: a warm grey ramp shared by the whole interface. ----
+$mds-color-gray-100: $edu-paper;
+$mds-color-gray-200: $edu-line;
+$mds-color-gray-300: $edu-line-strong;
+$mds-color-gray-400: #b9b2a6;
+$mds-color-gray-500: $edu-line-control;
+$mds-color-gray-600: $edu-ink-muted;
+$mds-color-gray-700: $edu-ink-soft;
+$mds-color-gray-800: #26363b;
+$mds-color-gray-900: $edu-ink;
+
+// ---- MDS typography. ----
+$mds-font-family-base: $edu-font-sans;
+$mds-font-size-headings-1: $edu-h1;
+$mds-font-size-headings-2: $edu-h2;
+$mds-font-size-headings-3: $edu-h3;
+$mds-font-size-headings-4: $edu-h4;
+$mds-font-size-headings-5: $edu-h5;
+$mds-font-size-headings-6: $edu-h6;
+
+// ---- MDS semantic colours. ----
+$mds-text-default: $edu-ink;
+$mds-text-subtle: $edu-ink-soft;
+$mds-text-muted: $edu-ink-muted;
+$mds-text-inverse: #ffffff;
+$mds-text-danger: $edu-danger;
+
+$mds-border-subtle: $edu-line;
+$mds-border-default: $edu-line-strong;
+
+$mds-bg-surface-default: $edu-surface;
+$mds-bg-surface-subtle: $edu-paper;
+$mds-bg-surface-strong: $edu-paper-deep;
+
+$mds-bg-interactive-primary-default: $edu-brand;
+$mds-bg-interactive-primary-hover: $edu-brand-strong;
+$mds-bg-interactive-primary-active: $edu-brand-deep;
+$mds-bg-interactive-primary-default-light: $edu-brand-tint;
+$mds-bg-interactive-primary-disabled: #a9c2bc;
+$mds-border-interactive-primary-disabled: #a9c2bc;
+$mds-text-link-primary-disabled: #7c9993;
+
+$mds-bg-interactive-secondary-default: $edu-surface;
+$mds-bg-interactive-secondary-hover: $edu-paper;
+$mds-bg-interactive-secondary-disabled: $edu-paper;
+$mds-border-interactive-secondary-default: $edu-line-control;
+$mds-border-interactive-secondary-hover: $edu-ink-muted;
+$mds-border-interactive-secondary-active: $edu-ink-soft;
+
+$mds-bg-interactive-danger-default: $edu-danger;
+$mds-bg-interactive-danger-hover: $edu-danger-strong;
+$mds-bg-interactive-danger-active: #721c19;
+$mds-bg-interactive-danger-default-light: $edu-danger-tint;
+$mds-bg-interactive-danger-disabled: #e8b9b5;
+$mds-focus-danger: $edu-danger;
+
+$mds-bg-nav-pill-selected: $edu-brand-tint;
+$mds-bg-nav-pill-hover: $edu-brand-wash;
+$mds-bg-nav-pill-pressed: #d4e6df;
+
+// Feedback (badges, alerts): tint background, readable text, quiet border.
+$mds-bg-feedback-primary-subtle: $edu-brand-tint;
+$mds-bg-feedback-primary-light: $edu-brand-wash;
+$mds-bg-feedback-primary-default: $edu-brand;
+$mds-text-feedback-primary: $edu-brand-strong;
+$mds-border-feedback-primary: #bcd6cd;
+
+$mds-bg-feedback-secondary-subtle: $edu-paper-deep;
+$mds-bg-feedback-secondary-default: $edu-line-strong;
+$mds-bg-feedback-secondary-dark: $edu-ink-soft;
+$mds-text-feedback-secondary: $edu-ink-soft;
+$mds-border-feedback-secondary: $edu-line-strong;
+
+$mds-bg-feedback-success-subtle: $edu-success-tint;
+$mds-bg-feedback-success-light: #f1f8f4;
+$mds-bg-feedback-success-default: $edu-success;
+$mds-text-feedback-success: $edu-success;
+$mds-border-feedback-success: #bfdcca;
+
+$mds-bg-feedback-warning-subtle: $edu-warning-tint;
+$mds-bg-feedback-warning-light: #fdf7ec;
+$mds-bg-feedback-warning-default: $edu-accent;
+$mds-text-feedback-warning: $edu-warning;
+$mds-border-feedback-warning: #efd3a4;
+
+$mds-bg-feedback-danger-subtle: $edu-danger-tint;
+$mds-bg-feedback-danger-light: #fcf1ef;
+$mds-text-feedback-danger: $edu-danger;
+$mds-border-feedback-danger: #ecc0bb;
+
+$mds-bg-feedback-info-subtle: $edu-brand-tint;
+$mds-bg-feedback-info-light: $edu-brand-wash;
+$mds-bg-feedback-info-default: $edu-brand;
+$mds-text-feedback-info: $edu-brand-strong;
+$mds-border-feedback-info: #bcd6cd;
+
+
+// ---- Bootstrap: theme colours. ----
+$primary: $edu-brand;
+$secondary: $edu-line-strong;
+$success: $edu-success;
+$info: $edu-brand;
+$warning: $edu-accent;
+$danger: $edu-danger;
+$light: $edu-paper;
+$dark: $edu-ink;
+$color-contrast-dark: $edu-ink;
+
+$primary-bg-subtle: $edu-brand-tint;
+$primary-text-emphasis: $edu-brand-strong;
+$primary-border-subtle: #bcd6cd;
+$secondary-bg-subtle: $edu-paper-deep;
+$secondary-text-emphasis: $edu-ink-soft;
+$secondary-border-subtle: $edu-line-strong;
+$success-bg-subtle: $edu-success-tint;
+$success-text-emphasis: $edu-success;
+$success-border-subtle: #bfdcca;
+$info-bg-subtle: $edu-brand-tint;
+$info-text-emphasis: $edu-brand-strong;
+$info-border-subtle: #bcd6cd;
+$warning-bg-subtle: $edu-warning-tint;
+$warning-text-emphasis: $edu-warning;
+$warning-border-subtle: #efd3a4;
+$danger-bg-subtle: $edu-danger-tint;
+$danger-text-emphasis: $edu-danger;
+$danger-border-subtle: #ecc0bb;
+$light-bg-subtle: $edu-paper;
+$light-border-subtle: $edu-line;
+
+// ---- Bootstrap: body, text and links. Paper is the page; content sits on white surfaces. ----
+$body-bg: $edu-paper;
+$body-color: $edu-ink;
+$body-secondary-color: $edu-ink-muted;
+$body-tertiary-color: $edu-ink-muted;
+$body-secondary-bg: $edu-paper-deep;
+$body-tertiary-bg: $edu-paper;
+$text-muted: $edu-ink-muted;
+$headings-color: $edu-ink;
+$link-color: $edu-brand;
+$link-hover-color: $edu-brand-strong;
+$link-decoration: none;
+$link-hover-decoration: underline;
+$border-color: $edu-line;
+
+// ---- Bootstrap: typography. ----
+$font-family-sans-serif: $edu-font-sans;
+$font-size-base: $edu-font-size-base;
+$font-size-sm: $edu-font-size-sm;
+$line-height-base: $edu-line-height-base;
+$font-weight-semibold: $edu-weight-semibold;
+$font-weight-bold: $edu-weight-bold;
+$headings-font-weight: $edu-weight-semibold;
+$headings-line-height: $edu-line-height-tight;
+$headings-margin-bottom: $edu-space-3;
+$h1-font-size: $edu-h1;
+$h2-font-size: $edu-h2;
+$h3-font-size: $edu-h3;
+$h4-font-size: $edu-h4;
+$h5-font-size: $edu-h5;
+$h6-font-size: $edu-h6;
+$small-font-size: $edu-font-size-sm;
+$lead-font-size: 1.1875rem;
+$lead-font-weight: $edu-weight-regular;
+
+// ---- Bootstrap: shape and depth. ----
+$border-radius: $edu-radius;
+$border-radius-sm: $edu-radius-sm;
+$border-radius-lg: $edu-radius-lg;
+$border-radius-xl: $edu-radius-xl;
+$border-radius-pill: $edu-radius-pill;
+$box-shadow: $edu-shadow-2;
+$box-shadow-sm: $edu-shadow-1;
+$box-shadow-lg: $edu-shadow-3;
+$enable-shadows: false;
+$enable-gradients: false;
+
+// ---- Bootstrap: focus. Boost draws most focus states as this halo. ----
+$focus-ring-color: rgba($edu-brand, .55);
+$focus-ring-opacity: .55;
+$input-focus-border-color: $edu-brand;
+$component-active-bg: $edu-brand;
+
+// ---- Bootstrap: buttons. ----
+$btn-font-weight: $edu-weight-semibold;
+$btn-padding-y: .5625rem;
+$btn-padding-x: 1.125rem;
+$btn-font-size: $edu-font-size-label;
+$btn-padding-y-sm: .3125rem;
+$btn-padding-x-sm: .75rem;
+$btn-padding-y-lg: .75rem;
+$btn-padding-x-lg: 1.5rem;
+$btn-border-radius: $edu-radius;
+$btn-border-radius-sm: $edu-radius-sm;
+$btn-border-radius-lg: $edu-radius;
+$btn-transition: $edu-transition;
+
+// ---- Bootstrap: forms. ----
+$input-bg: $edu-surface;
+$input-color: $edu-ink;
+$input-border-color: $edu-line-control;
+$input-padding-y: .5625rem;
+$input-padding-x: .875rem;
+$input-border-radius: $edu-radius;
+$input-placeholder-color: $edu-ink-muted;
+$input-disabled-bg: $edu-paper;
+$input-group-addon-bg: $edu-paper;
+$form-select-bg: $edu-surface;
+$form-label-font-weight: $edu-weight-medium;
+$form-text-color: $edu-ink-muted;
+$form-check-input-bg: $edu-surface;
+$form-check-input-border: 1px solid $edu-line-control;
+$form-check-input-checked-bg-color: $edu-brand;
+$form-check-input-checked-border-color: $edu-brand;
+$form-switch-color: $edu-line-control;
+$form-feedback-invalid-color: $edu-danger;
+$form-feedback-valid-color: $edu-success;
+
+// ---- Bootstrap: surfaces that would otherwise follow the paper body colour. ----
+$card-bg: $edu-surface;
+$card-border-color: $edu-line;
+$card-border-radius: $edu-radius-lg;
+$card-cap-bg: $edu-surface;
+$card-spacer-y: $edu-space-5;
+$card-spacer-x: $edu-space-5;
+$dropdown-bg: $edu-surface;
+$modal-content-bg: $edu-surface;
+$popover-bg: $edu-surface;
+$toast-background-color: $edu-surface;
+$list-group-bg: $edu-surface;
+$offcanvas-bg-color: $edu-surface;
+$accordion-bg: $edu-surface;
+
+// ---- Bootstrap: tables. ----
+$table-color: $edu-ink;
+$table-bg: $edu-surface;
+$table-cell-padding-y: .75rem;
+$table-cell-padding-x: .875rem;
+$table-cell-padding-y-sm: .375rem;
+$table-cell-padding-x-sm: .5rem;
+$table-th-font-weight: $edu-weight-semibold;
+$table-border-color: $edu-line;
+$table-striped-bg: #fbf9f5;
+$table-hover-bg: $edu-brand-wash;
+$table-active-bg: $edu-brand-tint;
+
+// ---- Bootstrap: navigation, dropdowns, modals, pagination, badges, alerts. ----
+$nav-tabs-border-color: $edu-line;
+$nav-link-color: $edu-ink-soft;
+$nav-link-hover-color: $edu-brand-strong;
+$dropdown-border-color: $edu-line;
+$dropdown-border-radius: $edu-radius-lg;
+$dropdown-box-shadow: $edu-shadow-3;
+$dropdown-link-color: $edu-ink;
+$dropdown-link-active-color: $edu-brand-strong;
+$dropdown-link-active-bg: $edu-brand-tint;
+$dropdown-padding-y: .375rem;
+$dropdown-item-padding-y: .5rem;
+$modal-content-border-color: transparent;
+$modal-content-border-radius: $edu-radius-xl;
+$modal-content-box-shadow-xs: $edu-shadow-3;
+$modal-content-box-shadow-sm-up: $edu-shadow-3;
+$modal-header-border-color: $edu-line;
+$modal-footer-border-color: $edu-line;
+$modal-backdrop-bg: $edu-brand-deep;
+$modal-backdrop-opacity: .45;
+$pagination-color: $edu-brand;
+$pagination-bg: $edu-surface;
+$pagination-border-color: $edu-line;
+$pagination-hover-bg: $edu-brand-wash;
+$pagination-active-bg: $edu-brand;
+$pagination-active-border-color: $edu-brand;
+$pagination-active-color: #ffffff;
+$badge-font-weight: $edu-weight-semibold;
+$badge-border-radius: $edu-radius-pill;
+$alert-border-radius: $edu-radius-lg;
+$progress-bg: $edu-paper-deep;
+$progress-bar-bg: $edu-brand;
+$progress-border-radius: $edu-radius-pill;
+$list-group-border-color: $edu-line;
+$list-group-hover-bg: $edu-brand-wash;
+$list-group-active-bg: $edu-brand-tint;
+$list-group-active-color: $edu-brand-strong;
+$list-group-active-border-color: #bcd6cd;
+$popover-border-color: $edu-line;
+$popover-box-shadow: $edu-shadow-3;
+$tooltip-bg: $edu-ink;
+$toast-border-color: $edu-line;
+$breadcrumb-divider-color: $edu-ink-muted;
+$breadcrumb-active-color: $edu-ink-muted;
+
+// ---- Moodle (Boost) component variables. ----
+$courseindex-item-page-bg: $edu-brand-tint;
+$courseindex-link-color-selected: $edu-brand-strong;
+$activity-border-radius: $edu-radius-lg;
+$drawer-width: $edu-index-width;
+$drawer-left-width: $edu-index-width;
+$drawer-bg: $edu-surface;
+$drawer-left-bg-color: $edu-surface;
+$drawer-right-bg-color: $edu-surface;
+$drawer-shadow-color: rgba(24, 40, 45, .08);
+$course-content-maxwidth: $edu-course-width;
+$primary-light-background: $edu-brand-wash;
+$primary-light-border: #bcd6cd;
+$primary-light-hover: $edu-brand-tint;
+$login-layout-left-bg: $edu-brand-deep;
+$login-input-bg: $edu-surface;
+
+// Activity icon colours (Boost recolours the monochrome icons with these). Tiles get matching tints in post/_course.scss.
+$activity-icon-administration-bg: $edu-ink-soft;
+$activity-icon-assessment-bg: $edu-clay-text;
+$activity-icon-collaboration-bg: #2d5560;
+$activity-icon-communication-bg: $edu-accent-text;
+$activity-icon-content-bg: $edu-brand;
+$activity-icon-interactivecontent-bg: #6d4a7e;

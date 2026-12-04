@@ -1,0 +1,470 @@
+// =====================================================================================================
+// Course home: the syllabus sheet, sections, activities and the course index drawer.
+// =====================================================================================================
+
+// ---- The syllabus: one white sheet, sections divided by hairlines and numbered. ----
+.course-content {
+    ul.topics,
+    ul.weeks,
+    [data-for="course_sectionlist"] {
+        counter-reset: edu-section;
+        padding: $edu-space-2 $edu-space-5;
+        border: 1px solid $edu-line;
+        border-radius: $edu-radius-xl;
+        background-color: $edu-surface;
+        box-shadow: $edu-shadow-1;
+
+        > li.course-section {
+            margin: 0;
+            border: 0;
+
+            & + li.course-section {
+                border-top: 1px solid $edu-line;
+            }
+
+            > .section-item {
+                margin: 0;
+                padding: $edu-space-3 0;
+                border: 0;
+                border-radius: 0;
+                background-color: transparent;
+            }
+
+            &:not(#section-0) {
+                counter-increment: edu-section;
+
+                > .section-item > .course-section-header .sectionname::before {
+                    content: counter(edu-section, decimal-leading-zero);
+                    // Decorative: the alternative-text form keeps the numeral out of the heading's accessible name.
+                    content: unquote("counter(edu-section, decimal-leading-zero) / \"\"");
+                    flex: none;
+                    width: 2.25rem;
+                    font-style: italic;
+                    font-weight: 400;
+                    color: $edu-clay;
+                }
+            }
+        }
+    }
+}
+
+.course-section-header {
+    align-items: center;
+    padding-block: $edu-space-2;
+
+    .sectionname,
+    h3.sectionname {
+        font-family: $edu-font-display;
+        font-size: 1.5rem;
+        font-weight: 560;
+        letter-spacing: -.012em;
+        color: $edu-ink;
+
+        a {
+            color: inherit;
+
+            &:hover {
+                color: $edu-brand;
+            }
+        }
+    }
+
+    // Collapse toggle: a soft circular button.
+    .icons-collapse-expand.btn-icon {
+        width: 2.25rem;
+        height: 2.25rem;
+        border: 1px solid $edu-line;
+        border-radius: 50%;
+        background-color: $edu-surface;
+        color: $edu-ink-soft;
+        transition: $edu-transition;
+
+        &:hover {
+            background-color: $edu-brand-wash;
+            border-color: $edu-line-strong;
+            color: $edu-brand;
+        }
+    }
+}
+
+// Section summaries: quiet supporting text aligned with the title.
+.course-section .summarytext {
+    max-width: $edu-reading-width;
+    color: $edu-ink-muted;
+
+    p {
+        margin-bottom: $edu-space-1;
+    }
+}
+
+.course-section .course-content-item-content {
+    padding-inline-start: 3.25rem;
+}
+
+// One level of containers only: the sheet is the surface, activities are rows on it.
+.course-section .section-item .course-content-item-content .section-content-inner {
+    margin-top: $edu-space-3;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+}
+
+// ---- Activities: rows with an icon tile, separated by hairlines. ----
+.course-section ul.section > li.activity {
+    margin: 0;
+
+    & + li.activity > .activity-item {
+        border-top: 1px solid $edu-line;
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+    }
+}
+
+.activity-item {
+    padding: $edu-space-3;
+    border: 0;
+    border-radius: $edu-radius;
+    background-color: transparent;
+    transition: $edu-transition;
+
+    &:hover:not(:has(.delegated-section)) {
+        background-color: $edu-paper;
+    }
+
+    .activityname {
+        a {
+            font-weight: $edu-weight-semibold;
+            color: $edu-ink;
+        }
+
+        .instancename {
+            color: inherit;
+        }
+    }
+
+    &:hover .activityname a {
+        color: $edu-brand;
+    }
+
+    .activity-altcontent,
+    .activity-description {
+        color: $edu-ink-muted;
+    }
+}
+
+// Activity icons: rounded tiles in the purpose colour.
+.activityiconcontainer {
+    border-radius: $edu-radius;
+
+    &.smaller {
+        width: 2.75rem;
+        height: 2.75rem;
+        max-width: 2.75rem;
+        max-height: 2.75rem;
+    }
+}
+
+.activity-information,
+[data-region="activity-information"] {
+    color: $edu-ink-soft;
+}
+
+// Completion and date chips.
+.activity-dates,
+.activity-completion {
+    font-size: $edu-font-size-sm;
+}
+
+[data-region="completion-info"] .btn,
+.completion-dropdown .btn,
+.activity-completion .btn {
+    border-radius: $edu-radius-pill;
+    font-size: $edu-font-size-sm;
+}
+
+.btn-success,
+.completion-dropdown .btn-success {
+    @include button-variant(
+        $edu-success-tint,
+        #bfdcca,
+        $color: $edu-success,
+        $hover-background: #d3e9db,
+        $hover-border: #a9cfb8,
+        $hover-color: $edu-success,
+        $active-background: #c5e1cf,
+        $active-border: #a9cfb8,
+        $active-color: $edu-success
+    );
+}
+
+// Restricted and hidden notes.
+.availabilityinfo,
+.section_availability .availabilityinfo {
+    border-radius: $edu-radius;
+    background-color: $edu-paper;
+    color: $edu-ink-soft;
+}
+
+// Highlighted ("current") section.
+.course-section.current > .section-item {
+    position: relative;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset-block: $edu-space-4;
+        inset-inline-start: -$edu-space-5;
+        width: 3px;
+        border-radius: 3px;
+        background-color: $edu-accent;
+    }
+}
+
+// The section list "Collapse all" link.
+.course-content .collapse-sections,
+#collapsesections {
+    font-size: $edu-font-size-sm;
+    font-weight: $edu-weight-medium;
+    color: $edu-ink-soft;
+}
+
+// ---- Course content authored with EduCare classes (the course welcome panel). ----
+.educare-welcome {
+    position: relative;
+    margin: $edu-space-2 0 $edu-space-4;
+    padding: $edu-space-6;
+    border-radius: $edu-radius-lg;
+    background:
+        radial-gradient(60% 120% at 100% 0%, rgba($edu-accent, .18), transparent 60%),
+        $edu-paper;
+
+    h2 {
+        margin: 0 0 $edu-space-2;
+        font-size: unquote("clamp(1.75rem, 1.4rem + 1vw, 2.25rem)");
+        font-weight: 500;
+        letter-spacing: -.02em;
+        color: $edu-ink;
+        font-variation-settings: "SOFT" 50, "WONK" 1;
+    }
+
+    p {
+        max-width: 38rem;
+        color: $edu-ink-soft;
+        font-size: 1.0625rem;
+    }
+}
+
+.educare-welcome__eyebrow {
+    margin-bottom: $edu-space-2 !important;
+    font-size: $edu-eyebrow-size !important;
+    font-weight: $edu-weight-semibold;
+    letter-spacing: $edu-eyebrow-tracking;
+    text-transform: uppercase;
+    color: $edu-clay-text !important;
+}
+
+.educare-welcome__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: $edu-space-2;
+    margin: $edu-space-3 0 $edu-space-4;
+    padding: .625rem 1.25rem;
+    border-radius: $edu-radius;
+    background-color: $edu-brand;
+    color: #fff;
+    font-weight: $edu-weight-semibold;
+    text-decoration: none;
+    box-shadow: $edu-shadow-1;
+    transition: $edu-transition;
+
+    &:hover,
+    &:focus {
+        background-color: $edu-brand-strong;
+        color: #fff;
+        text-decoration: none;
+    }
+}
+
+.educare-welcome__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $edu-space-2;
+
+    span {
+        padding: .1875rem .75rem;
+        border-radius: $edu-radius-pill;
+        background-color: $edu-accent-tint;
+        color: $edu-accent-text;
+        font-size: $edu-font-size-sm;
+        font-weight: $edu-weight-medium;
+    }
+}
+
+// ---- Course index drawer: room for full lesson names, clear current item and completion. ----
+#theme_boost-drawers-courseindex {
+    .drawerheader {
+        padding-inline: $edu-space-4;
+    }
+}
+
+#courseindexdrawerheading .courseindex-link {
+    display: block;
+    font-family: $edu-font-display;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: normal;
+    color: $edu-ink;
+}
+
+#courseindexdrawercontrols {
+    hr {
+        border-color: $edu-line;
+    }
+
+    .courseindex-collapsemenu {
+        font-size: $edu-font-size-sm;
+        font-weight: $edu-weight-medium;
+        color: $edu-ink-soft;
+
+        &:hover {
+            color: $edu-brand;
+        }
+    }
+}
+
+.courseindex {
+    // Full names: wrap instead of truncating.
+    .courseindex-link.text-truncate,
+    .courseindex-section-title .text-truncate {
+        overflow: visible;
+        text-overflow: clip;
+        white-space: normal;
+    }
+
+    .courseindex-section {
+        margin-bottom: $edu-space-1;
+    }
+
+    .courseindex-item {
+        align-items: flex-start;
+        padding: .4375rem .625rem;
+        border-radius: $edu-radius;
+        line-height: 1.4;
+        transition: $edu-transition;
+
+        &:hover {
+            background-color: $edu-paper;
+        }
+    }
+
+    .courseindex-section-title {
+        padding-top: .625rem;
+        padding-bottom: .5rem;
+
+        .courseindex-link,
+        > span {
+            font-size: .9375rem;
+            font-weight: $edu-weight-semibold;
+            color: $edu-ink;
+        }
+
+        .courseindex-chevron {
+            margin-top: .125rem;
+            color: $edu-ink-muted;
+        }
+    }
+
+    // Activities hang from a fine rail under their section.
+    .courseindex-sectioncontent {
+        position: relative;
+        margin-inline-start: .9375rem;
+        padding-inline-start: .25rem;
+        border-inline-start: 1px solid $edu-line;
+
+        .courseindex-item {
+            font-size: $edu-font-size-sm;
+
+            .courseindex-link {
+                color: $edu-ink-soft;
+            }
+        }
+    }
+
+    // Completion markers: a filled check for done, an open ring for to do.
+    .completioninfo {
+        flex: none;
+        margin-top: .1875rem;
+
+        .icon {
+            margin-inline-end: .375rem;
+        }
+
+        &.completion_complete .icon {
+            color: $edu-success;
+        }
+
+        &.completion_incomplete .icon {
+            color: $edu-line-control;
+        }
+
+        &.completion_fail .icon {
+            color: $edu-danger;
+        }
+    }
+
+    // The page being viewed: tint, bold and an accent bar.
+    .courseindex-item.pageitem,
+    .pageitem {
+        background-color: $edu-brand-tint;
+        box-shadow: inset 3px 0 0 $edu-brand;
+
+        .courseindex-link,
+        a {
+            color: $edu-brand-strong !important;
+            font-weight: $edu-weight-semibold;
+        }
+    }
+
+    .current-badge {
+        background-color: $edu-accent-tint !important;
+        color: $edu-accent-text !important;
+    }
+
+    .dimmed .courseindex-link {
+        color: $edu-ink-muted;
+    }
+}
+
+// Activity icon tiles: a tint of each purpose colour behind the recoloured icon.
+$edu-activity-tiles: (
+    "administration": $edu-paper-deep,
+    "assessment": $edu-clay-tint,
+    "collaboration": #e4ecef,
+    "communication": $edu-accent-tint,
+    "content": $edu-brand-tint,
+    "interactivecontent": #efe7f2,
+);
+
+@each $purpose, $tint in $edu-activity-tiles {
+    .activityiconcontainer.#{$purpose}:not(.isbranded) {
+        background-color: $tint;
+    }
+}
+
+.activityiconcontainer:not(.isbranded):not(.administration):not(.assessment):not(.collaboration):not(.communication):not(.content):not(.interactivecontent) {
+    background-color: $edu-paper-deep;
+}
+
+.activityiconcontainer:not(.isbranded) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    .activityicon {
+        width: 56%;
+        height: 56%;
+        max-width: 56%;
+        max-height: 56%;
+    }
+}

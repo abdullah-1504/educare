@@ -1,0 +1,808 @@
+// =====================================================================================================
+// Every other page, in the language of the dashboard and course headers: an editorial page header,
+// white sheets for content, and treatments for account, administration, calendar, catalogue,
+// messaging, quiz, forum and certificate pages.
+// =====================================================================================================
+
+// A white sheet on the paper page, the surface used by the course syllabus and the lesson text.
+@mixin edu-sheet($pad-y: $edu-space-5, $pad-x: $edu-space-6) {
+    padding: $pad-y $pad-x;
+    border: 1px solid $edu-line;
+    border-radius: $edu-radius-xl;
+    background-color: $edu-surface;
+    box-shadow: $edu-shadow-1;
+}
+
+// A short saffron stroke followed by a hairline: the rule under page headers and tab rows.
+@mixin edu-rule {
+    background-image: linear-gradient(to right, $edu-accent 0 2.5rem, $edu-line 2.5rem);
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    background-size: 100% 1px;
+}
+
+// ---- Page header (templates/header_page.mustache). ----
+#page-header.edu-pagehead {
+    padding-top: $edu-space-6;
+    padding-bottom: $edu-space-5;
+
+    .edu-pagehead__eyebrow {
+        display: flex;
+        align-items: center;
+        gap: $edu-space-2;
+        margin: 0 0 $edu-space-2;
+        color: $edu-clay-text;
+        font-size: $edu-eyebrow-size;
+        font-weight: $edu-weight-semibold;
+        letter-spacing: $edu-eyebrow-tracking;
+        line-height: 1.4;
+        text-transform: uppercase;
+
+        // A saffron dash leads the label.
+        &::before {
+            content: "";
+            flex: none;
+            width: 1.25rem;
+            height: 2px;
+            border-radius: 2px;
+            background-color: $edu-accent;
+        }
+    }
+
+    .page-header-headings h1,
+    h1 {
+        font-size: unquote("clamp(1.875rem, 1.45rem + 1.4vw, 2.625rem)");
+        font-weight: 520;
+        line-height: 1.12;
+        letter-spacing: -.022em;
+        font-variation-settings: "SOFT" 50, "WONK" 0;
+        text-wrap: balance;
+    }
+
+    // Headings rendered as .h2 by core (user pages) take the page-title size too.
+    h1.h2 {
+        font-size: unquote("clamp(1.875rem, 1.45rem + 1.4vw, 2.625rem)");
+    }
+}
+
+// The rule under the header, unless a row of tabs follows: then the tab row carries it.
+// It is drawn on the inner wrapper so it starts exactly where the text starts.
+#page-header.edu-pagehead:not(:has(+ .secondary-navigation)):not(:has(.page-header-image .userinitials, .page-header-image .userpicture)) {
+    margin-bottom: $edu-space-5;
+    padding-bottom: 0;
+
+    > .w-100 {
+        padding-bottom: $edu-space-5;
+        @include edu-rule;
+    }
+}
+
+// ---- People: a page header about a person sits on the evergreen surface of the dashboard. ----
+#page-header.edu-pagehead:has(.page-context-header .page-header-image :is(.userinitials, .userpicture)) {
+    @include edu-deep-surface;
+    margin-top: $edu-space-5;
+    margin-bottom: $edu-space-6;
+    padding: $edu-space-6 $edu-space-7;
+    border-radius: $edu-radius-xl;
+    box-shadow: $edu-shadow-2;
+    // Header action menus must not be clipped; the contour layer follows the corners instead.
+    overflow: visible;
+
+    &::before {
+        border-radius: inherit;
+    }
+
+    @media (max-width: 575.98px) {
+        padding: $edu-space-5;
+    }
+
+    // As on the dashboard: saffron is too light for small text on plain evergreen (4.4:1).
+    .edu-pagehead__eyebrow {
+        color: $edu-on-brand-muted;
+
+        &::before {
+            background-color: $edu-accent-soft;
+        }
+    }
+
+    h1,
+    .page-header-headings h1 {
+        color: #fff;
+    }
+
+    .breadcrumb .breadcrumb-item,
+    .breadcrumb .breadcrumb-item a,
+    .breadcrumb-item + .breadcrumb-item::before {
+        color: $edu-on-brand-muted;
+    }
+
+    .breadcrumb .breadcrumb-item a:hover {
+        color: #fff;
+    }
+
+    .page-context-header {
+        gap: $edu-space-5;
+        margin-bottom: 0 !important;
+    }
+
+    .page-header-image {
+        .userinitials,
+        .userpicture {
+            box-shadow: 0 0 0 3px $edu-brand, 0 0 0 5px $edu-accent-soft;
+        }
+
+        .userinitials {
+            background-color: $edu-brand-tint;
+            color: $edu-brand-strong;
+            font-family: $edu-font-display;
+            font-weight: 560;
+        }
+    }
+
+    // The "Message" and contact links beside the name.
+    .header-button-group .btn {
+        border: 1px solid rgba(255, 255, 255, .4);
+        border-radius: $edu-radius-pill;
+        color: #fff;
+
+        .icon {
+            color: inherit;
+        }
+
+        &:hover,
+        &:focus-visible {
+            background-color: rgba(255, 255, 255, .12);
+            color: #fff;
+        }
+    }
+
+    // "Reset page to default" and other header buttons stay light on the dark surface.
+    .btn-secondary {
+        border-color: transparent;
+        background-color: rgba(255, 255, 255, .92);
+    }
+}
+
+// ---- Data tables: one white sheet with a recessed header row. ----
+// Tables inside cards (quiz attempt summaries) are left as they are: the card is their frame.
+#region-main :is(.generaltable, table.flexible, table.reportbuilder-table, .user-grade):not(#user-grades):not(.calendartable):not(.card *) {
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid $edu-line;
+    border-radius: $edu-radius-lg;
+    background-color: $edu-surface;
+
+    > :is(thead, tbody, tfoot) > tr > :is(th, td) {
+        padding: .75rem 1rem;
+    }
+
+    > thead > tr > th {
+        background-color: $edu-paper-deep;
+        color: $edu-ink-soft;
+        font-size: $edu-font-size-xs;
+        font-weight: $edu-weight-semibold;
+        letter-spacing: .01em;
+        text-transform: none;
+
+        a {
+            color: inherit;
+        }
+    }
+
+    > thead > tr:first-child > th:first-child {
+        border-top-left-radius: calc(#{$edu-radius-lg} - 1px);
+    }
+
+    > thead > tr:first-child > th:last-child {
+        border-top-right-radius: calc(#{$edu-radius-lg} - 1px);
+    }
+
+    > tbody > tr:last-child > :is(th, td) {
+        border-bottom: 0;
+    }
+
+    > tbody > tr:hover > :is(th, td) {
+        background-color: $edu-brand-wash;
+    }
+}
+
+// ---- Long forms (course settings, activity settings, profile editing): each section is a card. ----
+#region-main form.mform:not(.simplesearchform):not(.unresponsive) > fieldset:not(.hidden) {
+    margin-bottom: $edu-space-4;
+    @include edu-sheet($edu-space-4, $edu-space-5);
+
+    &.collapsible {
+        border-bottom: 1px solid $edu-line;
+        padding-bottom: $edu-space-4;
+    }
+
+    > legend {
+        float: none;
+        width: auto;
+        margin-bottom: 0;
+        padding: 0;
+    }
+
+    .ftoggler .fheader,
+    > legend {
+        font-family: $edu-font-display;
+        font-size: $edu-h4;
+        font-weight: 560;
+        color: $edu-ink;
+    }
+
+    .fcontainer {
+        padding-top: $edu-space-3;
+    }
+}
+
+// The submit buttons of a long form sit after the last card.
+#region-main form.mform > .fitem:last-child,
+#region-main form.mform > [data-groupname="buttonar"] {
+    padding-top: $edu-space-3;
+}
+
+// ---- Profile: details as label/value pairs. ----
+.userprofile {
+    .card {
+        border-color: $edu-line;
+        border-radius: $edu-radius-xl;
+    }
+
+    .card-body h3,
+    .node_category h3 {
+        display: flex;
+        align-items: center;
+        gap: $edu-space-2;
+        font-size: $edu-h4;
+        font-weight: 560;
+
+        &::before {
+            content: "";
+            flex: none;
+            width: .5rem;
+            height: .5rem;
+            border-radius: 50%;
+            background-color: $edu-accent;
+        }
+    }
+
+    dl dt {
+        color: $edu-ink-muted;
+        font-size: $edu-font-size-xs;
+        font-weight: $edu-weight-semibold;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+    }
+
+    dl dd {
+        margin-bottom: $edu-space-4;
+        color: $edu-ink;
+    }
+}
+
+// ---- Preferences and other link lists in cards: rows with a chevron. ----
+#page-user-preferences,
+#page-course-admin,
+#page-grade-edit-tree-index {
+    #region-main .card {
+        height: calc(100% - #{$edu-space-4});
+        border-color: $edu-line;
+        border-radius: $edu-radius-xl;
+
+        h3,
+        h4,
+        .card-title {
+            margin-bottom: $edu-space-3;
+            font-size: $edu-h4;
+            font-weight: 560;
+        }
+
+        ul,
+        .list-unstyled {
+            margin: 0 (-$edu-space-2);
+            padding: 0;
+            list-style: none;
+        }
+
+        li > a,
+        .card-body > div > a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: $edu-space-2;
+            padding: .4rem $edu-space-2;
+            border-radius: $edu-radius;
+            color: $edu-ink-soft;
+            text-decoration: none;
+            transition: $edu-transition;
+
+            &::after {
+                content: "\203A";
+                content: unquote('"\\203A" / ""');
+                color: $edu-line-control;
+                font-size: 1.125rem;
+                line-height: 1;
+            }
+
+            &:hover,
+            &:focus-visible {
+                background-color: $edu-brand-wash;
+                color: $edu-brand-strong;
+            }
+        }
+    }
+}
+
+// ---- Site administration: categories as a sheet of headed link groups. ----
+#page-admin-search,
+.path-admin-category,
+body[id^="page-admin-category"] {
+    #region-main .tab-content > .tab-pane > .container-fluid,
+    #region-main [role="main"] > .container-fluid:has(> .row > .col-sm-3) {
+        @include edu-sheet($edu-space-3, $edu-space-6);
+
+        > hr {
+            margin: 0;
+            border-color: $edu-line;
+            opacity: 1;
+        }
+
+        > .row {
+            padding-top: $edu-space-4;
+            padding-bottom: $edu-space-4;
+        }
+
+        h4 {
+            margin: 0;
+            font-family: $edu-font-display;
+            font-size: $edu-h4;
+            font-weight: 560;
+
+            a {
+                color: $edu-ink;
+            }
+        }
+
+        ul.list-unstyled {
+            columns: 2 16rem;
+            column-gap: $edu-space-6;
+            margin: 0;
+
+            li {
+                break-inside: avoid;
+                padding: .2rem 0;
+            }
+
+            a {
+                color: $edu-brand;
+            }
+        }
+    }
+
+    // The tabs of the administration index.
+    #region-main .nav-tabs {
+        gap: $edu-space-1;
+        border-bottom: 0;
+    }
+}
+
+// Admin setting pages: each setting is a row on a sheet.
+#adminsettings {
+    fieldset {
+        @include edu-sheet($edu-space-3, $edu-space-6);
+        margin-bottom: $edu-space-5;
+    }
+
+    .form-item {
+        padding: $edu-space-4 0;
+        border-bottom: 1px solid $edu-line;
+
+        &:last-child {
+            border-bottom: 0;
+        }
+
+        .form-label label {
+            font-weight: $edu-weight-semibold;
+        }
+
+        .form-shortname {
+            color: $edu-ink-muted;
+        }
+
+        .form-defaultinfo,
+        .form-description {
+            color: $edu-ink-muted;
+        }
+    }
+}
+
+// ---- Calendar: a white month sheet; weekends recessed; today in evergreen. ----
+.path-calendar .maincalendar {
+    .calendarwrapper {
+        @include edu-sheet($edu-space-4, $edu-space-5);
+    }
+
+    .calendar-controls {
+        margin-bottom: $edu-space-3;
+
+        .current,
+        h2,
+        h3 {
+            font-family: $edu-font-display;
+            font-weight: 540;
+        }
+
+        a {
+            font-weight: $edu-weight-medium;
+        }
+    }
+
+    table.calendarmonth {
+        border-collapse: separate;
+        border-spacing: 0;
+
+        th {
+            padding-bottom: $edu-space-2;
+            border: 0;
+            border-bottom: 1px solid $edu-line-strong;
+            color: $edu-ink-muted;
+            font-size: $edu-font-size-xs;
+            font-weight: $edu-weight-semibold;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+
+        td {
+            border: 1px solid $edu-line;
+            transition: $edu-transition;
+
+            &.weekend {
+                background-color: $edu-paper;
+            }
+
+            &.dayblank {
+                background-color: transparent;
+            }
+
+            &:hover:not(.dayblank) {
+                background-color: $edu-brand-wash;
+            }
+        }
+
+        .day-number {
+            font-weight: $edu-weight-medium;
+        }
+
+        .today .day-number-circle {
+            background-color: $edu-brand;
+            color: #fff;
+        }
+
+        // Events: tinted chips in the EduCare palette.
+        [data-region="event-item"] a,
+        .calendar_event_course,
+        .calendar_event_site,
+        .calendar_event_user,
+        .calendar_event_group {
+            border-radius: $edu-radius-sm;
+        }
+    }
+
+    .bottom {
+        margin-top: $edu-space-4;
+    }
+}
+
+// ---- Course catalogue and search results: courses as cards. ----
+.course_category_tree,
+.course-search-result {
+    .coursebox {
+        position: relative;
+        margin-bottom: $edu-space-4;
+        padding: $edu-space-5 $edu-space-6 $edu-space-5 calc(#{$edu-space-6} + .5rem);
+        border: 1px solid $edu-line;
+        border-radius: $edu-radius-xl;
+        background-color: $edu-surface;
+        box-shadow: $edu-shadow-1;
+        transition: box-shadow $edu-duration $edu-ease, border-color $edu-duration $edu-ease;
+
+        // An evergreen spine with a saffron cap: the brand mark in one stroke.
+        &::before {
+            content: "";
+            position: absolute;
+            top: $edu-space-5;
+            bottom: $edu-space-5;
+            left: $edu-space-5;
+            width: 4px;
+            border-radius: 4px;
+            background: linear-gradient(to bottom, $edu-accent 0 1.25rem, $edu-brand 1.25rem);
+        }
+
+        &:hover {
+            border-color: $edu-line-strong;
+            box-shadow: $edu-shadow-2;
+        }
+
+        &.odd,
+        &.even {
+            background-color: $edu-surface;
+        }
+
+        .coursename {
+            margin-bottom: $edu-space-2;
+            font-family: $edu-font-display;
+            font-size: $edu-h3;
+            font-weight: 540;
+            line-height: 1.25;
+
+            a {
+                color: $edu-ink;
+                text-decoration: none;
+
+                &:hover {
+                    color: $edu-brand;
+                    text-decoration: underline;
+                    text-underline-offset: .2em;
+                }
+
+                // Make the whole card the link target.
+                &::after {
+                    content: "";
+                    position: absolute;
+                    inset: 0;
+                    border-radius: inherit;
+                }
+            }
+        }
+
+        .content,
+        .summary {
+            color: $edu-ink-soft;
+            line-height: $edu-line-height-base;
+
+            p:last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        // Links inside the card (teachers, category) stay clickable above the card link.
+        .teachers a,
+        .coursecat a,
+        .enrolmenticons {
+            position: relative;
+            z-index: 1;
+        }
+
+        .coursecat {
+            color: $edu-clay-text;
+            font-size: $edu-eyebrow-size;
+            font-weight: $edu-weight-semibold;
+            letter-spacing: $edu-eyebrow-tracking;
+            text-transform: uppercase;
+        }
+
+        .courseimage img {
+            border-radius: $edu-radius-lg;
+        }
+    }
+}
+
+.course_category_tree .category .categoryname,
+.course_category_tree .category > .info > .categoryname {
+    font-family: $edu-font-display;
+    font-weight: 540;
+}
+
+// ---- Quiz: the facts as a quiet panel; attempts as cards. ----
+.path-mod-quiz {
+    .quizinfo,
+    .box.quizinfo {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $edu-space-2 $edu-space-6;
+        padding: $edu-space-4 $edu-space-5;
+        border-left: 4px solid $edu-accent;
+
+        p {
+            margin: 0;
+            color: $edu-ink-soft;
+            font-weight: $edu-weight-medium;
+        }
+    }
+
+    #region-main .card {
+        border-color: $edu-line;
+        border-radius: $edu-radius-lg;
+        overflow: hidden;
+
+        .card-header {
+            background-color: $edu-paper;
+        }
+
+        .card-header,
+        .card-title {
+            font-family: $edu-font-display;
+            font-weight: 560;
+        }
+    }
+
+    .quizattempt {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $edu-space-3;
+        justify-content: center;
+        margin-top: $edu-space-6;
+    }
+}
+
+// ---- Forum: the discussion list and empty state. ----
+.path-mod-forum {
+    .discussion-list {
+        border-radius: $edu-radius-lg;
+    }
+
+    [data-region="discussion-list"] .alert-info,
+    .forumnodiscuss {
+        padding: $edu-space-6;
+        border: 1px dashed $edu-line-strong;
+        border-left-width: 1px;
+        border-radius: $edu-radius-xl;
+        background-color: $edu-surface;
+        color: $edu-ink-muted;
+        text-align: center;
+    }
+
+    .forumpost,
+    .forum-post-container .focus-target {
+        border-radius: $edu-radius-lg;
+    }
+}
+
+// ---- Certificate: the award as a framed panel with a seal. ----
+.path-mod-customcert #region-main [role="main"]:has(> .singlebutton) {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $edu-space-4;
+    margin-bottom: $edu-space-6;
+    padding: $edu-space-6 $edu-space-7;
+    padding-right: 10rem;
+    border: 1px solid $edu-line;
+    border-radius: $edu-radius-xl;
+    background:
+        radial-gradient(60% 120% at 100% 0%, rgba($edu-accent, .12), transparent 60%),
+        $edu-surface;
+    box-shadow: $edu-shadow-1, inset 0 0 0 6px $edu-surface, inset 0 0 0 7px $edu-line;
+
+    // The seal: saffron rings around an evergreen centre. Decorative.
+    &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: $edu-space-7;
+        width: 5.5rem;
+        height: 5.5rem;
+        border-radius: 50%;
+        transform: translateY(-50%);
+        background:
+            radial-gradient(circle, $edu-brand 0 38%, transparent 39%),
+            repeating-conic-gradient($edu-accent 0 6deg, $edu-accent-soft 6deg 12deg);
+        box-shadow: 0 0 0 4px $edu-accent-tint;
+    }
+
+    > .box.generalbox {
+        margin: 0;
+        padding: 0 !important;
+        font-family: $edu-font-display;
+        font-size: $edu-h3;
+        font-weight: 520;
+        color: $edu-ink;
+    }
+
+    > .singlebutton {
+        margin: 0;
+    }
+
+    // The sticky footer is part of this region in the markup; keep it out of the panel's layout.
+    > #sticky-footer {
+        align-self: stretch;
+    }
+
+    // Small screens: the seal moves above the text.
+    @media (max-width: 575.98px) {
+        padding: 7rem $edu-space-5 $edu-space-5;
+
+        &::after {
+            top: $edu-space-5;
+            right: auto;
+            left: $edu-space-5;
+            width: 4rem;
+            height: 4rem;
+            transform: none;
+        }
+    }
+}
+
+// ---- Messaging: the full page and the drawer. ----
+.message-app {
+    border-color: $edu-line !important;
+    background-color: $edu-surface;
+
+    // Core marks the app .bg-light, a utility with !important.
+    &.bg-light {
+        background-color: $edu-surface !important;
+    }
+
+    .panel-header-container,
+    .header-container,
+    .footer-container {
+        border-color: $edu-line !important;
+        background-color: $edu-paper !important;
+    }
+
+    .section .card-header,
+    [data-region="view-overview"] .card-header {
+        border-color: $edu-line;
+        background-color: $edu-paper;
+        font-weight: $edu-weight-semibold;
+    }
+
+    .list-group-item {
+        border-color: $edu-line;
+
+        &:hover {
+            background-color: $edu-brand-wash;
+        }
+    }
+
+    .message.clickable {
+        border-radius: $edu-radius-lg;
+    }
+
+    .message.send {
+        background-color: $edu-brand-tint;
+    }
+}
+
+#page-message-index #region-main .message-app {
+    overflow: hidden;
+    border: 1px solid $edu-line;
+    border-radius: $edu-radius-xl;
+    box-shadow: $edu-shadow-1;
+}
+
+// ---- Notification and message popovers in the top bar. ----
+.popover-region-container {
+    overflow: hidden;
+    border-color: $edu-line;
+    border-radius: $edu-radius-lg;
+    box-shadow: $edu-shadow-3;
+
+    .popover-region-header-container {
+        border-color: $edu-line;
+        background-color: $edu-paper;
+    }
+
+    .popover-region-header-text {
+        font-family: $edu-font-display;
+        font-weight: 560;
+    }
+
+    .content-item-container:hover {
+        background-color: $edu-brand-wash;
+    }
+
+    .content-item-container.unread {
+        background-color: $edu-accent-tint;
+    }
+}
+
+// ---- Empty states across the site: Moodle's grey illustrations, warmed to the palette. ----
+.empty-placeholder-image-lg,
+[data-region="empty-message"] img,
+.empty-placeholder img {
+    opacity: .6;
+    filter: sepia(.35) hue-rotate(110deg) saturate(.7);
+}

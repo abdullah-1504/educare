@@ -75,7 +75,14 @@ mdc exec -T webserver sh -c 'tar xzf - -C /var/www/moodledata && chown -R www-da
 echo "Setting the demo password and this install's own keys..."
 # Passed by name, so the password never appears in a command line.
 DEMO_PASSWORD="$password" mdc exec -T -e DEMO_PASSWORD webserver php < scripts/finalize-demo.php
-mdc exec -T webserver php /var/www/html/admin/cli/purge_caches.php </dev/null
+
+echo "Setting role permissions from the client's account table..."
+mdc exec -T webserver php < scripts/apply-roles.php
+
+echo "Installing and applying the EduCare theme..."
+# Through sh -c so that Git Bash on Windows does not rewrite the container path.
+mdc exec -T webserver sh -c 'php /var/www/html/admin/cli/upgrade.php --non-interactive >/dev/null' </dev/null
+mdc exec -T webserver php < scripts/apply-theme.php
 
 port="${MOODLE_DOCKER_WEB_PORT##*:}"
 cat <<EOF

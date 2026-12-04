@@ -1,0 +1,37 @@
+// Fonts are served from this theme, so no third-party font service is contacted.
+// Both families are under the SIL Open Font License 1.1 (see fonts/*/LICENSE.txt) and cover the Latin
+// accents used in Canadian French.
+
+// Inter: interface and reading text. One variable file covers every weight.
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("[[font:theme|inter/InterVariable.woff2]]") format("woff2");
+}
+
+@font-face {
+    font-family: "Inter";
+    font-style: italic;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("[[font:theme|inter/InterVariable-Italic.woff2]]") format("woff2");
+}
+
+// Fraunces: display serif for headings. Variable in weight, optical size and softness.
+@font-face {
+    font-family: "Fraunces";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("[[font:theme|fraunces/Fraunces-Variable.woff2]]") format("woff2");
+}
+
+@font-face {
+    font-family: "Fraunces";
+    font-style: italic;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("[[font:theme|fraunces/Fraunces-Variable-Italic.woff2]]") format("woff2");
+}

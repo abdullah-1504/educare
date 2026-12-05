@@ -1,5 +1,5 @@
 // =====================================================================================================
-// Dashboard and "My courses": wider canvas, blocks as open sections, course cards with artwork.
+// Dashboard and "My courses": wider canvas, the Program home, blocks as open sections, course cards.
 // =====================================================================================================
 
 #page-my-index,
@@ -32,6 +32,12 @@
 
 #page-my-index #page-header.edu-hero {
     max-width: none;
+}
+
+// The Program home's band sits directly under the top bar.
+#page-my-index #topofscroll.main-inner {
+    margin-top: 0;
+    padding-top: 0;
 }
 
 // Course overview filters sit on a quiet toolbar.
@@ -148,4 +154,384 @@
     border-radius: $edu-radius-lg;
     background-color: $edu-surface;
     box-shadow: $edu-shadow-1;
+}
+
+// ---- Program home (templates/program_home.mustache, glance.mustache, module_card.mustache). ----
+.edu-home {
+    display: flex;
+    flex-direction: column;
+    gap: $edu-space-7;
+    margin-bottom: $edu-space-7;
+}
+
+.edu-home__heading {
+    margin: 0 0 $edu-space-4;
+    font-size: $edu-h2;
+}
+
+.edu-home__headrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: $edu-space-2 $edu-space-5;
+    margin-bottom: $edu-space-4;
+
+    .edu-home__heading,
+    .edu-home__note {
+        margin: 0;
+    }
+}
+
+.edu-home__note {
+    margin: $edu-space-3 0 0;
+    font-size: $edu-font-size-sm;
+    color: $edu-ink-muted;
+}
+
+// Cards shared by the sections: white on the paper, a hairline and the first elevation.
+@mixin edu-home-card {
+    border: 1px solid $edu-line;
+    border-radius: $edu-radius-lg;
+    background-color: $edu-surface;
+    box-shadow: $edu-shadow-1;
+}
+
+// At a glance.
+.edu-glance__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: $edu-space-4;
+    margin: 0;
+}
+
+.edu-glance__item {
+    @include edu-home-card;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "icon value" "icon label";
+    column-gap: $edu-space-3;
+    align-items: center;
+    padding: $edu-space-4;
+}
+
+.edu-glance__icon {
+    grid-area: icon;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: $edu-radius;
+    background-color: $edu-brand-tint;
+    color: $edu-brand;
+
+    .icon {
+        margin: 0;
+    }
+}
+
+.edu-glance__value {
+    grid-area: value;
+    margin: 0;
+    font-size: 1.625rem;
+    font-weight: $edu-weight-bold;
+    line-height: 1.15;
+    color: $edu-ink;
+}
+
+.edu-glance__label {
+    grid-area: label;
+    font-size: $edu-font-size-sm;
+    font-weight: $edu-weight-regular;
+    color: $edu-ink-soft;
+}
+
+// Coming up.
+.edu-comingup {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: $edu-space-4;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.edu-comingup__card {
+    @include edu-home-card;
+    display: flex;
+    flex-direction: column;
+    padding: $edu-space-5;
+}
+
+.edu-comingup__eyebrow {
+    margin: 0 0 $edu-space-1;
+    font-size: $edu-eyebrow-size;
+    font-weight: $edu-weight-bold;
+    letter-spacing: $edu-eyebrow-tracking;
+    text-transform: uppercase;
+    color: $edu-clay-text;
+}
+
+.edu-comingup__title {
+    margin: 0 0 $edu-space-2;
+    font-size: 1.125rem;
+    line-height: 1.3;
+}
+
+.edu-comingup__when,
+.edu-comingup__details {
+    margin: 0 0 $edu-space-2;
+    font-size: $edu-font-size-sm;
+    color: $edu-ink-soft;
+
+    p {
+        margin-bottom: $edu-space-1;
+    }
+}
+
+.edu-comingup__link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    margin-top: auto;
+    font-weight: $edu-weight-bold;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+// The modules.
+.edu-modules {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: $edu-space-4;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.edu-module {
+    @include edu-home-card;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    &.edu-module--current {
+        border: 2px solid $edu-brand;
+
+        .edu-module__number {
+            background-color: $edu-brand;
+            color: #fff;
+        }
+    }
+}
+
+.edu-module__art {
+    height: 5.5rem;
+    background-color: $edu-brand-tint;
+    background-size: cover;
+    background-position: center;
+}
+
+.edu-module__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    padding: $edu-space-4;
+}
+
+.edu-module__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $edu-space-2;
+    margin-bottom: $edu-space-3;
+}
+
+.edu-module__number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: $edu-radius-sm;
+    background-color: $edu-paper-deep;
+    font-weight: $edu-weight-bold;
+    color: $edu-ink;
+}
+
+// The status is text in a pill; its colour only repeats what the text says.
+.edu-module__status {
+    padding: .1875rem .625rem;
+    border-radius: $edu-radius-pill;
+    background-color: $edu-paper-deep;
+    font-size: $edu-font-size-xs;
+    font-weight: $edu-weight-bold;
+    color: $edu-ink-soft;
+
+    .edu-module--complete & {
+        background-color: $edu-success-tint;
+        color: $edu-success;
+    }
+
+    .edu-module--inprogress & {
+        background-color: $edu-brand;
+        color: #fff;
+    }
+}
+
+.edu-module__name {
+    margin: 0 0 $edu-space-2;
+    font-size: 1.125rem;
+    line-height: 1.3;
+}
+
+.edu-module__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $edu-space-1;
+    margin: 0 0 $edu-space-3;
+    padding: 0;
+    list-style: none;
+
+    li {
+        padding: .125rem .5rem;
+        border-radius: $edu-radius-pill;
+        background-color: $edu-clay-tint;
+        font-size: $edu-font-size-xs;
+        font-weight: $edu-weight-medium;
+        color: $edu-clay-text;
+    }
+}
+
+.edu-module__progress {
+    margin-top: auto;
+}
+
+.edu-module__meta {
+    margin: $edu-space-2 0 $edu-space-3;
+    font-size: $edu-font-size-xs;
+    color: $edu-ink-muted;
+}
+
+.edu-module__action {
+    width: 100%;
+}
+
+// The untracked wellness seminars: a quiet band.
+.edu-wellness {
+    padding: $edu-space-6;
+    border-radius: $edu-radius-xl;
+    background-color: $edu-paper-deep;
+
+    .edu-home__heading {
+        margin-bottom: $edu-space-1;
+    }
+}
+
+.edu-wellness__summary {
+    margin: 0 0 $edu-space-4;
+    color: $edu-ink-soft;
+}
+
+.edu-wellness__items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: $edu-space-3;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.edu-wellness__item {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: $edu-space-4;
+    border-radius: $edu-radius;
+    background-color: $edu-surface;
+    color: $edu-ink;
+    text-decoration: none;
+    transition: $edu-transition;
+
+    &:hover {
+        background-color: $edu-brand-wash;
+        color: $edu-brand-strong;
+    }
+}
+
+.edu-wellness__name {
+    font-weight: $edu-weight-bold;
+}
+
+.edu-wellness__note {
+    font-size: $edu-font-size-sm;
+    color: $edu-ink-soft;
+}
+
+// Help: guides, and the message to the coordinator.
+.edu-help {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: $edu-space-4;
+
+    > :only-child {
+        grid-column: 1 / -1;
+    }
+}
+
+.edu-help__card {
+    @include edu-home-card;
+    padding: $edu-space-5;
+    color: $edu-ink-soft;
+}
+
+.edu-help__title {
+    margin: 0 0 $edu-space-3;
+    font-size: 1.125rem;
+}
+
+.edu-help__guides {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li + li {
+        margin-top: $edu-space-2;
+    }
+}
+
+.edu-message {
+    .form-label {
+        font-weight: $edu-weight-bold;
+        color: $edu-ink;
+    }
+
+    textarea {
+        margin-bottom: $edu-space-3;
+    }
+}
+
+.edu-message__status {
+    margin: $edu-space-3 0 0;
+    font-weight: $edu-weight-medium;
+    color: $edu-ink;
+
+    &:empty {
+        display: none;
+    }
+}
+
+@include media-breakpoint-down(md) {
+    .edu-home {
+        gap: $edu-space-6;
+    }
+
+    .edu-help {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .edu-wellness {
+        padding: $edu-space-5 $edu-space-4;
+    }
 }

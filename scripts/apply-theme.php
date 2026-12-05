@@ -8,6 +8,11 @@
 //  - creates the draft accessibility statement, a Page on the site front page that the footer links to;
 //  - clears the old course-scoped SCSS stored in Boost's settings by the original prototype, which the
 //    EduCare theme replaces (it would otherwise come back if anyone switched to Boost);
+//  - names the program coordinator, who receives learners' private messages from the Program home (only
+//    while the setting is empty);
+//  - removes Moodle's default dashboard blocks (course overview, timeline, calendar, recently accessed), which
+//    the Program home replaces, and resets every dashboard to the new default once; anyone can add blocks
+//    again in Edit mode;
 //  - names the program course's category, which the course header and course cards display (only while
 //    it still has Moodle's default name or the name an earlier version of this script gave it);
 //  - purges caches so the theme compiles on the next page load.
@@ -19,6 +24,7 @@ require_once($CFG->libdir . '/clilib.php');
 require_once($CFG->dirroot . '/course/lib.php');
 require_once($CFG->dirroot . '/course/modlib.php');
 require_once($CFG->libdir . '/resourcelib.php');
+require_once($CFG->dirroot . '/my/lib.php');
 
 if (!file_exists($CFG->dirroot . '/theme/educare/config.php')) {
     cli_error('The EduCare theme is missing from theme/educare.');
@@ -40,6 +46,9 @@ set_config('authloginviaemail', 1);
 // "Message support" on the login page must work before signing in.
 set_config('supportavailability', CONTACT_SUPPORT_ANYONE);
 set_config('programcourse', 'EDUCARE-DEMO', 'theme_educare');
+if ((string) get_config('theme_educare', 'coordinator') === '') {
+    set_config('coordinator', 'demo_admin_2', 'theme_educare');
+}
 
 $site = get_site();
 $sitenames = ['fullname' => 'Black Opportunity Fund Learning Hub', 'shortname' => 'BOF Learning Hub'];
@@ -120,6 +129,18 @@ HTML;
     ];
     create_module($moduleinfo, get_site());
     cli_writeln('Accessibility statement created (draft).');
+}
+
+// The default dashboard: the Program home replaces Moodle's default blocks.
+$defaultpage = my_get_page(null, MY_PAGE_PRIVATE);
+$defaultblocks = $DB->get_records('block_instances', ['parentcontextid' => context_system::instance()->id,
+    'pagetypepattern' => 'my-index', 'subpagepattern' => (string) $defaultpage->id]);
+if ($defaultblocks) {
+    foreach ($defaultblocks as $instance) {
+        blocks_delete_instance($instance);
+    }
+    my_reset_page_for_all_users(MY_PAGE_PRIVATE, 'my-index');
+    cli_writeln('Default dashboard blocks removed; dashboards reset.');
 }
 
 // The program course's category.

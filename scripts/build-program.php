@@ -295,12 +295,12 @@ function ensure_cm(stdClass $course, string $idnumber, string $modname, int $sec
     }
 
     $DB->update_record($modname, (object) (['id' => $cm->instance] + $instance));
-    $DB->update_record('course_modules', (object) [
+    $DB->update_record('course_modules', (object) ([
         'id' => $cm->id,
         'completion' => $cmfields['completion'],
         'completionview' => $cmfields['completionview'],
         'availability' => $cmfields['availability'],
-    ]);
+    ] + array_intersect_key($cmfields, ['showdescription' => true])));
     // Inside a hidden module the section owns visibility (see set_section_shown()), so it is left alone there.
     if (section_shown($course->id, $sectionnum) && (int) $cm->visible !== (int) $cmfields['visible']) {
         set_coursemodule_visible($cm->id, $cmfields['visible']);
@@ -907,19 +907,22 @@ course_update_section($course, $section9, [
 set_section_shown($course, 9, true);
 $wellness = [];
 foreach ([
-    'january' => [['January seminar', 'Séminaire de janvier'], ['Recording ready. About 50 minutes.', 'Enregistrement disponible. Environ 50 minutes.']],
-    'may' => [['May seminar', 'Séminaire de mai'], ['Live in May; the recording follows.', 'En direct en mai; l\'enregistrement suivra.']],
-    'september' => [['September seminar', 'Séminaire de septembre'], ['Live in September; the recording follows.', 'En direct en septembre; l\'enregistrement suivra.']],
+    'january' => [['January seminar', 'Séminaire de janvier'], ['Recording ready · about 50 min', 'Enregistrement disponible · environ 50 min']],
+    'may' => [['May seminar', 'Séminaire de mai'], ['Live in May, recording after', 'En direct en mai, enregistrement ensuite']],
+    'september' => [['September seminar', 'Séminaire de septembre'], ['Live in September, recording after', 'En direct en septembre, enregistrement ensuite']],
 ] as $slug => [$name, $note]) {
+    // The note is also the activity's description, which the Program home shows under each seminar.
     $wellness[] = ensure_cm($course, "wellness-{$slug}", 'page', 9, [
         'name' => ml($name[0], $name[1]),
+        'intro' => ml("<p>{$note[0]}</p>", "<p>{$note[1]}</p>"),
+        'introformat' => FORMAT_HTML,
         'content' => ml("<p>{$note[0]}</p><p>This seminar is not tracked: it never counts toward progress and never " .
             'appears in a report. Moodle\'s access logs still record visits, and only administrators can see them.</p>',
             "<p>{$note[1]}</p><p>Ce séminaire n'est pas suivi : il ne compte jamais dans la progression et n'apparaît " .
             'dans aucun rapport. Les journaux d\'accès de Moodle enregistrent tout de même les visites, et seules les ' .
             'personnes administratrices peuvent les consulter.</p>'),
         'contentformat' => FORMAT_HTML,
-    ], ['completion' => COMPLETION_TRACKING_NONE],
+    ], ['completion' => COMPLETION_TRACKING_NONE, 'showdescription' => 1],
         ['display' => RESOURCELIB_DISPLAY_OPEN, 'printintro' => 0, 'printlastmodified' => 0]);
 }
 place_cms($course, get_fast_modinfo($course)->get_section_info(9), $wellness);

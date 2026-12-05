@@ -17,20 +17,20 @@
 namespace theme_educare\output;
 
 use context_course;
-use core_date;
-use DateTime;
 use html_writer;
 use moodle_url;
 use stdClass;
 use theme_educare\local\artwork;
 use theme_educare\local\learning;
+use theme_educare\local\program;
 use theme_educare\local\roles;
 
 /**
  * EduCare core renderer.
  *
- * Adds two page headers, one for the dashboard and one for the course home page, and replaces the
- * generated course pattern with EduCare artwork. Every other page uses Boost's header markup with
+ * Adds two page headers, one for the dashboard and one for the course home page, puts the Program home
+ * (or a role's figures) at the top of the dashboard's content, and replaces the generated course pattern
+ * with EduCare artwork. Every other page uses Boost's header markup with
  * an eyebrow label added above the title.
  * The headers keep everything Boost's header shows: breadcrumbs, the page heading, header actions
  * and extras.
@@ -40,6 +40,9 @@ use theme_educare\local\roles;
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class core_renderer extends \theme_boost\output\core_renderer {
+
+    /** @var array|null The dashboard's data, shared by its header and its content in one request. */
+    private ?array $dashboard = null;
 
     /**
      * The page header.
@@ -168,7 +171,34 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
-     * The dashboard header: a greeting, the learner's real progress and the course to continue.
+     * What the dashboard shows the current user, worked out once per request.
+     *
+     * - 'staff': everyone who works on the courses rather than taking them, with their role's view;
+     * - 'program': a learner enrolled in the program course, with the Program home;
+     * - 'learner': any other learner, with their courses and the course to continue.
+     *
+     * @return array ['kind' => string, 'role' => string, 'data' => array]
+     */
+    protected function dashboard_data(): array {
+        global $USER;
+        if ($this->dashboard !== null) {
+            return $this->dashboard;
+        }
+        $role = roles::primary($USER->id);
+        if ($role !== '' && $role !== 'learner') {
+            $this->dashboard = ['kind' => 'staff', 'role' => $role, 'data' => roles::dashboard($role, $USER->id)];
+        } else if (($course = learning::program_course()) &&
+                is_enrolled(context_course::instance($course->id), $USER->id, '', true)) {
+            $this->dashboard = ['kind' => 'program', 'role' => $role, 'data' => program::home($course, $USER->id)];
+        } else {
+            $this->dashboard = ['kind' => 'learner', 'role' => $role, 'data' => learning::dashboard($USER->id)];
+        }
+        return $this->dashboard;
+    }
+
+    /**
+     * The dashboard header: a welcome, then the next step (Program home), the course to continue or the role
+     * card. The figures follow in the content (see {@see self::dashboard_content()}).
      *
      * @return string HTML
      */
@@ -176,54 +206,97 @@ class core_renderer extends \theme_boost\output\core_renderer {
         global $USER;
 
         $header = $this->header_context();
+        $header->heading = get_string('welcomeback', 'theme_educare', format_string($USER->firstname));
+        $dashboard = $this->dashboard_data();
+        $data = $dashboard['data'];
+        if ($dashboard['role'] !== '') {
+            $header->rolelabel = roles::label($dashboard['role']);
+        }
 
-        $hour = (int) (new DateTime('now', core_date::get_user_timezone_object()))->format('G');
-        $greeting = $hour < 12 ? 'greetingmorning' : ($hour < 18 ? 'greetingafternoon' : 'greetingevening');
-
-        $header->greeting = get_string($greeting, 'theme_educare');
-        $header->firstname = format_string($USER->firstname);
-        $header->today = userdate(time(), get_string('strftimedaydate', 'langconfig'));
-
-        // Everyone but learners works on the courses rather than taking them: show their role's view.
-        $role = roles::primary($USER->id);
-        if ($role !== '' && $role !== 'learner') {
-            $data = roles::dashboard($role, $USER->id);
+        if ($dashboard['kind'] === 'staff') {
             $header->lede = $data['lede'];
-            $header->stats = $data['stats'];
-            $header->hasstats = !empty($data['stats']);
             $header->rolecard = $data['card'];
-            return $this->render_from_template('theme_educare/header_dashboard', $header);
-        }
-        if ($role === 'learner') {
-            $header->rolelabel = roles::label($role);
-        }
-
-        $data = learning::dashboard($USER->id);
-        $stats = $data['stats'];
-        $header->continue = $data['continue'];
-        $header->hascourses = $stats['courses'] > 0;
-        if ($header->hascourses) {
-            $header->lede = get_string($stats['tracked'] ? 'dashboardlede' : 'dashboardledeuntracked', 'theme_educare');
+        } else if ($dashboard['kind'] === 'program') {
+            if ($data['complete']) {
+                $header->lede = get_string('programcomplete', 'theme_educare');
+                $header->reviewurl = $data['courseurl'];
+            } else if ($data['currentmodule'] !== null) {
+                $header->lede = get_string('programlede', 'theme_educare',
+                    (object) ['current' => $data['currentmodule'], 'total' => $data['moduletotal']]);
+            }
+            $header->nextstep = $data['next'];
         } else {
-            $header->lede = get_string('nocourses', 'theme_educare');
-            if (has_capability('moodle/course:browse', \context_system::instance())) {
-                $header->browseurl = (new moodle_url('/course/index.php'))->out(false);
+            $header->continue = $data['continue'];
+            if ($data['stats']['courses'] > 0) {
+                $header->lede = get_string($data['stats']['tracked'] ? 'dashboardlede' : 'dashboardledeuntracked',
+                    'theme_educare');
+            } else {
+                $header->lede = get_string('nocourses', 'theme_educare');
+                if (has_capability('moodle/course:browse', \context_system::instance())) {
+                    $header->browseurl = (new moodle_url('/course/index.php'))->out(false);
+                }
             }
         }
-
-        $header->stats = [];
-        if ($header->hascourses) {
-            $header->stats[] = ['value' => $stats['courses'], 'label' => get_string('statcourses', 'theme_educare')];
-            if ($stats['tracked']) {
-                $header->stats[] = ['value' => $stats['inprogress'], 'label' => get_string('statinprogress', 'theme_educare')];
-                $header->stats[] = ['value' => $stats['completed'], 'label' => get_string('statcompleted', 'theme_educare')];
-                $header->stats[] = ['value' => $stats['activitiesdone'],
-                    'label' => get_string('statactivities', 'theme_educare')];
-            }
-        }
-        $header->hasstats = !empty($header->stats);
 
         return $this->render_from_template('theme_educare/header_dashboard', $header);
+    }
+
+    /**
+     * The dashboard's content region: the Program home or the figures come first, then any blocks.
+     *
+     * The sections go here rather than in the header so they sit inside the page's main landmark.
+     *
+     * @param string $regionname
+     * @return string HTML
+     */
+    public function custom_block_region($regionname) {
+        $html = '';
+        if ($regionname === 'content' && $this->page->pagetype === 'my-index' && isloggedin() && !isguestuser()) {
+            try {
+                $html = $this->dashboard_content();
+            } catch (\Throwable $e) {
+                // Presentation only: if it fails, the dashboard shows its blocks as usual.
+                debugging('EduCare dashboard: ' . $e->getMessage(), DEBUG_DEVELOPER);
+            }
+        }
+        return $html . parent::custom_block_region($regionname);
+    }
+
+    /**
+     * The Program home, or the figures of a role or of a learner's courses.
+     *
+     * @return string HTML
+     */
+    protected function dashboard_content(): string {
+        $dashboard = $this->dashboard_data();
+        $data = $dashboard['data'];
+        if ($dashboard['kind'] === 'program') {
+            return $this->render_from_template('theme_educare/program_home', $data);
+        }
+
+        if ($dashboard['kind'] === 'staff') {
+            $stats = $data['stats'];
+        } else {
+            $stats = [];
+            $figures = $data['stats'];
+            if ($figures['courses'] > 0) {
+                $stats[] = ['value' => $figures['courses'], 'label' => get_string('statcourses', 'theme_educare')];
+                if ($figures['tracked']) {
+                    $stats[] = ['value' => $figures['inprogress'], 'label' => get_string('statinprogress', 'theme_educare')];
+                    $stats[] = ['value' => $figures['completed'], 'label' => get_string('statcompleted', 'theme_educare')];
+                    $stats[] = ['value' => $figures['activitiesdone'],
+                        'label' => get_string('statactivities', 'theme_educare')];
+                }
+            }
+        }
+        if (!$stats) {
+            return '';
+        }
+        return html_writer::div($this->render_from_template('theme_educare/glance', [
+            'heading' => get_string($dashboard['kind'] === 'staff' ? 'glancestaff' : 'glance', 'theme_educare'),
+            'stats' => $stats,
+            'privacynote' => $dashboard['kind'] !== 'staff',
+        ]), 'edu-home');
     }
 
     /**

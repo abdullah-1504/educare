@@ -14,7 +14,7 @@ modified, and Moodle security updates apply as usual.
 | Top bar | The logo and "Black Opportunity Fund · Learning Hub" (translated). Two links: **Home** (the dashboard) and **My modules** (the program course). The language switch is one link to the other language | `templates/theme_boost/navbar.mustache`, `classes/hook_callbacks.php`, `config.php` |
 | Footer | A visible band with support hours, the accessibility statement and the language switch, then everything Boost's footer shows (help and support links, login information, data-privacy links, "Powered by Moodle") | `templates/theme_boost/footer.mustache` |
 | Login | One centred card with core's login form, "About the program" and the language switch above it, and a help panel below it. A site's own login instructions (`auth_instructions`) replace the help text | `templates/core/login_layout.mustache` |
-| Dashboard | Learners: a greeting, their real progress figures, and a "Continue learning" card with the next activity. Every other role: their role's figures and a "Your role" card with the role's tasks, plus the limits of the role | `classes/output/core_renderer.php`, `classes/local/roles.php` → `templates/header_dashboard.mustache` |
+| Home (dashboard) | **Program home** for learners in the program course: a welcome and "Your next step" (the step and module, and "Continue where you left off"), then their figures, what is coming up (the next live session, a new recording, their pace), a card per module with its status and one action, the wellness seminars, how-to guides and a private message to the coordinator. Learners outside the program get their courses' figures and the course to continue. Every other role: their role's figures and a "Your role" card with the role's tasks, plus the limits of the role | `classes/output/core_renderer.php` (`dashboard_header()`, `custom_block_region()`), `classes/local/program.php`, `classes/local/roles.php` → `templates/header_dashboard.mustache`, `program_home`, `glance`, `module_card`; `amd/src/coordinator_message.js` |
 | Course home | A course header with summary, outline and "Your role". Tracked learners get a progress ring with a "Continue" button; every other role gets "Your access", what their permissions allow and don't | `templates/header_course.mustache` |
 | Course cards | Generated artwork for courses without an image | `classes/local/artwork.php` |
 | Course overview block | A progress bar next to Moodle's "% complete" text | `templates/block_myoverview/progress-bar.mustache` |
@@ -27,6 +27,28 @@ permissions themselves are set by `scripts/apply-roles.php` at the root of the d
 the headers say so: for example, "You are not enrolled in any courses yet". The headers keep everything
 Boost's header shows: breadcrumbs, the `h1`, and header actions and extras. If a header ever fails, the
 renderer falls back to Boost's header.
+
+### The Program home reads the course's structure
+`classes/local/program.php` never depends on names, so the program team can rename anything in Moodle:
+- a **module** is a top-level section (not section 0) that holds subsections, and its **steps** are those
+  subsections, in order. A step is done when every tracked activity in it is complete;
+- a top-level section whose activities are not tracked for completion is shown as the **untracked band**
+  (the wellness seminars), with each activity's description;
+- section 0's pages, books, links and files are the **how-to guides**;
+- a **recording** is an activity whose ID number starts `m{N}-watch-`;
+- **Coming up** reads the course calendar (hidden events, such as an unpublished module's, never show);
+- a module is listed by the course page's own rule, so unpublished modules stay out and date-restricted ones
+  show "Not open yet" with Moodle's availability text.
+
+The sections render at the top of the dashboard's content region (`core_renderer::custom_block_region()`),
+inside the page's main landmark; any blocks someone adds follow them. `scripts/apply-theme.php` removes
+Moodle's default dashboard blocks, which the Program home replaces.
+
+**Message the coordinator** sends a Moodle message through core's `core_message_send_instant_messages` web
+service (`amd/src/coordinator_message.js`, a plain AMD module, so `amd/build` holds a copy until the theme is
+built with `grunt amd`). Without JavaScript the form opens the conversation in Moodle's messaging page. The
+form shows only when Moodle's messaging rules allow the learner to write to the coordinator; otherwise the
+support form link replaces it.
 
 ### Course order with subsections
 Each program module holds six subsections (`mod_subsection`). Moodle's `get_cms()` lists the contents of
@@ -43,6 +65,8 @@ Re-compare these with their source after each Moodle upgrade.
 | `templates/core/login_layout.mustache` | `theme/boost/templates/core/login_layout.mustache` (Boost's own override) | One column: the top row, the login card and the help panel |
 | `templates/header_*.mustache`, `block_myoverview/progress-bar.mustache` | Boost's header and the block's progress bar | See the table above |
 
+The Program home's own templates (`program_home`, `glance`, `module_card`) are not overrides.
+
 The language switch is its own template, `templates/language_toggle.mustache`, rendered by
 `core_renderer::language_toggle()` (top bar) and `language_toggle_full()` (footer and login). It uses core's
 `\core\output\language_menu` data. When more than two languages are installed it falls back to Boost's
@@ -53,6 +77,8 @@ no language menu in the top bar (only in the user menu).
 *Site administration › Appearance › Themes › EduCare* (`settings.php`):
 - **Program course**: the shortname of the course "My modules" opens. The default is `EDUCARE-DEMO`.
 - **About the program**: the link above the login card. The default is the site home.
+- **Program coordinator**: the username of the person who receives learners' messages from the Program home.
+  Learners can only write to someone who shares a course with them. `apply-theme.php` sets `demo_admin_2`.
 
 The logo is core's (*Appearance › Logos*). `scripts/apply-theme.php` sets `pix/logo-mark.svg` there when the
 site has no logo yet. The accessibility statement is a Page on the site home with the ID number
@@ -69,7 +95,7 @@ site has no logo yet. The accessibility statement is a Page on the site home wit
 | `scss/post/_shell.scss` | Top bar, navigation pills, language switch, page header, drawers, footer |
 | `scss/post/_components.scss` | Buttons, cards, forms, tables, menus, dialogs, alerts, badges, progress |
 | `scss/post/_hero.scss` | Dashboard and course headers |
-| `scss/post/_dashboard.scss` | Dashboard and My courses: blocks as open sections, course cards |
+| `scss/post/_dashboard.scss` | Dashboard and My courses: the Program home sections, blocks as open sections, course cards |
 | `scss/post/_course.scss` | The syllabus sheet, activity rows and icon tiles, the course index |
 | `scss/post/_activity.scss` | Lesson reading surface, media, the previous/next footer, quiz and forum details |
 | `scss/post/_login.scss` | Login page |

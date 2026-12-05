@@ -17,27 +17,21 @@
 {{!
     @template theme_educare/header_dashboard
 
-    The dashboard header: greeting, real progress figures and the course to continue.
+    The dashboard header: a welcome on a teal band, then the learner's next step in the program, the course
+    to continue (learners outside the program) or the role card (everyone else). The figures and the rest
+    of the Program home follow in the page content (theme_educare/program_home, theme_educare/glance).
 
     Example context (json):
     {
-        "greeting": "Good afternoon,",
-        "firstname": "Demo",
-        "today": "Friday, 4 December 2026",
-        "lede": "Pick up where you left off.",
-        "hascourses": true,
-        "hasstats": true,
-        "stats": [{"value": 1, "label": "Courses"}, {"value": 12, "label": "Activities done"}],
-        "continue": {
-            "name": "EduCare | Learn together",
+        "heading": "Welcome back, Demo",
+        "rolelabel": "Learner",
+        "lede": "You are in Module 2 of 8.",
+        "nextstep": {
+            "title": "Step 2: Watch the session",
+            "meta": "Module 2 · Strategic planning · Page",
+            "name": "Session recording: Strategic planning",
             "url": "#",
-            "category": "Category 1",
-            "image": "",
-            "hasprogress": true,
-            "percent": 75,
-            "progresstext": "12 of 16 activities complete",
-            "next": {"name": "Lesson 3", "url": "#", "modname": "Page", "iconurl": "", "purpose": "content",
-                "cta": "Continue"}
+            "cta": "Continue where you left off"
         },
         "headeractions": []
     }
@@ -46,84 +40,92 @@
     {{#hasnavbar}}
     <div id="page-navbar">{{{navbar}}}</div>
     {{/hasnavbar}}
-    <div class="edu-hero__panel">
-        <div class="edu-hero__intro">
-            <p class="edu-hero__eyebrow">{{today}}{{#rolelabel}} <span aria-hidden="true">·</span> {{rolelabel}}{{/rolelabel}}</p>
-            <h1 class="edu-hero__title">
-                <span class="edu-hero__greeting">{{greeting}}</span>
-                <span class="edu-hero__name">{{firstname}}</span>
-            </h1>
-            <p class="edu-hero__lede">{{lede}}</p>
+    <div class="edu-hero__band">
+        <div class="edu-hero__inner">
+            {{#rolelabel}}<p class="edu-hero__eyebrow">{{.}}</p>{{/rolelabel}}
+            <h1 class="edu-hero__title">{{heading}}</h1>
+            {{#lede}}<p class="edu-hero__lede">{{.}}</p>{{/lede}}
             {{#browseurl}}
             <a class="btn edu-btn-onhero" href="{{.}}">{{#str}}browsecourses, theme_educare{{/str}}</a>
             {{/browseurl}}
-            {{#hasstats}}
-            <dl class="edu-stats">
-                {{#stats}}
-                <div class="edu-stats__item">
-                    <dt>{{label}}</dt>
-                    <dd>{{value}}</dd>
+
+            {{#nextstep}}
+            <section class="edu-nextstep" aria-labelledby="edu-nextstep-title">
+                <span class="edu-nextstep__icon" aria-hidden="true">{{#pix}}t/play, core{{/pix}}</span>
+                <div class="edu-nextstep__text">
+                    <p class="edu-nextstep__eyebrow">{{#str}}nextstep, theme_educare{{/str}}</p>
+                    <h2 class="edu-nextstep__title" id="edu-nextstep-title">{{title}}</h2>
+                    <p class="edu-nextstep__meta">{{meta}}</p>
                 </div>
-                {{/stats}}
-            </dl>
-            {{/hasstats}}
-        </div>
-        {{#continue}}
-        <section class="edu-continue" aria-labelledby="edu-continue-title">
-            <div class="edu-continue__art" style="background-image: url('{{{image}}}');" aria-hidden="true"></div>
-            <div class="edu-continue__body">
-                <p class="edu-continue__eyebrow">{{#str}}continuelearning, theme_educare{{/str}}</p>
-                <h2 class="edu-continue__title" id="edu-continue-title">
-                    <a href="{{url}}">{{{name}}}</a>
-                </h2>
-                {{#category}}<p class="edu-continue__category">{{{category}}}</p>{{/category}}
-                {{#hasprogress}}
-                <div class="edu-progress" aria-hidden="true"><span style="width: {{percent}}%;"></span></div>
-                <p class="edu-continue__meta">{{progresstext}} <span aria-hidden="true">·</span> {{percent}}%</p>
-                {{/hasprogress}}
-                {{#next}}
-                <div class="edu-next">
-                    <span class="edu-next__icon activityiconcontainer {{purpose}}" aria-hidden="true">
-                        <img src="{{iconurl}}" alt="" class="activityicon">
-                    </span>
-                    <span class="edu-next__text">
-                        <span class="edu-next__label">{{#str}}nextup, theme_educare{{/str}} <span aria-hidden="true">·</span> {{modname}}</span>
-                        <span class="edu-next__name">{{{name}}}</span>
-                    </span>
-                </div>
-                <a class="btn btn-primary edu-cta" href="{{url}}">
+                <a class="btn btn-primary edu-cta edu-nextstep__cta" href="{{url}}">
                     {{cta}}<span class="visually-hidden">: {{{name}}}</span>
-                    <span class="edu-cta__arrow" aria-hidden="true">&rarr;</span>
                 </a>
-                {{/next}}
-                {{^next}}
-                <a class="btn btn-primary edu-cta" href="{{url}}">{{cta}}<span class="visually-hidden">: {{{name}}}</span></a>
-                {{/next}}
-            </div>
-        </section>
-        {{/continue}}
-        {{#rolecard}}
-        <section class="edu-continue edu-rolecard" aria-labelledby="edu-rolecard-title">
-            {{#image}}
-            <div class="edu-continue__art" style="background-image: url('{{{image}}}');" aria-hidden="true"></div>
-            {{/image}}
-            <div class="edu-continue__body">
-                <p class="edu-continue__eyebrow">{{#str}}yourrole, theme_educare{{/str}} <span aria-hidden="true">·</span> {{rolelabel}}</p>
-                <h2 class="edu-continue__title" id="edu-rolecard-title">
-                    {{#url}}<a href="{{url}}">{{{name}}}</a>{{/url}}{{^url}}{{{name}}}{{/url}}
-                </h2>
-                {{#category}}<p class="edu-continue__category">{{{category}}}</p>{{/category}}
-                {{#hasactions}}
-                <ul class="edu-rolecard__actions">
-                    {{#actions}}
-                    <li><a href="{{url}}">{{label}}<span class="edu-rolecard__arrow" aria-hidden="true">&rarr;</span></a></li>
-                    {{/actions}}
-                </ul>
-                {{/hasactions}}
-                <p class="edu-rolecard__limit">{{limit}}</p>
-            </div>
-        </section>
-        {{/rolecard}}
+            </section>
+            {{/nextstep}}
+            {{^nextstep}}
+            {{#reviewurl}}
+            <a class="btn edu-btn-onhero" href="{{.}}">{{#str}}reviewprogram, theme_educare{{/str}}</a>
+            {{/reviewurl}}
+            {{/nextstep}}
+
+            {{#continue}}
+            <section class="edu-continue" aria-labelledby="edu-continue-title">
+                <div class="edu-continue__art" style="background-image: url('{{{image}}}');" aria-hidden="true"></div>
+                <div class="edu-continue__body">
+                    <p class="edu-continue__eyebrow">{{#str}}continuelearning, theme_educare{{/str}}</p>
+                    <h2 class="edu-continue__title" id="edu-continue-title">
+                        <a href="{{url}}">{{{name}}}</a>
+                    </h2>
+                    {{#category}}<p class="edu-continue__category">{{{category}}}</p>{{/category}}
+                    {{#hasprogress}}
+                    <div class="edu-progress" aria-hidden="true"><span style="width: {{percent}}%;"></span></div>
+                    <p class="edu-continue__meta">{{progresstext}} <span aria-hidden="true">·</span> {{percent}}%</p>
+                    {{/hasprogress}}
+                    {{#next}}
+                    <div class="edu-next">
+                        <span class="edu-next__icon activityiconcontainer {{purpose}}" aria-hidden="true">
+                            <img src="{{iconurl}}" alt="" class="activityicon">
+                        </span>
+                        <span class="edu-next__text">
+                            <span class="edu-next__label">{{#str}}nextup, theme_educare{{/str}} <span aria-hidden="true">·</span> {{modname}}</span>
+                            <span class="edu-next__name">{{{name}}}</span>
+                        </span>
+                    </div>
+                    <a class="btn btn-primary edu-cta" href="{{url}}">
+                        {{cta}}<span class="visually-hidden">: {{{name}}}</span>
+                        <span class="edu-cta__arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                    {{/next}}
+                    {{^next}}
+                    <a class="btn btn-primary edu-cta" href="{{url}}">{{cta}}<span class="visually-hidden">: {{{name}}}</span></a>
+                    {{/next}}
+                </div>
+            </section>
+            {{/continue}}
+
+            {{#rolecard}}
+            <section class="edu-continue edu-rolecard" aria-labelledby="edu-rolecard-title">
+                {{#image}}
+                <div class="edu-continue__art" style="background-image: url('{{{image}}}');" aria-hidden="true"></div>
+                {{/image}}
+                <div class="edu-continue__body">
+                    <p class="edu-continue__eyebrow">{{#str}}yourrole, theme_educare{{/str}} <span aria-hidden="true">·</span> {{rolelabel}}</p>
+                    <h2 class="edu-continue__title" id="edu-rolecard-title">
+                        {{#url}}<a href="{{url}}">{{{name}}}</a>{{/url}}{{^url}}{{{name}}}{{/url}}
+                    </h2>
+                    {{#category}}<p class="edu-continue__category">{{{category}}}</p>{{/category}}
+                    {{#hasactions}}
+                    <ul class="edu-rolecard__actions">
+                        {{#actions}}
+                        <li><a href="{{url}}">{{label}}<span class="edu-rolecard__arrow" aria-hidden="true">&rarr;</span></a></li>
+                        {{/actions}}
+                    </ul>
+                    {{/hasactions}}
+                    <p class="edu-rolecard__limit">{{limit}}</p>
+                </div>
+            </section>
+            {{/rolecard}}
+        </div>
     </div>
     {{> theme_educare/header_actions }}
 </header>

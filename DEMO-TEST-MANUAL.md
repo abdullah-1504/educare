@@ -32,8 +32,15 @@ Do not describe the recording requirement as complete. Do not describe the stati
 ### 0:00–2:00 — Welcome and language
 
 - Log in as `demo_learner`. Show the login page: one card, the language switch above it, and the help panel below.
-- On **Home**, show the greeting, real progress and "Continue learning", which points to the next step: module 2, Watch the session.
-- Open **My modules**. Show the eight modules and the wellness seminars. Each module has the same six steps.
+- On **Home** (the Program home), walk down the page:
+  - **Your next step**: "Step 2: Watch the session" in module 2, with **Continue where you left off**;
+  - **Your learning at a glance**: modules completed, steps done, recordings watched and certificates. These are real Moodle completion figures, and only the learner and the program team can see them;
+  - **Coming up**: the next live session from the course calendar, and "Your pace" with **Ask privately for more time**;
+  - **Your modules**: a card per module with its status, steps done and one action. Modules 3–6 show "Not open yet" with their opening date; module 7 is not shown, because it is unpublished;
+  - the **Holistic wellness seminars**, never tracked;
+  - **Help**: the how-to guide and **Message the coordinator**.
+- Type a short message to the coordinator and send it. It goes privately to `demo_admin_2` as a Moodle message: log in as `demo_admin_2` later to show it arrived.
+- Open **My modules**. Show the same modules on the course page. Each module has the same six steps.
 - Use **FR** in the top bar to switch to Canadian French and back. You stay on the same page; the interface, module names and page text all change language, and the progress ring does not change. Only one language shows at a time.
 
 **Say:** “The interface language and course materials support English and Canadian French. This local language-switch scenario has been checked; a full accessibility audit has not.”

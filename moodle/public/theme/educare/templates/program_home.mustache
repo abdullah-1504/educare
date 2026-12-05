@@ -1,0 +1,140 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_educare/program_home
+
+    The Program home, below the dashboard header: figures, what is coming up, the modules, the untracked
+    wellness seminars and help. Each part is left out when it has nothing to show.
+
+    Example context (json):
+    {
+        "heading": "Your learning at a glance",
+        "stepcount": 6,
+        "stats": [{"value": "1 of 8", "label": "Modules completed", "icon": "i/checked"}],
+        "privacynote": true,
+        "comingup": [
+            {"live": true, "eyebrow": "Live session", "title": "Live session: Strategic planning",
+                "when": "Wednesday, 9 December 2026, 6:00 PM · 90 minutes", "details": "<p>Interpretation</p>",
+                "linktext": "View in calendar", "url": "#"},
+            {"pace": true, "text": "No deadlines you can miss.", "suggestion": ""}
+        ],
+        "hasmodules": true,
+        "modules": [],
+        "wellness": {"name": "Holistic wellness seminars", "summary": "Never tracked.", "hasitems": true,
+            "items": [{"name": "January seminar", "url": "#", "note": "Recording ready"}]},
+        "guides": [{"name": "How to use the Learning Hub", "url": "#"}],
+        "message": {"touserid": 3, "name": "Program Coordinator", "url": "#"}
+    }
+}}
+<div class="edu-home">
+    {{> theme_educare/glance }}
+
+    {{#comingup.0}}
+    <section class="edu-home__section" aria-labelledby="edu-comingup-title">
+        <h2 class="edu-home__heading" id="edu-comingup-title">{{#str}}comingup, theme_educare{{/str}}</h2>
+        <ul class="edu-comingup">
+            {{#comingup}}
+            <li class="edu-comingup__card">
+                {{^pace}}
+                <p class="edu-comingup__eyebrow">{{eyebrow}}</p>
+                <h3 class="edu-comingup__title">{{{title}}}</h3>
+                <p class="edu-comingup__when">{{{when}}}</p>
+                {{#details}}<div class="edu-comingup__details">{{{.}}}</div>{{/details}}
+                <a class="edu-comingup__link" href="{{url}}">{{linktext}}<span class="visually-hidden">: {{{title}}}</span></a>
+                {{/pace}}
+                {{#pace}}
+                <p class="edu-comingup__eyebrow">{{#str}}yourpace, theme_educare{{/str}}</p>
+                <h3 class="edu-comingup__title">{{text}}</h3>
+                {{#suggestion}}<p class="edu-comingup__when">{{.}}</p>{{/suggestion}}
+                <a class="edu-comingup__link" href="{{#message}}#edu-message{{/message}}{{^message}}{{output.support_form_url}}{{/message}}">{{#str}}askmoretime, theme_educare{{/str}}</a>
+                {{/pace}}
+            </li>
+            {{/comingup}}
+        </ul>
+    </section>
+    {{/comingup.0}}
+
+    {{#hasmodules}}
+    <section class="edu-home__section" aria-labelledby="edu-modules-title">
+        <div class="edu-home__headrow">
+            <h2 class="edu-home__heading" id="edu-modules-title">{{#str}}yourmodules, theme_educare{{/str}}</h2>
+            <p class="edu-home__note">{{#str}}modulessame, theme_educare, {{stepcount}}{{/str}}</p>
+        </div>
+        <ul class="edu-modules">
+            {{#modules}}{{> theme_educare/module_card }}{{/modules}}
+        </ul>
+    </section>
+    {{/hasmodules}}
+
+    {{#wellness}}
+    <section class="edu-home__section edu-wellness" aria-labelledby="edu-wellness-title">
+        <h2 class="edu-home__heading" id="edu-wellness-title">{{{name}}}</h2>
+        {{#summary}}<p class="edu-wellness__summary">{{{.}}}</p>{{/summary}}
+        {{#hasitems}}
+        <ul class="edu-wellness__items">
+            {{#items}}
+            <li>
+                <a class="edu-wellness__item" href="{{url}}">
+                    <span class="edu-wellness__name">{{{name}}}</span>
+                    {{#note}}<span class="edu-wellness__note">{{{.}}}</span>{{/note}}
+                </a>
+            </li>
+            {{/items}}
+        </ul>
+        {{/hasitems}}
+    </section>
+    {{/wellness}}
+
+    <section class="edu-home__section" aria-labelledby="edu-help-title">
+        <h2 class="edu-home__heading" id="edu-help-title">{{#str}}help, theme_educare{{/str}}</h2>
+        <div class="edu-help">
+            {{#guides.0}}
+            <div class="edu-help__card">
+                <h3 class="edu-help__title">{{#str}}howtoguides, theme_educare{{/str}}</h3>
+                <ul class="edu-help__guides">
+                    {{#guides}}<li><a href="{{url}}">{{{name}}}</a></li>{{/guides}}
+                </ul>
+            </div>
+            {{/guides.0}}
+            <div class="edu-help__card" id="edu-message" tabindex="-1">
+                <h3 class="edu-help__title">{{#str}}messagecoordinator, theme_educare{{/str}}</h3>
+                {{#message}}
+                <p>{{#str}}messagecoordinatorintro, theme_educare, {{name}}{{/str}}</p>
+                <form class="edu-message" id="edu-message-form" action="{{url}}" method="get"
+                    data-touserid="{{touserid}}">
+                    <input type="hidden" name="id" value="{{touserid}}">
+                    <label class="form-label" for="edu-message-text">{{#str}}yourmessage, theme_educare{{/str}}</label>
+                    <textarea class="form-control" id="edu-message-text" name="text" rows="4"
+                        placeholder="{{#str}}messageplaceholder, theme_educare{{/str}}"></textarea>
+                    <button type="submit" class="btn btn-primary">{{#str}}sendmessage, theme_educare{{/str}}</button>
+                    <p class="edu-message__status" role="status" aria-live="polite"></p>
+                </form>
+                {{/message}}
+                {{^message}}
+                <p><a href="{{output.support_form_url}}">{{#str}}contactsitesupport, admin{{/str}}</a></p>
+                {{/message}}
+            </div>
+        </div>
+    </section>
+</div>
+{{#message}}
+{{#js}}
+require(['theme_educare/coordinator_message'], function(message) {
+    message.init('#edu-message-form');
+});
+{{/js}}
+{{/message}}

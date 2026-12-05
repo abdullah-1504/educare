@@ -40,4 +40,11 @@ if ($ADMIN->fulltree) {
         '',
         PARAM_URL
     ));
+    $settings->add(new admin_setting_configtext(
+        'theme_educare/coordinator',
+        get_string('coordinator', 'theme_educare'),
+        get_string('coordinator_desc', 'theme_educare'),
+        '',
+        PARAM_USERNAME
+    ));
 }

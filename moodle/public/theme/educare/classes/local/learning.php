@@ -54,6 +54,23 @@ class learning {
     }
 
     /**
+     * The program coordinator, who receives learners' private messages, from the theme setting.
+     *
+     * @return stdClass|null The user record, or null when the setting is empty or names no active account.
+     */
+    public static function coordinator(): ?stdClass {
+        global $CFG, $DB;
+        static $user = false;
+        if ($user === false) {
+            $username = trim((string) get_config('theme_educare', 'coordinator'));
+            $record = $username === '' ? false : $DB->get_record('user',
+                ['username' => $username, 'deleted' => 0, 'suspended' => 0, 'mnethostid' => $CFG->mnet_localhost_id]);
+            $user = $record ?: null;
+        }
+        return $user;
+    }
+
+    /**
      * A course's activities in the order the course page shows them.
      *
      * Moodle lists the activities of subsections (delegated sections) after every course section, because
@@ -83,12 +100,45 @@ class learning {
     }
 
     /**
-     * Activity completion summary for one user in one course.
+     * Where an activity sits: its top-level section (a module, in the program) and, when it is inside a
+     * subsection, that subsection (a step) and its position among the module's subsections.
+     *
+     * @param cm_info $cm
+     * @return array ['module' => section_info, 'step' => section_info|null, 'stepnumber' => int|null]
+     */
+    public static function place(cm_info $cm): array {
+        $step = null;
+        $section = $cm->get_section_info();
+        while ($parent = $section->get_component_instance()?->get_parent_section()) {
+            $step = $section;
+            $section = $parent;
+        }
+        $stepnumber = null;
+        if ($step) {
+            $position = 0;
+            foreach ($section->get_sequence_cm_infos() as $sibling) {
+                if ($delegated = $sibling->get_delegated_section_info()) {
+                    $position++;
+                    if ($delegated->id == $step->id) {
+                        $stepnumber = $position;
+                        break;
+                    }
+                }
+            }
+        }
+        return ['module' => $section, 'step' => $step, 'stepnumber' => $stepnumber];
+    }
+
+    /**
+     * Activity completion summary for one user in one course, overall and per top-level section.
      *
      * @param stdClass $course The course record.
      * @param int $userid The user.
-     * @return array|null ['done', 'total', 'percent', 'next' => cm_info|null], or null when the course does
-     *     not track completion for this user.
+     * @return array|null Null when the course does not track completion for this user, otherwise:
+     *     'done', 'total', 'percent', 'next' => cm_info|null (the first unfinished activity in course order),
+     *     'watched' => completed session recordings (ID number m{N}-watch-*), and 'modules' keyed by top-level
+     *     section number: ['done', 'total', 'steps', 'stepsdone', 'next' => cm_info|null, 'first' => cm_info|null].
+     *     A step is a subsection with tracked activities; it is done when all of them are complete.
      */
     public static function progress(stdClass $course, int $userid): ?array {
         global $CFG;
@@ -102,21 +152,55 @@ class learning {
         $modinfo = get_fast_modinfo($course, $userid);
         $done = 0;
         $total = 0;
+        $watched = 0;
         $next = null;
+        $modules = [];
+        $steps = [];  // [sectionnum => [stepsectionid => all complete]].
         foreach (self::cms_in_order($modinfo) as $cm) {
-            if (!$cm->uservisible || $cm->is_stealth() || $cm->completion == COMPLETION_TRACKING_NONE) {
+            if ($cm->is_stealth() || $cm->completion == COMPLETION_TRACKING_NONE) {
                 continue;
             }
-            $total++;
-            $state = $info->get_data($cm, true, $userid)->completionstate;
-            if (in_array($state, [COMPLETION_COMPLETE, COMPLETION_COMPLETE_PASS])) {
-                $done++;
-            } else if ($next === null && !empty($cm->url)) {
-                $next = $cm;
+            $place = self::place($cm);
+            if (!$cm->uservisible) {
+                // Not open yet (a date restriction, for example): its step is not done, but it does not count
+                // toward the totals until the learner can open it.
+                if ($cm->visible && $place['step']) {
+                    $steps[$place['module']->section][$place['step']->id] = false;
+                }
+                continue;
             }
+            $num = $place['module']->section;
+            $modules[$num] ??= ['done' => 0, 'total' => 0, 'next' => null, 'first' => null];
+            $module = &$modules[$num];
+
+            $total++;
+            $module['total']++;
+            if ($module['first'] === null && !empty($cm->url)) {
+                $module['first'] = $cm;
+            }
+            $state = $info->get_data($cm, true, $userid)->completionstate;
+            $complete = in_array($state, [COMPLETION_COMPLETE, COMPLETION_COMPLETE_PASS]);
+            if ($complete) {
+                $done++;
+                $module['done']++;
+                if (preg_match('/^m\d+-watch-/', (string) $cm->idnumber)) {
+                    $watched++;
+                }
+            } else if (!empty($cm->url)) {
+                $next ??= $cm;
+                $module['next'] ??= $cm;
+            }
+            if ($place['step']) {
+                $steps[$num][$place['step']->id] = ($steps[$num][$place['step']->id] ?? true) && $complete;
+            }
+            unset($module);
         }
         if ($total === 0) {
             return null;
+        }
+        foreach ($modules as $num => $module) {
+            $modules[$num]['steps'] = count($steps[$num] ?? []);
+            $modules[$num]['stepsdone'] = count(array_filter($steps[$num] ?? []));
         }
 
         return [
@@ -124,6 +208,8 @@ class learning {
             'total' => $total,
             'percent' => (int) floor($done * 100 / $total),
             'next' => $next,
+            'watched' => $watched,
+            'modules' => $modules,
         ];
     }
 

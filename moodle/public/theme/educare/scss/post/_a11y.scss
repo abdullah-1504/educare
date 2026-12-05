@@ -3,10 +3,14 @@
 // =====================================================================================================
 
 @include media-breakpoint-down(lg) {
-    .edu-hero__panel {
+    .edu-hero__inner:has(> .edu-continue) {
         grid-template-columns: minmax(0, 1fr);
-        gap: $edu-space-6;
-        padding: $edu-space-6;
+
+        > .edu-continue {
+            grid-column: 1;
+            grid-row: auto;
+            margin-top: $edu-space-5;
+        }
     }
 
     .edu-course-hero.edu-course-hero--progress {
@@ -31,26 +35,22 @@
         padding-top: $edu-space-3;
     }
 
-    .edu-hero__panel {
-        padding: $edu-space-5;
-        border-radius: $edu-radius-lg;
+    .edu-hero__band {
+        padding: $edu-space-5 0;
     }
 
     .edu-hero__lede {
-        margin-bottom: $edu-space-5;
         font-size: 1rem;
     }
 
-    .edu-stats {
-        row-gap: $edu-space-4;
+    .edu-nextstep {
+        flex-wrap: wrap;
+        padding: $edu-space-4;
+    }
 
-        .edu-stats__item {
-            padding: 0 $edu-space-4;
-        }
-
-        dd {
-            font-size: 1.625rem;
-        }
+    .edu-nextstep__cta {
+        width: 100%;
+        justify-content: center;
     }
 
     .edu-course-hero {
@@ -109,15 +109,6 @@
 }
 
 @include media-breakpoint-down(sm) {
-    .edu-stats .edu-stats__item {
-        flex: 1 1 40%;
-        padding: 0;
-
-        & + .edu-stats__item {
-            border-inline-start: 0;
-        }
-    }
-
     .edu-cta {
         width: 100%;
     }
@@ -143,6 +134,8 @@
     .course-linear-navigation-link,
     .primary-navigation .mds-nav-pill,
     .edu-langtoggle,
+    .edu-comingup__link,
+    .edu-wellness__item,
     .btn {
         min-height: 2.75rem;
     }
@@ -169,9 +162,15 @@
     // Backgrounds are dropped in forced-colours mode; keep every boundary and state visible.
     .card,
     .course-card,
-    .edu-hero__panel,
+    .edu-nextstep,
     .edu-course-hero,
     .edu-continue,
+    .edu-glance__item,
+    .edu-comingup__card,
+    .edu-module,
+    .edu-module__status,
+    .edu-wellness__item,
+    .edu-help__card,
     .edu-course-progress,
     .edu-next,
     .course-content ul.topics,

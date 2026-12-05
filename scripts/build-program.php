@@ -724,8 +724,10 @@ function ensure_certificate(stdClass $course, cm_info $cm, array $checks): void 
             $checks),
         array_fill(0, count($checks), true)
     );
-    if ($cm->availability !== $availability) {
-        $DB->set_field('course_modules', 'availability', $availability, ['id' => $cm->id]);
+    // Its description shows on the course page, so everyone can reach the web page version from there.
+    if ($cm->availability !== $availability || !$cm->showdescription) {
+        $DB->update_record('course_modules', (object) ['id' => $cm->id, 'availability' => $availability,
+            'showdescription' => 1]);
         refresh_modinfo($course->id);
     }
 

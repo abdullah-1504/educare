@@ -46,6 +46,11 @@ set_config('authloginviaemail', 1);
 // "Message support" on the login page must work before signing in.
 set_config('supportavailability', CONTACT_SUPPORT_ANYONE);
 set_config('programcourse', 'EDUCARE-DEMO', 'theme_educare');
+// The quiz pages say answers save automatically: keep the quiz autosave on (every 60 seconds or sooner).
+$autosave = (int) get_config('quiz', 'autosaveperiod');
+if ($autosave <= 0 || $autosave > 60) {
+    set_config('autosaveperiod', 60, 'quiz');
+}
 if ((string) get_config('theme_educare', 'coordinator') === '') {
     set_config('coordinator', 'demo_admin_2', 'theme_educare');
 }

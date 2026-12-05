@@ -16,6 +16,9 @@
 //  - Existing items that carry demo data are kept and moved: the captioned recording (M2), the timed quiz
 //    with the extra-time override for one learner (M1), the announcements forum, the certificate and the
 //    static cohort snapshot. The old placeholder pages are removed.
+//  - Each module's check has five questions (placeholders until the curriculum developer writes them), gives
+//    feedback after each answer and is complete when submitted. The program is complete when all eight checks
+//    are, and the certificate opens then, in the learner's language.
 //  - Demo progress is seeded once, so the dashboard and reports have something to show.
 //
 // Safe to run again: items are found by idnumber and updated in place; nothing is duplicated, and items
@@ -31,6 +34,8 @@ require_once($CFG->libdir . '/resourcelib.php');
 require_once($CFG->dirroot . '/course/lib.php');
 require_once($CFG->dirroot . '/course/modlib.php');
 require_once($CFG->dirroot . '/calendar/lib.php');
+require_once($CFG->libdir . '/questionlib.php');
+require_once($CFG->dirroot . '/mod/quiz/locallib.php');
 
 use core_availability\tree;
 use core_courseformat\formatactions;
@@ -545,6 +550,247 @@ function pending_session(array $brief, int $minutes): string {
     );
 }
 
+/** Questions in each module's check. */
+const CHECK_QUESTIONS = 5;
+
+/**
+ * Gives a module's check its five questions, one per page: placeholders, as in the prototype, until the
+ * curriculum developer writes them. Each question's bank entry has the idnumber "m{N}-check-q{n}"; a check that
+ * already holds its five, in order, is left alone. The questions it held before are taken out (and deleted once
+ * nothing uses them), and so are its attempts: they are synthetic, and Moodle doesn't let a quiz with attempts
+ * change.
+ *
+ * @param cm_info $cm The check (a quiz).
+ * @param int $num Module number.
+ * @param array $modulename [en, fr]
+ */
+function ensure_check_questions(cm_info $cm, int $num, array $modulename): void {
+    global $DB;
+
+    $quiz = $DB->get_record('quiz', ['id' => $cm->instance], '*', MUST_EXIST);
+    $quiz->cmid = $cm->id;
+    $wanted = array_map(fn(int $n): string => "m{$num}-check-q{$n}", range(1, CHECK_QUESTIONS));
+    $current = array_values($DB->get_records_sql(
+        "SELECT qs.slot, qbe.id AS entryid, qbe.idnumber, qbe.questioncategoryid
+           FROM {quiz_slots} qs
+           JOIN {question_references} qr ON qr.itemid = qs.id AND qr.component = 'mod_quiz'
+                AND qr.questionarea = 'slot'
+           JOIN {question_bank_entries} qbe ON qbe.id = qr.questionbankentryid
+          WHERE qs.quizid = ?
+       ORDER BY qs.slot", [$quiz->id]));
+    if (array_column($current, 'idnumber') === $wanted) {
+        return;
+    }
+
+    // The questions go in the category of the check's questions.
+    $categoryid = $DB->get_field('question_bank_entries', 'questioncategoryid', ['idnumber' => $wanted[0]],
+        IGNORE_MULTIPLE) ?: ($current[0]->questioncategoryid ?? 0);
+    if (!$categoryid) {
+        cli_error("{$cm->idnumber} has no question category to add its questions to.");
+    }
+    $contextid = $DB->get_field('question_categories', 'contextid', ['id' => $categoryid], MUST_EXIST);
+
+    $attempts = $DB->get_records('quiz_attempts', ['quiz' => $quiz->id]);
+    foreach ($attempts as $attempt) {
+        quiz_delete_attempt($attempt, $quiz);
+    }
+
+    // Take out the questions it holds now.
+    $old = [];
+    foreach ($current as $row) {
+        if (!in_array($row->idnumber, $wanted, true)) {
+            $old = array_merge($old, $DB->get_fieldset_select('question_versions', 'questionid',
+                'questionbankentryid = ?', [$row->entryid]));
+        }
+    }
+    $structure = \mod_quiz\quiz_settings::create($quiz->id)->get_structure();
+    $maxslot = (int) $DB->get_field_sql('SELECT MAX(slot) FROM {quiz_slots} WHERE quizid = ?', [$quiz->id]);
+    for ($slot = $maxslot; $slot >= 1; $slot--) {
+        $structure->remove_slot($slot);
+    }
+    foreach ($old as $questionid) {
+        if (!questions_in_use([$questionid])) {
+            question_delete_question($questionid);
+        }
+    }
+
+    foreach ($wanted as $i => $idnumber) {
+        $questionid = $DB->get_field_sql(
+            'SELECT MAX(qv.questionid)
+               FROM {question_versions} qv
+               JOIN {question_bank_entries} qbe ON qbe.id = qv.questionbankentryid
+              WHERE qbe.questioncategoryid = ? AND qbe.idnumber = ?', [$categoryid, $idnumber]);
+        if (!$questionid) {
+            $questionid = save_check_question($categoryid, $contextid, $idnumber, $i + 1, $modulename)->id;
+        }
+        quiz_add_quiz_question($questionid, $quiz, $i + 1);
+    }
+    \mod_quiz\quiz_settings::create($quiz->id)->get_grade_calculator()->recompute_quiz_sumgrades();
+    cli_writeln("  {$cm->idnumber}: " . CHECK_QUESTIONS . ' questions' .
+        ($attempts ? ' (' . count($attempts) . ' synthetic attempts removed first)' : ''));
+}
+
+/**
+ * One placeholder multiple-choice question for a module's check, in both languages, one shown at a time.
+ *
+ * @param int $categoryid
+ * @param int $contextid The category's context.
+ * @param string $idnumber
+ * @param int $n Its number in the check.
+ * @param array $modulename [en, fr]
+ * @return stdClass The saved question.
+ */
+function save_check_question(int $categoryid, int $contextid, string $idnumber, int $n, array $modulename): stdClass {
+    $html = fn(string $text): array => ['text' => $text, 'format' => FORMAT_HTML];
+    $status = \core_question\local\bank\question_version_status::QUESTION_STATUS_READY;
+    $total = CHECK_QUESTIONS;
+    $form = (object) [
+        'category' => "{$categoryid},{$contextid}",
+        'idnumber' => $idnumber,
+        'name' => ml("{$modulename[0]}: question {$n}", "{$modulename[1]} : question {$n}"),
+        'questiontext' => $html(ml(
+            "<p>[Question {$n} of {$total} on {$modulename[0]}, written by the curriculum developer]</p>",
+            "<p>[Question {$n} sur {$total} sur le module « {$modulename[1]} », rédigée par la conception " .
+                'pédagogique]</p>'
+        )),
+        'generalfeedback' => $html(''),
+        'defaultmark' => 1,
+        'penalty' => 0.3333333,
+        'status' => $status,
+        'single' => 1,
+        'shuffleanswers' => 0,
+        'answernumbering' => 'none',
+        'showstandardinstruction' => 1,
+        'shownumcorrect' => 0,
+        'answer' => array_map(fn(string $l): array => $html(ml("[Answer option {$l}]", "[Choix de réponse {$l}]")),
+            ['A', 'B', 'C', 'D']),
+        'fraction' => ['1.0', '0.0', '0.0', '0.0'],
+        'feedback' => array_fill(0, 4, $html(ml('[Feedback from the curriculum developer]',
+            '[Rétroaction de la conception pédagogique]'))),
+        'correctfeedback' => $html(ml('Your answer is correct.', 'Votre réponse est correcte.')),
+        'partiallycorrectfeedback' => $html(ml('Your answer is partly correct.', 'Votre réponse est en partie correcte.')),
+        'incorrectfeedback' => $html(ml('Your answer is not correct.', 'Votre réponse n\'est pas correcte.')),
+    ];
+    $question = (object) ['qtype' => 'multichoice', 'createdby' => get_admin()->id, 'idnumber' => $idnumber,
+        'status' => $status];
+    return question_bank::get_qtype('multichoice')->save_question($question, $form);
+}
+
+/**
+ * The program is complete when every module's check is: the course completion criteria are exactly these
+ * activities, all required (Moodle's default aggregation).
+ *
+ * @param stdClass $course
+ * @param cm_info[] $checks
+ */
+function set_completion_criteria(stdClass $course, array $checks): void {
+    global $DB;
+
+    $wanted = array_map(fn(cm_info $cm): int => (int) $cm->id, $checks);
+    sort($wanted);
+    $have = array_map('intval', $DB->get_fieldset_select('course_completion_criteria', 'moduleinstance',
+        'course = ? AND criteriatype = ?', [$course->id, COMPLETION_CRITERIA_TYPE_ACTIVITY]));
+    sort($have);
+    if ($have === $wanted) {
+        return;
+    }
+    $DB->delete_records('course_completion_criteria',
+        ['course' => $course->id, 'criteriatype' => COMPLETION_CRITERIA_TYPE_ACTIVITY]);
+    foreach ($checks as $cm) {
+        $DB->insert_record('course_completion_criteria', (object) ['course' => $course->id,
+            'criteriatype' => COMPLETION_CRITERIA_TYPE_ACTIVITY, 'module' => $cm->modname, 'moduleinstance' => $cm->id]);
+    }
+    \cache::make('core', 'coursecompletion')->purge();
+    cli_writeln('  course completion: the ' . count($checks) . ' module checks');
+}
+
+/**
+ * The certificate of completion: opens once every module's check is complete, shows one language (the
+ * learner's), with the completion date and a verification code, and links to its web page version. Issues
+ * held by people who have not completed the program are removed.
+ *
+ * @param stdClass $course
+ * @param cm_info $cm The certificate (mod_customcert).
+ * @param cm_info[] $checks
+ */
+function ensure_certificate(stdClass $course, cm_info $cm, array $checks): void {
+    global $DB;
+
+    // Who may open it: everyone who has completed the eight checks. The conditions are shown, so learners
+    // know what is left.
+    $availability = all_of(
+        array_map(fn(cm_info $check) => \availability_completion\condition::get_json($check->id, COMPLETION_COMPLETE),
+            $checks),
+        array_fill(0, count($checks), true)
+    );
+    if ($cm->availability !== $availability) {
+        $DB->set_field('course_modules', 'availability', $availability, ['id' => $cm->id]);
+        refresh_modinfo($course->id);
+    }
+
+    $certificate = $DB->get_record('customcert', ['id' => $cm->instance], '*', MUST_EXIST);
+    $weburl = (new moodle_url('/theme/educare/certificate.php', ['id' => $cm->id]))->out(false);
+    $DB->update_record('customcert', (object) [
+        'id' => $certificate->id,
+        'verifyany' => 1,
+        'language' => '',
+        'intro' => ml(
+            "<p>Download your certificate as a PDF, or open the <a href=\"{$weburl}\">web page version</a>, " .
+                'which works with screen readers and prints well.</p>',
+            "<p>Téléchargez votre certificat en PDF ou ouvrez la <a href=\"{$weburl}\">version page Web</a>, " .
+                'compatible avec les lecteurs d\'écran et facile à imprimer.</p>'
+        ),
+        'introformat' => FORMAT_HTML,
+    ]);
+    $DB->set_field('customcert_templates', 'name', ml('Certificate of completion', 'Certificat de réussite'),
+        ['id' => $certificate->templateid]);
+
+    // The page's elements, in order: one language each (the learner's), filtered by filter_multilang2.
+    $style = fn(int $size, string $colour = '#1d3557'): array =>
+        ['font' => 'freesans', 'fontsize' => $size, 'colour' => $colour, 'width' => 170];
+    $elements = [
+        ['Title', 'text', 45, ['text' => ml('Certificate of completion', 'Certificat de réussite')] + $style(26)],
+        ['Introduction', 'text', 85, ['text' => ml('Presented to', 'Remis à')] + $style(14, '#333333')],
+        ['Recipient', 'studentname', 100, $style(24, '#000000')],
+        ['Completion statement', 'text', 130, ['text' => ml(
+            'for completing the eight modules of the Black Opportunity Fund leadership program',
+            'pour avoir terminé les huit modules du programme de leadership du Black Opportunity Fund'
+        )] + $style(14, '#333333')],
+        ['Completion date', 'date', 165, ['dateitem' => '-2', 'dateformat' => 'strftimedate'] + $style(14, '#333333')],
+        ['Verification label', 'text', 240, ['text' => ml('Verification code', 'Code de vérification')] +
+            $style(10, '#333333')],
+        ['Verification code', 'code', 247, $style(10, '#333333')],
+    ];
+    $pageid = $DB->get_field_sql('SELECT MIN(id) FROM {customcert_pages} WHERE templateid = ?',
+        [$certificate->templateid], MUST_EXIST);
+    $existing = array_values($DB->get_records('customcert_elements', ['pageid' => $pageid], 'sequence, id'));
+    foreach ($elements as $sequence => [$name, $type, $posy, $data]) {
+        $record = ['pageid' => $pageid, 'name' => $name, 'element' => $type, 'data' => json_encode($data),
+            'posx' => 20, 'posy' => $posy, 'refpoint' => 0, 'alignment' => 'C', 'sequence' => $sequence];
+        if (isset($existing[$sequence])) {
+            $row = $existing[$sequence];
+            if ($row->name !== $name || $row->element !== $type || $row->data !== $record['data']
+                    || (int) $row->posy !== $posy) {
+                $DB->update_record('customcert_elements', (object) (['id' => $row->id, 'timemodified' => time()] + $record));
+            }
+        } else {
+            $DB->insert_record('customcert_elements', (object) ($record + ['timecreated' => time(),
+                'timemodified' => time()]));
+        }
+    }
+
+    // A certificate is only ever held by people who have completed the program.
+    $removed = $DB->count_records_select('customcert_issues', 'customcertid = :cert AND userid NOT IN (
+        SELECT userid FROM {course_completions} WHERE course = :course AND timecompleted IS NOT NULL)',
+        ['cert' => $certificate->id, 'course' => $course->id]);
+    if ($removed) {
+        $DB->delete_records_select('customcert_issues', 'customcertid = :cert AND userid NOT IN (
+            SELECT userid FROM {course_completions} WHERE course = :course AND timecompleted IS NOT NULL)',
+            ['cert' => $certificate->id, 'course' => $course->id]);
+        cli_writeln("  certificate: {$removed} issue(s) removed from people who have not completed the program");
+    }
+}
+
 // =====================================================================================================
 // Build.
 // =====================================================================================================
@@ -657,6 +903,7 @@ foreach (['program-announcements', 'program-guide', 'program-certificate', 'prog
 place_cms($course, get_fast_modinfo($course)->get_section_info(0), $home);
 
 // ---- Sections 1–8: the modules. ----
+$checks = [];  // Each module's check, in order: they decide the program's completion and the certificate.
 foreach ($modules as $num => $module) {
     cli_writeln("Module {$num}");
     $section = get_fast_modinfo($course)->get_section_info($num);
@@ -827,23 +1074,31 @@ foreach ($modules as $num => $module) {
                     $cm = find_cm($course->id, $idnumber);
                     cli_writeln("  created {$idnumber}");
                 }
-                $quiz = ['id' => $cm->instance, 'name' => ml('Check your learning', 'Vérifier vos apprentissages')];
+                // Its five questions first: this may remove synthetic attempts, which must happen before the
+                // completion rule below, so removing their grades leaves the learners' completion alone.
+                ensure_check_questions($cm, $num, $module['name']);
+                // Every check: "Check" after each answer, one question per page, free navigation.
+                $quiz = ['id' => $cm->instance, 'name' => ml('Check your learning', 'Vérifier vos apprentissages'),
+                    'preferredbehaviour' => 'interactive', 'questionsperpage' => 1, 'navmethod' => 'free'];
                 if ($num === 1) {
                     // The one timed check: 10 minutes, with 15 for one learner (a user override, admins only).
-                    $quiz += ['timelimit' => 600, 'intro' => ml('<p>10 minutes, timed. Questions on this module.</p>',
-                        '<p>10 minutes, chronométré. Des questions sur ce module.</p>')];
+                    $quiz += ['timelimit' => 600, 'intro' => ml('<p>5 questions, 10 minutes, timed.</p>',
+                        '<p>5 questions, 10 minutes, chronométré.</p>')];
                 } else {
-                    $quiz += ['timelimit' => 0, 'attempts' => 0, 'preferredbehaviour' => 'interactive',
-                        'intro' => ml('<p>About 10 minutes. No time limit: take as long as you need.</p>',
-                            '<p>Environ 10 minutes. Aucune limite de temps : prenez le temps qu\'il vous faut.</p>')];
+                    $quiz += ['timelimit' => 0, 'attempts' => 0,
+                        'intro' => ml('<p>5 questions, about 10 minutes. No time limit: take as long as you need.</p>',
+                            '<p>5 questions, environ 10 minutes. Aucune limite de temps : prenez le temps qu\'il vous ' .
+                            'faut.</p>')];
                 }
                 $quiz['introformat'] = FORMAT_HTML;
                 $DB->update_record('quiz', (object) $quiz);
-                // The description shows on the module page: how long the check takes.
-                $DB->set_field('course_modules', 'showdescription', 1, ['id' => $cm->id]);
+                // The description shows on the module page: how long the check takes. The check is complete when
+                // it is graded, that is, when the learner submits it.
+                $DB->update_record('course_modules', (object) ['id' => $cm->id, 'showdescription' => 1,
+                    'completion' => COMPLETION_TRACKING_AUTOMATIC, 'completiongradeitemnumber' => 0]);
                 \course_modinfo::purge_course_module_cache($course->id, $cm->id);
                 refresh_modinfo($course->id);
-                $items[] = find_cm($course->id, $idnumber);
+                $items[] = $checks[] = find_cm($course->id, $idnumber);
                 break;
 
             case 'reflect':
@@ -932,6 +1187,13 @@ foreach ($modules as $num => $module) {
             calendar_event::create((object) $event, false);
         }
     }
+}
+
+// ---- Completion of the program and its certificate: all eight checks. ----
+cli_writeln('Program completion and certificate');
+set_completion_criteria($course, $checks);
+if ($certificate = find_cm($course->id, 'program-certificate')) {
+    ensure_certificate($course, $certificate, $checks);
 }
 
 // ---- Section 9: wellness seminars, never tracked. ----

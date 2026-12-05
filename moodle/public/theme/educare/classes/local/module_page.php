@@ -17,7 +17,6 @@
 namespace theme_educare\local;
 
 use cm_info;
-use context_course;
 use moodle_url;
 use renderer_base;
 use section_info;
@@ -70,7 +69,8 @@ class module_page {
     }
 
     /**
-     * Everything the module page shows, for the current user.
+     * Everything the module page shows, for the current user: the band's and rail's data ({@see module_shell}),
+     * plus each step's card and the footer links.
      *
      * @param \core_courseformat\base $format
      * @param section_info $module
@@ -78,55 +78,22 @@ class module_page {
      * @return array Template data for theme_educare/module_page.
      */
     public static function data(\core_courseformat\base $format, section_info $module, renderer_base $output): array {
-        global $USER;
-
         $course = $format->get_course();
-        $context = context_course::instance($course->id);
-        $modinfo = $format->get_modinfo();
-        $num = $module->section;
+        $state = module_shell::state($course, $module);
+        $shell = module_shell::data($course, $module, null, true);
 
-        $progress = learning::progress($course, $USER->id);
-        $tracked = $progress !== null;
-        $moduleprogress = $progress['modules'][$num] ?? null;
-        $next = $moduleprogress['next'] ?? null;
-        $nextstep = $next ? learning::place($next)['step'] : null;
-
-        [$modulesections, , $total] = program::module_sections($modinfo);
-        $overallnext = $progress['next'] ?? null;
-        $modules = program::modules($course, $modulesections, $progress,
-            $overallnext ? learning::place($overallnext)['module']->section : null);
-        foreach ($modules as $key => $card) {
-            $modules[$key]['iscurrentpage'] = $key == $num;
-            if (!$tracked && $card['status'] !== 'locked') {
-                // Without tracked completion, only "Not open yet" means something.
-                $modules[$key]['statuslabel'] = '';
-            }
-        }
-        $card = $modules[$num] ?? null;
-
-        $steps = self::steps($format, $module, $output, $tracked, $moduleprogress['stepstate'] ?? []);
-
-        // The current step: the one holding the module's next activity, or else the first open step not done.
-        $current = null;
-        if ($tracked && !($card && $card['status'] === 'complete')) {
-            foreach ($steps as $i => $step) {
-                if ($nextstep ? $step['id'] == $nextstep->id : $step['status'] === 'notstarted') {
-                    $current = $i;
-                    break;
-                }
-            }
-        }
+        $steps = self::steps($format, $module, $output, $state);
+        $current = module_shell::current_step($steps, $state);
         if ($current !== null) {
             $steps[$current]['status'] = 'current';
             $steps[$current]['statuslabel'] = get_string('stepstatus_current', 'theme_educare');
             $steps[$current]['iscurrent'] = true;
         }
 
-        $live = program::live_session($course, $context);
+        $next = $state['moduleprogress']['next'] ?? null;
+        $nextstep = $next ? learning::place($next)['step'] : null;
 
-        return [
-            'chips' => $card['chips'] ?? [],
-            'haschips' => !empty($card['haschips']),
+        return $shell + [
             'steps' => $steps,
             'current' => $current !== null ? [
                 'number' => $steps[$current]['number'],
@@ -135,63 +102,36 @@ class module_page {
                 'anchor' => $steps[$current]['anchor'],
                 'activity' => $next ? learning::activity($next) : null,
             ] : null,
-            'progress' => $tracked && $card ? [
-                'stepstext' => $card['stepstext'],
-                'percent' => $card['percent'],
-            ] : null,
-            'modules' => array_values($modules),
-            'moduletotal' => $total,
-            'live' => $live,
-            'message' => program::message($USER->id),
-            'nav' => self::nav($course, $modules, $num, $card, $next, $nextstep),
-            'sectionreturn' => $num,
+            'nav' => self::nav($course, $state['modules'], $module->section, $state['card'], $next, $nextstep),
+            'sectionreturn' => $module->section,
             'pagesectionid' => $module->id,
         ];
     }
 
     /**
-     * The module's steps, in order. Every step has every key: Mustache looks a missing key up in the outer
-     * context.
+     * The module's step cards: the shared steps ({@see module_shell::steps()}) with each step's summary,
+     * availability and activities, which are core's own course output.
      *
      * @param \core_courseformat\base $format
      * @param section_info $module
      * @param renderer_base $output
-     * @param bool $tracked Whether the user's completion is tracked (otherwise steps have no status).
-     * @param array $stepstate [step section id => done] from learning::progress().
+     * @param array $state From module_shell::state().
      * @return array
      */
     private static function steps(\core_courseformat\base $format, section_info $module, renderer_base $output,
-            bool $tracked, array $stepstate): array {
-        $cmlistclass = $format->get_output_classname('content\\section\\cmlist');
-        $availabilityclass = $format->get_output_classname('content\\section\\availability');
-        $summaryclass = $format->get_output_classname('content\\section\\summary');
+            array $state): array {
+        $cmlistclass = $format->get_output_classname('content\section\cmlist');
+        $availabilityclass = $format->get_output_classname('content\section\availability');
+        $summaryclass = $format->get_output_classname('content\section\summary');
+        $modinfo = $format->get_modinfo();
 
-        $steps = [];
-        foreach ($module->get_sequence_cm_infos() as $cm) {
-            $section = $cm->get_delegated_section_info();
-            if (!$section || (!$section->uservisible && (!$section->visible || empty($section->availableinfo)))) {
-                // Hidden from this user, as on the course page.
-                continue;
-            }
-            $number = count($steps) + 1;
-            if (!$section->available) {
-                $status = 'locked';
-            } else if (!$tracked) {
-                $status = '';
-            } else {
-                $status = !empty($stepstate[$section->id]) ? 'done' : 'notstarted';
-            }
+        $steps = module_shell::steps($module, $state['tracked'], $state['stepstate']);
+        foreach ($steps as $i => $step) {
+            $section = $modinfo->get_section_info_by_id($step['id']);
             $summary = (new $summaryclass($format, $section))->format_summary_text();
-            $name = get_section_name($format->get_course(), $section);
-            $steps[] = [
-                'id' => $section->id,
-                'number' => $number,
-                'name' => $name,
-                'heading' => get_string('stepheading', 'theme_educare', (object) ['number' => $number, 'name' => $name]),
-                'anchor' => 'step-' . $number,
-                'status' => $status,
-                'statuslabel' => $status !== '' ? get_string('stepstatus_' . $status, 'theme_educare') : '',
-                'iscurrent' => false,
+            $steps[$i] += [
+                'heading' => get_string('stepheading', 'theme_educare',
+                    (object) ['number' => $step['number'], 'name' => $step['name']]),
                 'summary' => trim(strip_tags($summary)) !== '' ? $summary : '',
                 // Core's markup, rendered here: as template data, the page's own keys would leak into it.
                 'availability' => $output->render(new $availabilityclass($format, $section)),

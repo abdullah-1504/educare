@@ -39,6 +39,7 @@ require_once($CFG->dirroot . '/mod/quiz/locallib.php');
 
 use core_availability\tree;
 use core_courseformat\formatactions;
+use mod_quiz\question\display_options;
 
 \core\session\manager::set_user(get_admin());
 
@@ -1091,6 +1092,15 @@ foreach ($modules as $num => $module) {
                             'faut.</p>')];
                 }
                 $quiz['introformat'] = FORMAT_HTML;
+                // Immediate feedback: after "Check", and at review, the learner sees whether they were right, the
+                // feedback and the right answer. Marks keep their current setting.
+                $always = display_options::DURING | display_options::IMMEDIATELY_AFTER |
+                    display_options::LATER_WHILE_OPEN | display_options::AFTER_CLOSE;
+                foreach (['reviewattempt', 'reviewcorrectness', 'reviewspecificfeedback', 'reviewgeneralfeedback',
+                        'reviewrightanswer'] as $review) {
+                    $quiz[$review] = $always;
+                }
+                $quiz['reviewoverallfeedback'] = $always & ~display_options::DURING;
                 $DB->update_record('quiz', (object) $quiz);
                 // The description shows on the module page: how long the check takes. The check is complete when
                 // it is graded, that is, when the learner submits it.

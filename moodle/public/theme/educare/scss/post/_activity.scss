@@ -230,7 +230,7 @@
 .stickyfooter {
     border-top: 1px solid $edu-line;
     background-color: rgba(255, 255, 255, .94);
-    box-shadow: 0 -8px 24px -12px rgba(24, 40, 45, .12);
+    box-shadow: 0 -8px 24px -12px rgba(27, 31, 30, .12);
 
     @supports (backdrop-filter: blur(1px)) {
         background-color: rgba(255, 255, 255, .85);

@@ -163,7 +163,7 @@ class roles {
     public static function content(stdClass $course, int $userid): array {
         $modinfo = get_fast_modinfo($course, $userid);
         $figures = ['unpublished' => 0, 'restricted' => 0, 'firsthidden' => null, 'firstquiz' => null];
-        foreach ($modinfo->get_cms() as $cm) {
+        foreach (learning::cms_in_order($modinfo) as $cm) {
             if (!$cm->uservisible || $cm->deletioninprogress || !$cm->has_view() && $cm->modname !== 'label') {
                 continue;
             }

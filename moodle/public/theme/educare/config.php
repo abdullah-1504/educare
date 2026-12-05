@@ -53,6 +53,9 @@ $THEME->addblockposition = BLOCK_ADDBLOCK_POSITION_FLATNAV;
 $THEME->iconsystem = \core\output\icon_system::FONTAWESOME;
 $THEME->haseditswitch = true;
 $THEME->usescourseindex = true;
+// The Learning Hub has one program course: "My modules" (classes/hook_callbacks.php) replaces My courses,
+// and learners do not need the site home page.
+$THEME->removedprimarynavitems = ['home', 'courses'];
 $THEME->activityheaderconfig = [
     'notitle' => true,
 ];

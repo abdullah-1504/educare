@@ -20,6 +20,7 @@ use cm_info;
 use completion_info;
 use context_course;
 use core_course_category;
+use core_course\modinfo;
 use moodle_url;
 use stdClass;
 
@@ -34,6 +35,52 @@ use stdClass;
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class learning {
+
+    /**
+     * The Learning Hub's program course, from the theme setting.
+     *
+     * @return stdClass|null The course record, or null when the setting is empty or names no course.
+     */
+    public static function program_course(): ?stdClass {
+        global $DB;
+        // Read once per request: the top bar asks on every page.
+        static $course = false;
+        if ($course === false) {
+            $shortname = trim((string) get_config('theme_educare', 'programcourse'));
+            $record = $shortname === '' ? false : $DB->get_record('course', ['shortname' => $shortname]);
+            $course = $record ?: null;
+        }
+        return $course;
+    }
+
+    /**
+     * A course's activities in the order the course page shows them.
+     *
+     * Moodle lists the activities of subsections (delegated sections) after every course section, because
+     * their section numbers come last. This walks the course sections and steps into each subsection where it
+     * sits, so "the next activity" follows the page. Subsection items themselves are left out: they are
+     * containers, not activities.
+     *
+     * @param modinfo $modinfo
+     * @return cm_info[]
+     */
+    public static function cms_in_order(modinfo $modinfo): array {
+        $ordered = [];
+        $walk = function (\section_info $section) use (&$walk, &$ordered): void {
+            foreach ($section->get_sequence_cm_infos() as $cm) {
+                $delegated = $cm->get_delegated_section_info();
+                if ($delegated) {
+                    $walk($delegated);
+                    continue;
+                }
+                $ordered[$cm->id] = $cm;
+            }
+        };
+        foreach ($modinfo->get_listed_section_info_all() as $section) {
+            $walk($section);
+        }
+        return $ordered;
+    }
 
     /**
      * Activity completion summary for one user in one course.
@@ -56,7 +103,7 @@ class learning {
         $done = 0;
         $total = 0;
         $next = null;
-        foreach ($modinfo->get_cms() as $cm) {
+        foreach (self::cms_in_order($modinfo) as $cm) {
             if (!$cm->uservisible || $cm->is_stealth() || $cm->completion == COMPLETION_TRACKING_NONE) {
                 continue;
             }
@@ -88,7 +135,7 @@ class learning {
      * @return cm_info|null
      */
     public static function first_activity(stdClass $course, int $userid): ?cm_info {
-        foreach (get_fast_modinfo($course, $userid)->get_cms() as $cm) {
+        foreach (self::cms_in_order(get_fast_modinfo($course, $userid)) as $cm) {
             if ($cm->uservisible && !$cm->is_stealth() && !empty($cm->url)) {
                 return $cm;
             }
@@ -112,7 +159,7 @@ class learning {
             }
         }
         $activities = 0;
-        foreach ($modinfo->get_cms() as $cm) {
+        foreach (self::cms_in_order($modinfo) as $cm) {
             if ($cm->uservisible && !$cm->is_stealth() && !empty($cm->url)) {
                 $activities++;
             }

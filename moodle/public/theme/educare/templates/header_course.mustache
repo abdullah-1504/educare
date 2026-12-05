@@ -17,13 +17,12 @@
 {{!
     @template theme_educare/header_course
 
-    The course home page header: artwork, title, summary, outline and the learner's progress.
+    The course home page header: title, summary, outline and the learner's progress.
 
     Example context (json):
     {
         "contextheader": "<div class=\"page-context-header\"><div class=\"page-header-headings\"><h1 class=\"h2 mb-0\">Course</h1></div></div>",
         "category": "Category 1",
-        "image": "",
         "summary": "<p>Course summary</p>",
         "hasoutline": true,
         "outline": ["9 sections", "21 activities"],
@@ -39,7 +38,6 @@
     <div id="page-navbar">{{{navbar}}}</div>
     {{/hasnavbar}}
     <div class="edu-course-hero{{#sidecard}} edu-course-hero--progress{{/sidecard}}">
-        <div class="edu-course-hero__art" style="background-image: url('{{{image}}}');" aria-hidden="true"></div>
         <div class="edu-course-hero__body">
             {{#category}}<p class="edu-hero__eyebrow">{{{category}}}</p>{{/category}}
             {{{contextheader}}}

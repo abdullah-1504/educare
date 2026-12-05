@@ -29,28 +29,25 @@
 }
 
 body {
-    font-feature-settings: "cv11", "ss03";  // Inter: rounder quotes and a calmer reading texture.
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
-// Display serif for the three main heading levels; smaller headings stay in Inter for interface clarity.
+// Headings: Atkinson Hyperlegible Next in bold. Slight negative tracking only on the largest sizes.
 h1, h2, h3,
 .h1, .h2, .h3 {
     font-family: $edu-font-display;
-    font-optical-sizing: auto;
-    font-variation-settings: "SOFT" 30, "WONK" 0;
-    font-weight: 560;
-    letter-spacing: -.012em;
+    font-weight: $edu-weight-bold;
+    letter-spacing: -.01em;
     text-wrap: balance;
 }
 
 h4, h5, h6,
 .h4, .h5, .h6 {
     font-family: $edu-font-sans;
-    font-weight: $edu-weight-semibold;
-    letter-spacing: -.005em;
+    font-weight: $edu-weight-bold;
+    letter-spacing: 0;
 }
 
 p, li {

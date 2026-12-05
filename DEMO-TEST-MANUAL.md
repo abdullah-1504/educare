@@ -1,4 +1,4 @@
-# EduCare Moodle Demo and Test Manual
+# Black Opportunity Fund Learning Hub: Demo and Test Manual
 
 **For the local demonstration | Course:** `EDUCARE-DEMO`  
 **Course URL:** http://localhost:8085/course/view.php?id=2  
@@ -8,7 +8,7 @@
 
 This is a local Moodle prototype using synthetic accounts and data. It demonstrates the course structure and configured Moodle features; it is not a production deployment or an accessibility certification.
 
-The eight bilingual module sections and 13 session pages are in place: seven organizational sessions planned for about 90 minutes each, and six public-speaking segments planned for about 45 minutes each. The provider has not supplied the actual recordings or companion files. Each session page says these assets are pending.
+The program is one bilingual course of eight modules. Every module has the same six steps: Start here, Watch the session, Resources, Practice, Check your learning and Reflect. There are 13 session pages: one 90-minute session in each of modules 1–7, and six 45-minute segments in Public speaking (module 8). The provider has not supplied the actual recordings or companion files. Each session page says these assets are pending, except module 2's, which holds a short captioned **test sample**.
 
 Do not describe the recording requirement as complete. Do not describe the static cohort summary as a live Moodle Report Builder report, or claim that unperformed accessibility and device tests have passed.
 
@@ -31,43 +31,47 @@ Do not describe the recording requirement as complete. Do not describe the stati
 
 ### 0:00–2:00 — Welcome and language
 
-- Start on the EduCare course page and introduce the course as a bilingual local prototype.
-- Point out the personalised dashboard (greeting, real progress and "Continue learning"), the course header with progress, the welcome panel and course navigation. The EduCare theme is built on Moodle's audited Boost theme.
-- Use Moodle’s language menu to switch English to Canadian French and back. Confirm you remain on the course and can still see the course progress indicators.
+- Log in as `demo_learner`. Show the login page: one card, the language switch above it, and the help panel below.
+- On **Home**, show the greeting, real progress and "Continue learning", which points to the next step: module 2, Watch the session.
+- Open **My modules**. Show the eight modules and the wellness seminars. Each module has the same six steps.
+- Use **FR** in the top bar to switch to Canadian French and back. You stay on the same page; the interface, module names and page text all change language, and the progress ring does not change. Only one language shows at a time.
 
 **Say:** “The interface language and course materials support English and Canadian French. This local language-switch scenario has been checked; a full accessibility audit has not.”
 
-### 2:00–5:00 — Lessons and module structure
+### 2:00–5:00 — The six steps and module structure
 
-- Open Lesson 1 and Lesson 2. Show that lesson content includes English and French.
-- Point out the communication capability and learning-tier tags on Lesson 2.
-- Return to the course page and show the seven organizational modules, the public-speaking module, and the separate reviewer area.
-- In the public-speaking module, point out its six 45-minute segment pages.
+- Open module 1. Walk through its six steps. Demo Learner 1 has completed all of them.
+- In module 1 Start here, point out the short French passage: it stays in French in both languages and is marked so screen readers read it in French.
+- Show module 2 in progress (Start here done), modules 3–6 with their opening dates, and the Public speaking segments, where only session 1 is open.
+- Show that items carry capability and tier tags (for example *capability: Planning*, *tier: Foundations* in module 2). Tag names are in English in both languages.
+- Open the wellness seminars. They are never tracked: they have no completion mark and do not count toward progress.
+- Module 7 is not visible to learners: it is unpublished. Show it later as the reviewer.
 
 ### 5:00–7:00 — Session pages and media status
 
-- Open one session page. Show its bilingual learning brief, planned duration, and pending-resource notice.
+- Open a module's Watch the session page. Show its bilingual learning brief, planned duration, and pending-resource notice.
 - Explain that all 13 session pages are structured, but the actual external-provider recordings, captions, and transcripts are not available.
-- If you show the sample media activity, call it a **test sample**, not one of the 13 required recordings. Demonstrate caption-track selection only if the sample player loads correctly.
+- Module 2's session page holds a **test sample** with English and French caption tracks. It is restricted to the learner's cohort group. Do not count it as one of the 13 required recordings. Demonstrate caption-track selection only if the sample player loads correctly.
 
 **Say:** “The course is ready to host the media. We still need the 13 provider recordings and their English/French caption and transcript files. We will not count sample clips as delivered sessions.”
 
 ### 7:00–9:00 — Assessment and accommodation
 
-- Open the quiz as `demo_learner` if time allows.
-- Show the configured extra-time accommodation. Avoid displaying or inventing a disability or medical reason.
+- Module 1's **Check your learning** is the timed quiz: 10 minutes for everyone, 15 for Demo Learner 1. The other modules' checks are untimed and use placeholder questions until the curriculum developer replaces them.
+- As an administrator, show the extra-time override on that quiz. Only administrators can see it. Avoid displaying or inventing a disability or medical reason.
 - Do not submit a real learner’s attempt. The demo accounts and quiz data are synthetic.
-- Show the sample certificate only as a generated example; its PDF accessibility has not been validated.
+- Show **Reflect**: a private written reflection. Facilitators and coaches cannot read it; administrators can.
+- Show the sample certificate (Program home) only as a generated example; its PDF accessibility has not been validated.
 
 ### 9:00–12:00 — Role boundaries and privacy
 
 Use separate private windows and one account at a time. Each account's dashboard names its role and shows that role's tasks. The course header shows "Your access": what the account's permissions allow and what they don't. `scripts/apply-roles.php` sets these permissions from the client's account table.
 
-- **Learner — `demo_learner`:** sees their own progress and "Continue learning", and the captioned recording (their group). Should not see the reviewer preview, the Participants page or anyone else's records.
+- **Learner — `demo_learner`:** sees their own progress and "Continue learning", and the module 2 recording (their group). Should not see module 7, the Participants page or anyone else's records.
 - **Facilitator — `demo_facilitator`:** "Your role · Facilitator": open the course, Participants, post an announcement, schedule a session; can add and edit content. Verify that grades, logs, quiz reports and accommodations are not available.
 - **Content developer — `demo_content`:** "Your role · Content developer": course settings, question banks, content bank; can build quizzes, SCORM and H5P. Verify that Participants, grades and learner records are not available.
-- **Coach — `demo_coach`:** "Your role · Coach": course content only. Verify that the recording, the reviewer preview, Participants and learner records are not available.
-- **Reviewer — `demo_reviewer`:** "Your role · Advisory Council reviewer": the reviewer preview (an unpublished item). Verify that the recording and learner records are not available.
+- **Coach — `demo_coach`:** "Your role · Coach": course content only. Verify that the recording, module 7, Participants and learner records are not available.
+- **Reviewer — `demo_reviewer`:** "Your role · Advisory Council reviewer": module 7, which is unpublished, to review before release. Verify that the recording and learner records are not available.
 - **Accessibility specialist — `demo_accessibility`:** "Your role · Accessibility specialist": every item including the restricted recording, quiz preview. Verify that learner records and accommodations are not available.
 - **Administrator — `demo_admin` or `demo_admin_2`:** "Your role · Administrator": accounts, cohort reports, course management, the accommodation (extra time for Demo Learner 1). The only accounts besides the learner that see individual activity.
 
@@ -75,7 +79,7 @@ If an account sees information outside its intended role, stop the demo of that 
 
 ### 12:00–15:00 — Cohort summary and close
 
-- Show the cohort summary and CSV example. Explain that this is static synthetic data, not a live Moodle Report Builder export.
+- As an administrator, show the cohort summary and CSV example (Program home; hidden from learners). Explain that this is static synthetic data, not a live Moodle Report Builder export.
 - Summarize what is configured and what remains dependent on provider files or further testing.
 
 **Suggested closing:** “This local prototype demonstrates the planned bilingual course, role-based scenarios, assessments, and session structure. Provider media and several accessibility, reporting, and deployment checks remain outstanding before this can be represented as a complete production solution.”
@@ -117,9 +121,9 @@ Record each result as **Pass**, **Fail**, or **Not tested**. Include the browser
 
 ## 5. RFP status to communicate accurately
 
-**Configured for this local demo:** eight module sections; 13 bilingual session briefs with the planned durations; two bilingual lessons; a tagged item; quiz and accommodation example; role accounts; sample media; wellness completion tracking disabled; sample certificate; and a cohort-summary/CSV example.
+**Configured for this local demo:** one bilingual program course that shows one language at a time; eight modules with the same six steps; 13 bilingual session briefs with the planned durations; capability and tier tags on every item; opening dates and live-session calendar entries; an unpublished module for reviewer preview; the timed quiz with an administrator-only extra-time accommodation; private reflections; role accounts; sample media restricted to a cohort group; wellness seminars excluded from tracking; sample certificate; and a cohort-summary/CSV example.
 
-**Still pending or not fully verified:** the 13 actual provider recordings and companion files; full screen-reader, mobile, 200%/400% zoom, reduced-motion, and forced-colors testing; live Moodle Report Builder reporting; certificate accessibility validation; and production hosting, Canadian data residency, backups, and encryption evidence. The local demo does not prove these production requirements.
+**Still pending or not fully verified:** the 13 actual provider recordings and companion files; real quiz questions for modules 2–8 (placeholders now) and the module documents (generated placeholders now); full screen-reader, mobile, 200%/400% zoom, reduced-motion, and forced-colors testing; live Moodle Report Builder reporting; certificate accessibility validation; and production hosting, Canadian data residency, backups, and encryption evidence. The local demo does not prove these production requirements.
 
 ## 6. After the demo
 

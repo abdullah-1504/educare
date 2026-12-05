@@ -141,6 +141,8 @@
 @media (pointer: coarse) {
     .courseindex .courseindex-item,
     .course-linear-navigation-link,
+    .primary-navigation .mds-nav-pill,
+    .edu-langtoggle,
     .btn {
         min-height: 2.75rem;
     }
@@ -180,7 +182,9 @@
     .modal-content,
     .educare-welcome,
     .educare-welcome__tags span,
-    .course-linear-navigation-link {
+    .course-linear-navigation-link,
+    .primary-navigation .mds-nav-pill,
+    .edu-langtoggle {
         border: 1px solid CanvasText;
     }
 

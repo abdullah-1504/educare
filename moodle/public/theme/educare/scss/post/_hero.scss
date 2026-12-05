@@ -11,28 +11,15 @@
     }
 }
 
-// The deep evergreen surface shared by the hero panels.
+// The solid teal surface shared by the hero panels.
 @mixin edu-deep-surface {
     position: relative;
     isolation: isolate;
     overflow: hidden;
     color: #fff;
-    background:
-        radial-gradient(55% 75% at 100% 0%, rgba($edu-accent, .26), transparent 62%),
-        radial-gradient(45% 70% at 0% 100%, rgba($edu-sage, .22), transparent 60%),
-        linear-gradient(140deg, $edu-brand 0%, #184a43 55%, $edu-brand-deep 100%);
-    // Text and controls on the dark surface use a saffron focus ring (4.4:1 against evergreen).
+    background-color: $edu-brand;
+    // Controls on the teal surface use the light amber focus ring (4.4:1 against teal; 3:1 is needed).
     --edu-focus-color: #{$edu-accent-soft};
-
-    // Fine contour lines, like a topographic map: depth without decoration that competes with text.
-    &::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        background: repeating-radial-gradient(circle at 88% 120%, rgba(255, 255, 255, .07) 0 1px, transparent 1px 30px);
-        pointer-events: none;
-    }
 }
 
 // ---- Dashboard. ----
@@ -54,21 +41,13 @@
 .edu-hero__title {
     margin: 0 0 $edu-space-3;
     font-size: $edu-display;
-    font-weight: 500;
-    line-height: 1.05;
-    letter-spacing: -.025em;
+    font-weight: $edu-weight-bold;
+    line-height: 1.1;
+    letter-spacing: -.015em;
     color: #fff;
-    font-variation-settings: "SOFT" 50, "WONK" 1;
-
-    .edu-hero__greeting {
-        display: block;
-        font-weight: 400;
-    }
 
     .edu-hero__name {
-        display: block;
-        font-style: italic;
-        color: $edu-accent-soft;
+        color: inherit;
     }
 }
 
@@ -259,33 +238,12 @@
     }
 }
 
-// The course artwork is a full cover behind a deep evergreen veil. The veil is at least 88% opaque under the
-// text, so white text keeps a contrast of 7:1 or more whatever the artwork's colours.
-.edu-course-hero__art {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    background-color: $edu-brand-strong;
-    background-size: cover;
-    background-position: center;
-
-    &::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background:
-            linear-gradient(90deg, rgba($edu-brand-deep, .96) 0%, rgba($edu-brand-deep, .9) 48%,
-                rgba($edu-brand-deep, .55) 78%, rgba($edu-brand-deep, .25) 100%),
-            linear-gradient(0deg, rgba($edu-brand-deep, .4), transparent 50%);
-    }
-}
-
 .edu-course-hero__body {
     position: relative;
     padding: $edu-space-7 $edu-space-7 $edu-space-6;
 
     .edu-hero__eyebrow {
-        color: $edu-accent-soft;
+        color: $edu-on-brand-muted;  // Amber is 4.4:1 on teal: enough for focus rings, not for small text.
     }
 
     .page-context-header {
@@ -300,7 +258,6 @@
         line-height: 1.12;
         letter-spacing: -.022em;
         color: #fff;
-        font-variation-settings: "SOFT" 50, "WONK" 0;
     }
 }
 

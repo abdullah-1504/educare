@@ -1,5 +1,6 @@
 // =====================================================================================================
-// Login: an evergreen brand panel beside a clean form.
+// Login (templates/core/login_layout.mustache): one centred card on the paper page. The form inside is
+// core's login form, unchanged; it is only styled here.
 // =====================================================================================================
 
 body.pagelayout-login {
@@ -7,116 +8,139 @@ body.pagelayout-login {
         background-color: $edu-paper;
     }
 
-    #page .login-layout-left {
-        @include edu-deep-surface;
-        background-image:
-            radial-gradient(55% 75% at 100% 0%, rgba($edu-accent, .26), transparent 62%),
-            radial-gradient(45% 70% at 0% 100%, rgba($edu-sage, .22), transparent 60%),
-            linear-gradient(140deg, $edu-brand 0%, #184a43 55%, $edu-brand-deep 100%) !important;
-
-        &::after {
-            content: none !important;  // Its caption describes Boost's photograph, which is not shown.
-        }
+    .edu-login {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        padding: $edu-space-5 $edu-space-4 $edu-space-7;
     }
 
-    .login-layout-left-content {
-        background-color: transparent;
-        color: #fff;
+    .edu-login__top,
+    .edu-login__main {
+        width: 100%;
+        max-width: 34rem;
+    }
 
-        h1, h2, h3, p, li, span, blockquote {
-            color: inherit;
-        }
+    .edu-login__top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: $edu-space-3;
+        margin-bottom: $edu-space-5;
+    }
 
-        p, li {
-            color: $edu-on-brand-muted;
-        }
+    .edu-login__back {
+        display: inline-flex;
+        align-items: center;
+        gap: $edu-space-2;
+        min-height: 2.75rem;
+        color: $edu-ink-soft;
+        text-decoration: none;
 
-        a {
-            color: #fff;
+        &:hover {
+            color: $edu-brand;
             text-decoration: underline;
         }
-
-        blockquote {
-            border-inline-start-color: $edu-accent;
-        }
     }
 
-    // EduCare panel copy (templates/core/login_panel.mustache).
-    .edu-login-panel {
-        max-width: 30rem;
-        text-align: start;
+    // The card: core's login form, then the help panel.
+    #region-main-box.edu-login__card {
+        padding: $edu-space-6;
+        border: 1px solid $edu-line;
+        border-radius: $edu-radius-xl;
+        background-color: $edu-surface;
+        box-shadow: $edu-shadow-1;
+    }
 
-        .edu-hero__eyebrow {
-            color: $edu-accent-soft;
+    .loginform {
+        text-align: center;
+
+        #loginlogo {
+            margin-bottom: $edu-space-4 !important;
+
+            #logoimage {
+                width: 4.5rem;
+                height: 4.5rem;
+                border-radius: $edu-radius-lg;
+            }
         }
 
-        .edu-login-panel__title {
-            margin: 0 0 $edu-space-4;
-            font-size: unquote("clamp(2.5rem, 1.8rem + 2vw, 3.5rem)");
-            font-weight: 500;
-            line-height: 1.05;
-            letter-spacing: -.025em;
-            color: #fff;
-            font-variation-settings: "SOFT" 50, "WONK" 1;
+        h1 {
+            margin-bottom: $edu-space-2;
+            font-size: $edu-h1;
         }
 
-        .edu-login-panel__lede {
-            margin-bottom: $edu-space-6;
-            font-size: 1.125rem;
+        // The form fields themselves read left to right.
+        form,
+        .login-form,
+        .alert {
+            text-align: start;
         }
 
-        .edu-login-panel__points {
-            margin: 0;
-            padding: $edu-space-5 0 0;
-            border-top: 1px solid rgba(255, 255, 255, .16);
-            list-style: none;
+        .form-label {
+            font-weight: $edu-weight-bold;
+            color: $edu-ink;
+        }
 
-            li {
-                display: flex;
-                align-items: center;
-                gap: $edu-space-3;
-                margin-bottom: $edu-space-3;
-                color: #fff;
-                font-weight: $edu-weight-medium;
+        .form-control {
+            min-height: 3rem;
+        }
 
-                // A saffron tick; decorative, so the alternative-text form keeps it out of the spoken text.
-                &::before {
-                    content: "\2713";
-                    content: unquote('"\\2713" / ""');
-                    flex: none;
-                    display: inline-flex;
-                    align-items: center;
-                    justify-content: center;
-                    width: 1.5rem;
-                    height: 1.5rem;
-                    border-radius: 50%;
-                    background-color: $edu-accent-soft;
-                    color: $edu-brand-deep;
-                    font-size: .8125rem;
-                    font-weight: $edu-weight-bold;
-                }
+        .btn {
+            min-height: 3rem;
+            font-weight: $edu-weight-bold;
+        }
+
+        // The language switch above the card replaces the form's own language menu.
+        .login-languagemenu {
+            display: none !important;  // Overrides its d-flex utility class.
+        }
+
+        // "or": a quiet divider before other ways to sign in.
+        .login-separator {
+            margin-top: $edu-space-5 !important;
+            margin-bottom: $edu-space-5 !important;
+            color: $edu-ink-muted;
+        }
+
+        .login-identityprovider-btn {
+            min-height: 3rem;
+            border-color: $edu-line-strong;
+            background-color: $edu-surface;
+            color: $edu-ink;
+
+            &:hover {
+                border-color: $edu-brand;
+                background-color: $edu-brand-wash;
             }
         }
     }
 
-    .login-container {
-        h1,
-        .login-heading {
-            font-size: $edu-h1;
-            font-weight: 540;
-        }
+    .edu-login__help {
+        margin-top: $edu-space-5;
+        padding: $edu-space-4 $edu-space-5;
+        border-radius: $edu-radius;
+        background-color: $edu-paper;
+        font-size: $edu-font-size-sm;
+        color: $edu-ink-soft;
 
-        .login-logo .navbar-brand,
-        .login-logo {
-            font-family: $edu-font-display;
+        p:last-child {
+            margin-bottom: 0;
         }
+    }
 
-        .form-control {
-            min-height: 2.875rem;
-        }
+    .edu-login__note {
+        margin: $edu-space-4 0 0;
+        text-align: center;
+        font-size: $edu-font-size-sm;
+        color: $edu-ink-muted;
+    }
 
-        .btn {
-            min-height: 2.875rem;
+    @include media-breakpoint-down(sm) {
+        #region-main-box.edu-login__card {
+            padding: $edu-space-5 $edu-space-4;
         }
     }
 }

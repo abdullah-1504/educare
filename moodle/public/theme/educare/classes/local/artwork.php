@@ -17,10 +17,10 @@
 namespace theme_educare\local;
 
 /**
- * Generated course artwork in the EduCare palette.
+ * Generated course artwork in the Learning Hub palette.
  *
  * Replaces Moodle's geometric pattern for courses without an uploaded image. Each course gets a calm
- * landscape of arcs and a sun, chosen from six palettes. The same id always gives the same picture.
+ * landscape of arcs and a sun, chosen from eight palettes. The same id always gives the same picture.
  * The artwork is decorative: wherever it appears, the course name is given as text.
  *
  * @package   theme_educare
@@ -29,14 +29,20 @@ namespace theme_educare\local;
  */
 class artwork {
 
-    /** @var array[] Palettes: gradient start and end, two hill colours, the sun, and the contour lines. */
+    /**
+     * @var array[] Palettes: gradient start and end, two hill colours, the sun, and the contour lines. Eight
+     * pastels (aqua, sand, sage, lavender, peach, sky, rose, butter) that sit with the theme's paper, teal and
+     * amber tokens in scss/_tokens.scss; the front hill stays in the teal family so every card belongs together.
+     */
     private const PALETTES = [
-        ['#1f5a52', '#0f302c', '#2b7064', '#8fb3a0', '#e9a23b', '#cfe3dc'],
-        ['#d2734f', '#a84e30', '#e89b75', '#f2d9c4', '#f6c76e', '#fbe6d6'],
-        ['#f1e6d4', '#e4d3b8', '#1f5a52', '#8fb3a0', '#c2603d', '#1f5a52'],
-        ['#23484f', '#132a2f', '#2f5f66', '#c2603d', '#f2b552', '#a9c4c8'],
-        ['#b7cdbf', '#8fb3a0', '#1f5a52', '#f1e6d4', '#e9a23b', '#ffffff'],
-        ['#f2bc5e', '#e29a35', '#c2603d', '#1f5a52', '#fbefd8', '#ffffff'],
+        ['#d7ecee', '#bfe0e3', '#0b5f6b', '#8fc4c9', '#f5c26b', '#0b5f6b'],
+        ['#f4ead9', '#e8d8bd', '#084a54', '#c9b08a', '#e0813f', '#8a6a3e'],
+        ['#e1ece4', '#c9ddcf', '#2f6b5a', '#9cc2ad', '#f5c26b', '#2f6b5a'],
+        ['#e9e5f3', '#d6cfea', '#3f4f7a', '#a9a0cf', '#f5c26b', '#3f4f7a'],
+        ['#fbe6d8', '#f5cfb6', '#0b5f6b', '#e9a483', '#b45309', '#a2532c'],
+        ['#dde9f5', '#c4d9ee', '#1f4e79', '#94b8dc', '#f5c26b', '#1f4e79'],
+        ['#f6e1e3', '#ecc8cd', '#6b2f3f', '#d898a3', '#f5c26b', '#6b2f3f'],
+        ['#fbf0cf', '#f5e2a6', '#084a54', '#d9bf6b', '#e0813f', '#7a6420'],
     ];
 
     /** @var int Artwork width, in SVG units. */

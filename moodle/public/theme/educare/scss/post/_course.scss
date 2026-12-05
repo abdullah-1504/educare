@@ -2,12 +2,12 @@
 // Course home: the syllabus sheet, sections, activities and the course index drawer.
 // =====================================================================================================
 
-// ---- The syllabus: one white sheet, sections divided by hairlines and numbered. ----
+// ---- The syllabus: one white sheet, sections divided by hairlines. Sections are not numbered: a CSS counter
+// skips the modules a person cannot see, so its numbers would not match the program's. ----
 .course-content {
     ul.topics,
     ul.weeks,
     [data-for="course_sectionlist"] {
-        counter-reset: edu-section;
         padding: $edu-space-2 $edu-space-5;
         border: 1px solid $edu-line;
         border-radius: $edu-radius-xl;
@@ -29,21 +29,6 @@
                 border-radius: 0;
                 background-color: transparent;
             }
-
-            &:not(#section-0) {
-                counter-increment: edu-section;
-
-                > .section-item > .course-section-header .sectionname::before {
-                    content: counter(edu-section, decimal-leading-zero);
-                    // Decorative: the alternative-text form keeps the numeral out of the heading's accessible name.
-                    content: unquote("counter(edu-section, decimal-leading-zero) / \"\"");
-                    flex: none;
-                    width: 2.25rem;
-                    font-style: italic;
-                    font-weight: 400;
-                    color: $edu-clay;
-                }
-            }
         }
     }
 }
@@ -56,11 +41,13 @@
     h3.sectionname {
         font-family: $edu-font-display;
         font-size: 1.5rem;
-        font-weight: 560;
-        letter-spacing: -.012em;
+        font-weight: $edu-weight-bold;
+        letter-spacing: -.01em;
         color: $edu-ink;
 
+        // Boost sizes the link on its own; open and locked modules should have the same title size.
         a {
+            font-size: inherit;
             color: inherit;
 
             &:hover {
@@ -244,7 +231,6 @@
         font-weight: 500;
         letter-spacing: -.02em;
         color: $edu-ink;
-        font-variation-settings: "SOFT" 50, "WONK" 1;
     }
 
     p {

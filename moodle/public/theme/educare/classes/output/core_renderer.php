@@ -242,7 +242,6 @@ class core_renderer extends \theme_boost\output\core_renderer {
         $header->summary = trim(strip_tags($summary)) === '' ? '' :
             format_text($summary, $course->summaryformat, ['context' => $context, 'overflowdiv' => false]);
         $header->category = learning::category_name($course);
-        $header->image = learning::course_image($course);
 
         $outline = learning::outline($course, $USER->id);
         $header->outline = [];
@@ -284,6 +283,95 @@ class core_renderer extends \theme_boost\output\core_renderer {
         $header->sidecard = !empty($header->progress) || !empty($header->access);
 
         return $this->render_from_template('theme_educare/header_course', $header);
+    }
+
+    /**
+     * The one-click language switch of the top bar: "FR" or "EN".
+     *
+     * @return string HTML, or '' when the language menu is off.
+     */
+    public function language_toggle(): string {
+        return $this->render_language_toggle(false);
+    }
+
+    /**
+     * The language switch with the language's full name, for the footer and the login page.
+     *
+     * @return string HTML, or '' when the language menu is off.
+     */
+    public function language_toggle_full(): string {
+        return $this->render_language_toggle(true);
+    }
+
+    /**
+     * Renders core's language menu as a single link to the other language.
+     *
+     * The data is core's ({@see \core\output\language_menu}), so the menu follows the site's language settings.
+     * With more than two languages, Boost's dropdown is rendered instead.
+     *
+     * @param bool $full Show the language's full name instead of its two-letter code.
+     * @return string HTML
+     */
+    protected function render_language_toggle(bool $full): string {
+        $data = (new \core\output\language_menu($this->page))->export_for_template($this);
+        if (empty($data['items'])) {
+            return '';
+        }
+        if (count($data['items']) !== 2) {
+            return $this->render_from_template('theme_boost/language_menu', $data);
+        }
+        $target = null;
+        foreach ($data['items'] as $item) {
+            if (empty($item['isactive'])) {
+                $target = $item;
+            }
+        }
+        $lang = $target ? (string) $target['url']->get_param('lang') : '';
+        if ($lang === '') {
+            return '';
+        }
+        // The language's own name, in that language and without its region: "Français", "English".
+        $name = get_string_manager()->get_string('thislanguage', 'langconfig', null, $lang);
+        $name = trim(preg_replace('/\s*\(.*\)$/u', '', $name));
+        $htmllang = get_html_lang_attribute_value($lang);
+        return $this->render_from_template('theme_educare/language_toggle', [
+            'url' => $target['url']->out(false),
+            'lang' => $htmllang,
+            'code' => strtoupper(substr($lang, 0, 2)),
+            'name' => $name,
+            'full' => $full,
+        ]);
+    }
+
+    /**
+     * The address of the accessibility statement: a Page on the site front page with the idnumber
+     * site-accessibility (created by scripts/apply-theme.php, editable in Moodle).
+     *
+     * @return string URL, or '' when there is no such page.
+     */
+    public function accessibility_statement_url(): string {
+        global $DB;
+        $cmid = $DB->get_field('course_modules', 'id', ['course' => SITEID, 'idnumber' => 'site-accessibility']);
+        return $cmid ? (new moodle_url('/mod/page/view.php', ['id' => $cmid]))->out(false) : '';
+    }
+
+    /**
+     * The "About the program" link of the login page: the theme setting, or the site front page.
+     *
+     * @return string URL
+     */
+    public function about_program_url(): string {
+        $url = trim((string) get_config('theme_educare', 'abouturl'));
+        return $url !== '' ? $url : (new moodle_url('/', ['redirect' => 0]))->out(false);
+    }
+
+    /**
+     * Core's contact-support form, linked from the login page.
+     *
+     * @return string URL
+     */
+    public function support_form_url(): string {
+        return (new moodle_url('/user/contactsitesupport.php'))->out(false);
     }
 
     /**

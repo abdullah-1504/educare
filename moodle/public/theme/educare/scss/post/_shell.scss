@@ -2,67 +2,137 @@
 // Shell: top bar, primary and secondary navigation, page header, drawers, footer.
 // =====================================================================================================
 
-// ---- Top bar: translucent white over the paper page, with a hairline. ----
+// ---- Top bar: white, with a hairline. Brand, two pill links, the language switch and the user menu. ----
 .navbar.fixed-top {
-    background-color: rgba(255, 255, 255, .92) !important;
+    background-color: $edu-surface !important;
     border-bottom: 1px solid $edu-line;
     box-shadow: none;
+}
 
-    @supports (backdrop-filter: blur(1px)) {
-        background-color: rgba(255, 255, 255, .8) !important;
-        backdrop-filter: saturate(1.4) blur(12px);
+// The brand (templates/theme_boost/navbar.mustache): logo tile and the Learning Hub name in two lines.
+.navbar .edu-brand {
+    gap: $edu-space-3;
+    color: $edu-ink;
+    text-decoration: none;
+
+    .edu-brand__mark {
+        width: 2.5rem;
+        height: 2.5rem;
+        max-height: none;
+        margin: 0;
+        border-radius: $edu-radius-sm;
     }
 
-    .navbar-brand {
-        display: inline-flex;
-        align-items: center;
-        gap: .5rem;
-        font-family: $edu-font-display;
-        font-size: 1.375rem;
-        font-weight: 600;
-        font-variation-settings: "SOFT" 60, "WONK" 0;
-        letter-spacing: -.02em;
-        color: $edu-ink;
+    .edu-brand__text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.15;
+    }
 
-        // The brand mark: a saffron sun over an evergreen hill, drawn in CSS so there is no extra request.
-        &::before {
-            content: "";
-            flex: none;
-            width: 1.625rem;
-            height: 1.625rem;
-            border-radius: 50%;
-            background:
-                radial-gradient(circle at 50% 38%, $edu-accent 0 26%, transparent 27%),
-                radial-gradient(ellipse 90% 60% at 50% 100%, $edu-brand-strong 0 62%, transparent 63%),
-                $edu-brand-tint;
+    .edu-brand__name {
+        font-size: 1rem;
+        font-weight: $edu-weight-bold;
+    }
+
+    .edu-brand__sub {
+        font-size: $edu-font-size-xs;
+        color: $edu-ink-muted;
+    }
+
+    &:hover .edu-brand__name {
+        color: $edu-brand;
+    }
+}
+
+// On narrow screens the name stays, shortened to its first line.
+@include media-breakpoint-down(sm) {
+    .navbar .edu-brand {
+        gap: $edu-space-2;
+
+        .edu-brand__sub {
+            display: none;
+        }
+
+        .edu-brand__name {
+            font-size: $edu-font-size-sm;
         }
     }
 }
 
-// Primary navigation pills.
-.primary-navigation .navigation .nav-link,
-.navbar .mds-nav-pill {
-    font-weight: $edu-weight-medium;
+// Primary links as pills; the current page is filled teal.
+.primary-navigation .navigation {
+    .more-nav {
+        gap: $edu-space-2;
+    }
+
+    .mds-nav-pill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.5rem;
+        margin: auto 0;
+        padding: 0 $edu-space-4;
+        border: 0;
+        border-radius: $edu-radius;
+        background-color: $edu-brand-wash;
+        color: $edu-brand-strong;
+        font-weight: $edu-weight-bold;
+        transition: $edu-transition;
+
+        &:hover {
+            background-color: $edu-brand-tint;
+            color: $edu-brand-deep;
+        }
+
+        &.mds-nav-pill--selected {
+            background-color: $edu-brand;
+            color: #fff;
+        }
+
+        // The design system marks the current item with a dot; the filled pill replaces it.
+        .mds-nav-pill__indicator {
+            display: none;
+        }
+    }
 }
 
-.mds-nav-pill {
-    transition: $edu-transition;
+// The language switch (templates/language_toggle.mustache).
+.edu-langtoggle {
+    display: inline-flex;
+    align-items: center;
+    gap: $edu-space-1;
+    min-height: 2.5rem;
+    padding: 0 $edu-space-3;
+    border-radius: $edu-radius;
+    color: $edu-brand-strong;
+    font-weight: $edu-weight-bold;
+    text-decoration: none;
+
+    &:hover {
+        background-color: $edu-brand-wash;
+        color: $edu-brand-deep;
+    }
+
+    // In the footer and on the login page: the language's full name.
+    &.edu-langtoggle--full {
+        border: 2px solid currentColor;
+    }
 }
 
-.mds-nav-pill--selected {
-    font-weight: $edu-weight-semibold;
+#usernavigation .edu-langtoggle {
+    margin: auto 0;
 }
 
-.mds-nav-pill__indicator {
-    background-color: $edu-accent;
-}
-
-// Avatars: initials on an evergreen tint.
+// Avatars: initials on a teal tint; the user's first name shows beside them.
 .userinitials,
 .avatar .userinitials {
-    background-color: $edu-brand-tint;
-    color: $edu-brand-strong;
-    font-weight: $edu-weight-semibold;
+    background-color: $edu-brand;
+    color: #fff;
+    font-weight: $edu-weight-bold;
+}
+
+.usermenu .userfirstname {
+    font-weight: $edu-weight-bold;
+    color: $edu-ink;
 }
 
 // ---- Page header on standard pages. ----
@@ -113,6 +183,11 @@
 
     .mds-nav-pill--selected {
         color: $edu-brand-strong;
+        font-weight: $edu-weight-bold;
+    }
+
+    .mds-nav-pill__indicator {
+        background-color: $edu-brand;
     }
 }
 
@@ -145,16 +220,96 @@
     }
 }
 
-// ---- Footer. ----
-#page-footer {
-    background-color: $edu-paper-deep;
-    border-top: 1px solid $edu-line;
-    color: $edu-ink-soft;
-}
+// ---- Footer (templates/theme_boost/footer.mustache): a dark band, then Moodle's own footer details. ----
+#page-footer.edu-footer {
+    // Boost positions its footer as a popover; this one is part of the page.
+    position: static;
+    margin-top: $edu-space-7;
+    background-color: $edu-ink;
+    color: #fff;
+    // White text and the light amber focus ring on the dark band (12.7:1 and 9.6:1).
+    --edu-focus-color: #{$edu-accent-soft};
 
-.btn-footer-popover,
-.btn-footer-communication {
-    background-color: $edu-ink !important;
-    color: #fff !important;
-    box-shadow: $edu-shadow-2;
+    a {
+        color: #fff;
+        text-decoration: underline;
+        text-underline-offset: .2em;
+
+        &:hover {
+            color: $edu-accent-soft;
+        }
+    }
+
+    .edu-footer__inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: $edu-space-3 $edu-space-5;
+        max-width: $edu-content-width;
+        margin: 0 auto;
+        padding: $edu-space-5 $edu-space-5;
+    }
+
+    .edu-footer__support {
+        margin: 0;
+    }
+
+    .edu-footer__links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: $edu-space-2 $edu-space-5;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .edu-langtoggle--full {
+        min-height: 2.25rem;
+        color: #fff;
+        text-decoration: none;
+
+        &:hover {
+            background-color: rgba(255, 255, 255, .1);
+            color: #fff;
+        }
+    }
+
+    // Row 2: documentation, support, login information, privacy links. Quieter, smaller.
+    .edu-footer__meta {
+        border-top: 1px solid rgba(255, 255, 255, .16);
+        font-size: $edu-font-size-sm;
+        color: #d5dad9;  // 12.0:1 on ink.
+
+        .edu-footer__inner {
+            justify-content: flex-start;
+            padding-top: $edu-space-4;
+            padding-bottom: $edu-space-4;
+        }
+
+        a {
+            color: #d5dad9;
+
+            &:hover {
+                color: #fff;
+            }
+        }
+    }
+
+    .edu-footer__standard {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $edu-space-2 $edu-space-5;
+
+        > div,
+        .policiesfooter,
+        .tool_dataprivacy {
+            margin: 0;
+        }
+    }
+
+    .edu-footer__powered {
+        margin-inline-start: auto;
+    }
 }

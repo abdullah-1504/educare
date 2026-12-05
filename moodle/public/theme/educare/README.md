@@ -1,7 +1,7 @@
 # EduCare theme (`theme_educare`)
 
-A warm, editorial theme for the EduCare learning platform: ivory paper, deep evergreen, a saffron
-highlight and a touch of clay, with **Fraunces** headings and **Inter** text.
+The look of the **Black Opportunity Fund Learning Hub**: warm paper, a deep teal, an amber highlight, and
+**Atkinson Hyperlegible Next** for all text. It follows the client's clickable prototype.
 
 It is a **child of Boost**. Boost's layouts, and every template except those listed below, are used
 unchanged, so pages keep the markup that Moodle's accessibility audit covered. No Moodle core file is
@@ -11,33 +11,66 @@ modified, and Moodle security updates apply as usual.
 
 | Where | What | How |
 |---|---|---|
+| Top bar | The logo and "Black Opportunity Fund · Learning Hub" (translated). Two links: **Home** (the dashboard) and **My modules** (the program course). The language switch is one link to the other language | `templates/theme_boost/navbar.mustache`, `classes/hook_callbacks.php`, `config.php` |
+| Footer | A visible band with support hours, the accessibility statement and the language switch, then everything Boost's footer shows (help and support links, login information, data-privacy links, "Powered by Moodle") | `templates/theme_boost/footer.mustache` |
+| Login | One centred card with core's login form, "About the program" and the language switch above it, and a help panel below it. A site's own login instructions (`auth_instructions`) replace the help text | `templates/core/login_layout.mustache` |
 | Dashboard | Learners: a greeting, their real progress figures, and a "Continue learning" card with the next activity. Every other role: their role's figures and a "Your role" card with the role's tasks, plus the limits of the role | `classes/output/core_renderer.php`, `classes/local/roles.php` → `templates/header_dashboard.mustache` |
-| Course home | A course header with artwork, summary, outline and "Your role". Tracked learners get a progress ring with a "Continue" button; every other role gets "Your access", what their permissions allow and don't | `templates/header_course.mustache` |
-| Course cards | Generated artwork in the EduCare palette for courses without an image | `classes/local/artwork.php` |
+| Course home | A course header with summary, outline and "Your role". Tracked learners get a progress ring with a "Continue" button; every other role gets "Your access", what their permissions allow and don't | `templates/header_course.mustache` |
+| Course cards | Generated artwork for courses without an image | `classes/local/artwork.php` |
 | Course overview block | A progress bar next to Moodle's "% complete" text | `templates/block_myoverview/progress-bar.mustache` |
-| Login | EduCare copy in the left panel (English and French) instead of Moodle's general welcome and statistics. A site's own login instructions (`auth_instructions`) still replace it | `templates/core/login_panel.mustache` |
 | Every other page | Core's header markup with an eyebrow label above the title: the activity type and section, the course's category, "Your account", "Site administration", "Course catalogue" or today's date on the calendar. The label is left out when it would repeat the title | `core_renderer::page_header()` → `templates/header_page.mustache` |
 
 All figures come from Moodle's enrolment and completion APIs (`classes/local/learning.php`). Nothing is
 invented or stored. Role views are presentation only: every task link and every line of "Your access" is
 checked with `has_capability()`, so the interface never offers what the permissions refuse. The
-permissions themselves are set by `scripts/apply-roles.php` at the root of the demo. When there is no data, the headers say so: for example, "You are not enrolled in any
-courses yet". The headers keep everything Boost's header shows: breadcrumbs, the `h1`, and header
-actions and extras. If a header ever fails, the renderer falls back to Boost's header.
+permissions themselves are set by `scripts/apply-roles.php` at the root of the demo. When there is no data,
+the headers say so: for example, "You are not enrolled in any courses yet". The headers keep everything
+Boost's header shows: breadcrumbs, the `h1`, and header actions and extras. If a header ever fails, the
+renderer falls back to Boost's header.
+
+### Course order with subsections
+Each program module holds six subsections (`mod_subsection`). Moodle's `get_cms()` lists the contents of
+subsections after every top-level section. `learning::cms_in_order()` walks the course the way it is shown,
+so "next step", progress totals, the course outline and the role views all follow the six steps in order.
+
+### Overridden templates
+Re-compare these with their source after each Moodle upgrade.
+
+| Template | Started from | Change |
+|---|---|---|
+| `templates/theme_boost/navbar.mustache` | `theme/boost/templates/navbar.mustache` | The brand block (logo and two-line name), and the language switch in place of the language menu |
+| `templates/theme_boost/footer.mustache` | `theme/boost/templates/footer.mustache` | A visible footer instead of the "?" popover. The same footer data, plus the support hours, accessibility statement and language switch |
+| `templates/core/login_layout.mustache` | `theme/boost/templates/core/login_layout.mustache` (Boost's own override) | One column: the top row, the login card and the help panel |
+| `templates/header_*.mustache`, `block_myoverview/progress-bar.mustache` | Boost's header and the block's progress bar | See the table above |
+
+The language switch is its own template, `templates/language_toggle.mustache`, rendered by
+`core_renderer::language_toggle()` (top bar) and `language_toggle_full()` (footer and login). It uses core's
+`\core\output\language_menu` data. When more than two languages are installed it falls back to Boost's
+language menu. It is not an override of `theme_boost/language_menu`, because Moodle gives logged-in users
+no language menu in the top bar (only in the user menu).
+
+### Settings
+*Site administration › Appearance › Themes › EduCare* (`settings.php`):
+- **Program course**: the shortname of the course "My modules" opens. The default is `EDUCARE-DEMO`.
+- **About the program**: the link above the login card. The default is the site home.
+
+The logo is core's (*Appearance › Logos*). `scripts/apply-theme.php` sets `pix/logo-mark.svg` there when the
+site has no logo yet. The accessibility statement is a Page on the site home with the ID number
+`site-accessibility`, which the footer links to. The program team edits it in Moodle.
 
 ## Design system
 
 | File | Role |
 |---|---|
 | `scss/_tokens.scss` | **The single source of truth**: colours, type scale, spacing, radii, three elevation levels, focus ring, motion, layout widths |
-| `scss/_fonts.scss` | Fraunces and Inter, served from `fonts/` (both under SIL OFL 1.1). No third-party font service is contacted |
+| `scss/_fonts.scss` | Atkinson Hyperlegible Next (Latin and Latin Extended, for French), served from `fonts/atkinson/` under SIL OFL 1.1. No third-party font service is contacted |
 | `scss/pre.scss` | Maps the tokens onto Moodle Design System (`$mds-*`), Bootstrap and Boost variables before Boost compiles |
 | `scss/post/_base.scss` | Custom properties, typography, links, focus |
-| `scss/post/_shell.scss` | Top bar, navigation, page header, drawers, footer |
+| `scss/post/_shell.scss` | Top bar, navigation pills, language switch, page header, drawers, footer |
 | `scss/post/_components.scss` | Buttons, cards, forms, tables, menus, dialogs, alerts, badges, progress |
 | `scss/post/_hero.scss` | Dashboard and course headers |
 | `scss/post/_dashboard.scss` | Dashboard and My courses: blocks as open sections, course cards |
-| `scss/post/_course.scss` | The numbered syllabus sheet, activity rows and icon tiles, the course index |
+| `scss/post/_course.scss` | The syllabus sheet, activity rows and icon tiles, the course index |
 | `scss/post/_activity.scss` | Lesson reading surface, media, the previous/next footer, quiz and forum details |
 | `scss/post/_login.scss` | Login page |
 | `scss/post/_pages.scss` | Every other page: the page header and its rule; data tables and long forms as white sheets; the profile banner; preferences, site administration and settings pages; calendar; course catalogue; quiz, forum and certificate pages; messaging and the notification popovers |
@@ -53,24 +86,27 @@ Course content can use these classes: `.educare-welcome`, `__eyebrow`, `__cta` a
 
 | Purpose | Background | Text on it |
 |---|---|---|
-| Page / surface | `#F7F4EE` paper / `#FFFFFF` | `#18282D` (secondary `#5A676C`) |
-| Primary action | `#1F5A52` evergreen | white, 7.9:1 |
-| Links, focus ring, checked controls | n/a | `#1F5A52` |
-| Selected item | `#E4EFEB` | `#174841`, 8.8:1 |
-| Hero surfaces | evergreen gradient | white; secondary `#CFE3DC` 5.9:1; focus ring saffron `#F2B552` |
-| Eyebrows, tags | white / `#F8E6DE` clay tint | `#9A4527`, 6.5:1 |
+| Page / surface | `#F6F5F1` paper / `#FFFFFF` | `#1B1F1E`, 15.3:1 (secondary `#555D5B`, 6.2:1) |
+| Primary action, top-bar pill, header bands | `#0B5F6B` teal | white, 7.3:1; secondary `#CDE4E7`, 5.5:1 |
+| Links, focus ring on light, checked controls | n/a | `#0B5F6B`, 7.3:1 on white, 6.7:1 on paper |
+| Selected item | `#E2EFF0` | `#084A54`, 8.4:1 |
+| Footer | `#1B1F1E` ink | white, 16.7:1; secondary `#D5DAD9`, 11.8:1 |
+| Eyebrows, tags | white / `#FCEBDD` amber tint | `#8A4B0F`, 6.8:1 / 5.8:1 |
 | Success, completed | `#E3F1E8` | `#276B4A`, 5.5:1 |
-| Pending, attention | `#FBEFD8` saffron tint | `#8A5A0B`, 5.2:1 |
-| Error, destructive | `#F9E3E0` (button `#B0302B`) | `#B0302B` (white on the button, 6.4:1) |
+| Pending, attention | `#FCEBDD` amber tint | `#8A4B0F`, 5.8:1 |
+| Error, destructive | `#F9E3E0` (button `#B0302B`) | `#B0302B`, 5.2:1 (white on the button, 6.4:1) |
 
-Every text colour meets WCAG 2.2 AA against its background. Form-control borders (`#7F8A8E`) meet the
-3:1 non-text contrast requirement. In the course header, the artwork sits under an evergreen veil that is
-at least 88% opaque behind the text. Saffron is a highlight colour only and is never used for body text on
-light surfaces.
+Every text colour meets WCAG 2.2 AA against its background. Form-control borders (`#7A817F`) meet the
+3:1 non-text contrast requirement (4.0:1 on white). Amber is for highlights and focus rings: `#B45309`
+on light surfaces (5.0:1 on white) and `#F5C26B` on teal and ink (4.4:1 and 10.2:1). It is never used for
+small text on teal.
 
 ## Accessibility behaviour
-- One focus ring everywhere: 3px with a 2px gap, evergreen on light surfaces and saffron on dark ones.
-- Section numbers in the course are decorative and kept out of the headings' accessible names.
+- One focus ring everywhere: 3px with a 2px gap, amber `#B45309` on light surfaces and `#F5C26B` on teal
+  and on the footer.
+- The language switch is a link with `lang` and `hreflang`. Its visible text ("FR") is followed by the
+  language's full name for screen readers. Switching keeps the page and all progress.
+- Course sections are not numbered: the number would skip modules a person cannot see.
 - Progress bars and rings are decorative (`aria-hidden`); the same value is always given as text.
 - `prefers-reduced-motion` switches off transitions and hover movement.
 - `forced-colors` (Windows High Contrast) keeps borders, progress and focus outlines visible.
@@ -78,7 +114,8 @@ light surfaces.
 - The colour-mode (dark) switch of Boost is off on this site. EduCare is designed as a light theme.
 
 ## Install
-The demo's `setup.sh` installs and activates the theme. For an existing site, run:
+The demo's `setup.sh` installs and activates the theme, then `scripts/apply-theme.php` applies the site
+settings it relies on (languages, logo, site name, accessibility statement). For an existing site, run:
 
 ```sh
 php admin/cli/upgrade.php --non-interactive

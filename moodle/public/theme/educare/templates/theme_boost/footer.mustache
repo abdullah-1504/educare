@@ -1,0 +1,106 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_boost/footer
+
+    Page footer.
+
+    EduCare override of Boost's footer (theme/boost/templates/footer.mustache, Moodle 5.3). Boost hides the
+    footer behind a "?" button; the Learning Hub shows it as a band at the end of every page:
+    - row 1: support hours, the accessibility statement and the language switch;
+    - row 2: everything Boost's footer shows, with the same variables, including standard_footer_html
+      (privacy and policy links when enabled) and standard_end_of_body_html (Moodle's JavaScript).
+
+    Example context (json):
+    {
+        "output": {
+            "page_doc_link": "Documentation for this page",
+            "supportemail": "<a href=\"#\">Contact site support</a>",
+            "has_popover_links": true,
+            "services_support": "Services and support",
+            "login_info": "You are logged in as cute kitten",
+            "moodle_release": "90210",
+            "has_communication_links": true,
+            "communication_url": "https://element:8081/#/room/#yourroom:synapse",
+            "communication_link": "<a href=\"#\">Communication room</a>",
+            "accessibility_statement_url": "http://localhost/mod/page/view.php?id=1",
+            "language_toggle_full": "<a href=\"#\">Français</a>"
+        }
+    }
+}}
+<footer id="page-footer" class="edu-footer">
+    <div class="edu-footer__main">
+        <div class="edu-footer__inner">
+            <p class="edu-footer__support">{{#str}}supporthours, theme_educare{{/str}}</p>
+            <ul class="edu-footer__links">
+                {{#output.accessibility_statement_url}}
+                    <li><a href="{{.}}">{{#str}}accessibilitystatement, theme_educare{{/str}}</a></li>
+                {{/output.accessibility_statement_url}}
+                {{#output.language_toggle_full}}
+                    <li>{{{.}}}</li>
+                {{/output.language_toggle_full}}
+            </ul>
+        </div>
+    </div>
+    <div class="edu-footer__meta">
+        <div class="edu-footer__inner">
+            {{#output.has_communication_links}}
+                <div class="edu-footer__item footer-link-communication">{{{ output.communication_link }}}</div>
+            {{/output.has_communication_links}}
+            {{# output.has_popover_links }}
+                {{# output.page_doc_link }}
+                    <div class="edu-footer__item footer-support-link">{{{ output.page_doc_link }}}</div>
+                {{/ output.page_doc_link }}
+                {{# output.services_support_link }}
+                    <div class="edu-footer__item footer-support-link">{{{ output.services_support_link }}}</div>
+                {{/ output.services_support_link }}
+                {{# output.supportemail }}
+                    <div class="edu-footer__item footer-support-link">{{{ output.supportemail }}}</div>
+                {{/ output.supportemail }}
+            {{/ output.has_popover_links }}
+            <div class="edu-footer__item logininfo">
+                {{{ output.login_info }}}
+            </div>
+            <div class="tool_usertours-resettourcontainer"></div>
+            {{# output.telemetry_traceid }}
+                <div class="edu-footer__item">
+                    <span id="telemetry_traceid" class="d-none">
+                        {{{ output.telemetry_traceid }}}
+                    </span>
+                    <a href="#" data-action="copytoclipboard" data-clipboard-target="#telemetry_traceid"
+                            data-clipboard-success-message="{{#str}}telemetrytraceidfooterlinkcopied, core{{/str}}">
+                        {{#str}}telemetrytraceidfooterlink, core{{/str}}
+                    </a>
+                </div>
+            {{/ output.telemetry_traceid }}
+            <div class="edu-footer__standard">
+                {{{ output.standard_footer_html }}}
+            </div>
+            <div class="edu-footer__item edu-footer__powered">{{#str}}poweredbymoodle, core{{/str}}</div>
+        </div>
+    </div>
+    {{{ output.standard_end_of_body_html }}}
+
+    <div class="footer-content-debugging footer-dark bg-dark text-light">
+        <div class="container-fluid footer-dark-inner">
+            {{{ output.debug_footer_html }}}
+        </div>
+    </div>
+</footer>
+{{#js}}
+require(['core/copy_to_clipboard']);
+{{/js}}

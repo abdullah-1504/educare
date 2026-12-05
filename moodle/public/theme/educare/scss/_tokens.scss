@@ -2,42 +2,43 @@
 // EduCare design tokens: the single source of truth for colour, type, space, shape, depth and motion.
 // Every other file refers to these names. Change a value here and purge caches to restyle the site.
 //
-// Identity: warm ivory paper, deep evergreen, a saffron highlight and a touch of clay.
+// Identity (Black Opportunity Fund Learning Hub): deep teal on warm off-white, an amber focus ring and
+// warm amber-brown eyebrows, set in Atkinson Hyperlegible Next.
 // Contrast (WCAG 2.2) is noted for every text pairing.
 // =====================================================================================================
 
 // ---- Neutrals: warm paper and ink. ----
-$edu-paper: #f7f4ee;          // Page background.
-$edu-paper-deep: #efeae1;     // Recessed bands: table heads, footers, quiet panels.
+$edu-paper: #f6f5f1;          // Page background.
+$edu-paper-deep: #eceae3;     // Recessed bands: table heads, footers, quiet panels.
 $edu-surface: #ffffff;        // Content surfaces.
-$edu-ink: #18282d;            // Text. 13.9:1 on paper, 15.6:1 on white.
-$edu-ink-soft: #33454b;       // Strong secondary text, labels.
-$edu-ink-muted: #5a676c;      // Secondary text. 5.9:1 on white, 5.3:1 on paper, 4.9:1 on paper-deep.
-$edu-line: #e6e0d5;           // Hairlines and dividers (decorative only).
-$edu-line-strong: #d6cec0;    // Stronger dividers.
-$edu-line-control: #7f8a8e;   // Form-control borders: 3.5:1 on white (WCAG 1.4.11).
+$edu-ink: #1b1f1e;            // Text. 15.3:1 on paper, 16.7:1 on white.
+$edu-ink-soft: #2f3836;       // Strong secondary text, labels. 12.1:1 on white.
+$edu-ink-muted: #555d5b;      // Secondary text. 6.8:1 on white, 6.2:1 on paper, 5.6:1 on paper-deep.
+$edu-line: #e3e1da;           // Hairlines and dividers (decorative only).
+$edu-line-strong: #d2cfc6;    // Stronger dividers.
+$edu-line-control: #7a817f;   // Form-control borders: 4.0:1 on white, 3.7:1 on paper (WCAG 1.4.11).
 
-// ---- Brand: evergreen. ----
-$edu-brand: #1f5a52;          // Primary actions, links, focus. 7.9:1 on white; white text on it 7.9:1.
-$edu-brand-strong: #174841;   // Hover. White text on it 10.3:1.
-$edu-brand-deep: #0f302c;     // Hero depths, pressed.
-$edu-brand-tint: #e4efeb;     // Selected states. Brand text on it 6.8:1.
-$edu-brand-wash: #f1f7f4;     // Hover washes.
-$edu-on-brand-muted: #cfe3dc; // Secondary text on the brand colour: 5.9:1 on brand, 10.6:1 on deep.
+// ---- Brand: deep teal. ----
+$edu-brand: #0b5f6b;          // Primary actions, links. 7.3:1 on white, 6.7:1 on paper; white text on it 7.3:1.
+$edu-brand-strong: #084a54;   // Hover. White text on it 9.9:1.
+$edu-brand-deep: #063a42;     // Pressed, deep panels.
+$edu-brand-tint: #e2eff0;     // Selected states. Brand text on it 6.2:1, brand-strong 8.4:1.
+$edu-brand-wash: #f0f7f7;     // Hover washes.
+$edu-on-brand-muted: #cde4e7; // Secondary text on the brand colour: 5.5:1 on brand, 9.4:1 on deep.
 
-// ---- Accent: saffron (highlights, progress, focus on dark). Never used for text on light surfaces. ----
-$edu-accent: #e9a23b;
-$edu-accent-soft: #f2b552;    // Focus ring on the brand colour: 4.4:1 against it.
-$edu-accent-tint: #fbefd8;
-$edu-accent-text: #8a5a0b;    // Text on accent tint: 5.2:1.
+// ---- Accent: amber. The focus ring on light surfaces and small highlights. ----
+$edu-accent: #b45309;         // Focus ring: 5.0:1 on white, 4.6:1 on paper (WCAG 1.4.11 needs 3:1).
+$edu-accent-soft: #f5c26b;    // Focus ring and highlights on the brand colour: 4.5:1 against it.
+$edu-accent-tint: #fcebdd;
+$edu-accent-text: #8a4b0f;    // Text on accent tint: 5.8:1; on white 6.8:1.
 
-// ---- Clay: a warm second accent for eyebrows and categories. ----
-$edu-clay: #c2603d;
-$edu-clay-tint: #f8e6de;
-$edu-clay-text: #9a4527;      // 6.5:1 on white, 5.3:1 on clay tint.
+// ---- Amber-brown: the warm second colour for eyebrows such as "Live session". ----
+$edu-clay: #c2410c;           // Decorative marks only.
+$edu-clay-tint: #fcebdd;
+$edu-clay-text: #8a4b0f;      // 6.8:1 on white, 6.2:1 on paper, 5.8:1 on its tint.
 
-// ---- Sage: calm support colour for artwork and decoration. ----
-$edu-sage: #8fb3a0;
+// ---- Sage: calm support colour for decoration. ----
+$edu-sage: #8fb8b0;
 
 // ---- Status. Each has a tint background and a text colour that reads on it (AA). ----
 $edu-success: #276b4a;        // On success tint: 5.5:1.
@@ -50,9 +51,9 @@ $edu-danger-tint: #f9e3e0;
 $edu-info: $edu-brand;
 $edu-info-tint: $edu-brand-tint;
 
-// ---- Typography. Fraunces (display serif) for headings, Inter for interface and reading. ----
-$edu-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-$edu-font-display: "Fraunces", Georgia, "Times New Roman", serif;
+// ---- Typography. Atkinson Hyperlegible Next for everything; headings in bold. ----
+$edu-font-sans: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$edu-font-display: $edu-font-sans;
 $edu-font-size-base: 1rem;
 $edu-font-size-sm: .875rem;
 $edu-font-size-xs: .8125rem;
@@ -65,10 +66,10 @@ $edu-weight-semibold: 600;
 $edu-weight-bold: 700;
 
 // Type scale (about 1.2), used by Bootstrap's h1–h6 and the display sizes for heroes.
-$edu-display: unquote("clamp(2.25rem, 1.6rem + 2.2vw, 3.25rem)");
-$edu-h1: 2.125rem;
-$edu-h2: 1.625rem;
-$edu-h3: 1.3125rem;
+$edu-display: unquote("clamp(2rem, 1.5rem + 1.6vw, 2.75rem)");
+$edu-h1: 2rem;
+$edu-h2: 1.5rem;
+$edu-h3: 1.25rem;
 $edu-h4: 1.125rem;
 $edu-h5: 1rem;
 $edu-h6: .9375rem;
@@ -87,19 +88,19 @@ $edu-space-7: 3rem;
 $edu-space-8: 4rem;
 
 // ---- Shape. Small radii for controls, a little more for surfaces, most for heroes. ----
-$edu-radius-sm: .375rem;
-$edu-radius: .5rem;
+$edu-radius-sm: .5rem;
+$edu-radius: .625rem;
 $edu-radius-lg: .875rem;
-$edu-radius-xl: 1.25rem;
+$edu-radius-xl: 1rem;
 $edu-radius-pill: 999px;
 
 // ---- Elevation: three levels, tinted with ink rather than black. ----
-$edu-shadow-1: 0 1px 2px rgba(24, 40, 45, .05), 0 1px 1px rgba(24, 40, 45, .03);
-$edu-shadow-2: 0 2px 4px rgba(24, 40, 45, .04), 0 8px 24px -6px rgba(24, 40, 45, .10);
-$edu-shadow-3: 0 4px 8px rgba(24, 40, 45, .05), 0 24px 48px -12px rgba(24, 40, 45, .22);
+$edu-shadow-1: 0 1px 2px rgba(27, 31, 30, .05), 0 1px 1px rgba(27, 31, 30, .03);
+$edu-shadow-2: 0 2px 4px rgba(27, 31, 30, .04), 0 8px 24px -6px rgba(27, 31, 30, .10);
+$edu-shadow-3: 0 4px 8px rgba(27, 31, 30, .05), 0 24px 48px -12px rgba(27, 31, 30, .22);
 
 // ---- Focus. ----
-$edu-focus-color: $edu-brand;
+$edu-focus-color: $edu-accent;  // Amber on light surfaces; $edu-accent-soft on the brand colour.
 $edu-focus-width: 3px;
 $edu-focus-offset: 2px;
 

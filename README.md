@@ -1,6 +1,18 @@
-# EduCare Moodle demo
+# EduCare Moodle demo: Black Opportunity Fund Learning Hub
 
-A local Moodle 5.3 prototype of the EduCare bilingual (English / Canadian French) course, with synthetic accounts and data, packaged to run on any computer with Docker. The presenter walkthrough and test checklist are in [DEMO-TEST-MANUAL.md](DEMO-TEST-MANUAL.md).
+A local Moodle 5.3 prototype of the Black Opportunity Fund Learning Hub: one bilingual (English / Canadian French) leadership program, with synthetic accounts and data, packaged to run on any computer with Docker. The presenter walkthrough and test checklist are in [DEMO-TEST-MANUAL.md](DEMO-TEST-MANUAL.md).
+
+## The program
+
+One course (`EDUCARE-DEMO`) shows one language at a time: the language switch at the top of every page changes the interface and the course content together, and progress is kept.
+
+| Section | Contents |
+|---|---|
+| Program home | Announcements, "How to use the Learning Hub", the certificate |
+| Modules 1–8 | Governance and board leadership · Strategic planning · Financial empowerment · Fundraising and grant writing · Programs and measuring impact · People, volunteers and wellbeing · Partnerships and advocacy · Public speaking |
+| Holistic wellness seminars | Three seminars, never tracked or reported |
+
+Every module has the same six steps, each a subsection: **Start here**, **Watch the session**, **Resources**, **Practice**, **Check your learning** and **Reflect**. Modules 1, 2 and 8 are open; modules 3–6 and Public speaking sessions 2–6 open on dates in 2027; module 7 is unpublished, so reviewers and content staff can preview it. Each item is tagged with its capability area and tier.
 
 ## What you need
 
@@ -43,11 +55,13 @@ mdc start             # start it again
 mdc down              # remove the containers and all demo data
 ```
 
-To apply the EduCare theme to a demo that was set up before the theme existed (`setup.sh` does this for new installs):
+To bring a demo that was set up earlier up to date (`setup.sh` does this for new installs). Each script is safe to run again:
 
 ```sh
 source ./env.sh
 mdc exec -T webserver php /var/www/html/admin/cli/upgrade.php --non-interactive
+mdc exec -T webserver php < scripts/apply-roles.php
+mdc exec -T webserver php < scripts/build-program.php
 mdc exec -T webserver php < scripts/apply-theme.php
 ```
 
@@ -66,9 +80,12 @@ export COMPOSE_PROJECT_NAME=educare2 MOODLE_DOCKER_WEB_PORT=127.0.0.1:8086
 | `moodle-docker/` | [moodlehq/moodle-docker](https://github.com/moodlehq/moodle-docker) at `f0583ec` |
 | `data/educare-db.sql.gz` | The demo site's PostgreSQL database |
 | `data/moodledata.tar.gz` | Uploaded files and the French language packs |
-| `moodle/public/theme/educare/` | The EduCare theme: a Boost child theme with its own design system, dashboard and course headers (see its README) |
+| `moodle/public/theme/educare/` | The EduCare theme: the Learning Hub look, top bar, footer, login page, dashboard and course headers (see its README) |
+| `moodle/public/filter/multilang2/` | The [Multi-Language Content (v2)](https://moodle.org/plugins/filter_multilang2) filter, 2.0.5.5, which shows the course content in one language at a time |
+| `scripts/build-program.php` | Builds the program course from the loaded demo data: sections, the six steps, tags, dates, calendar sessions, and the demo learners' progress |
+| `scripts/apply-roles.php`, `scripts/apply-theme.php` | Role permissions from the client's account table; the theme and site settings |
 | `setup.sh`, `env.sh`, `scripts/` | Setup and environment |
 
 All accounts and data are synthetic. The exported database contains no passwords, sessions, site keys or salts: `setup.sh` sets the password you choose and generates new keys for each install.
 
-Moodle, moodle-docker and mod_customcert are GPL v3; see their own licence files.
+Moodle, moodle-docker, mod_customcert and filter_multilang2 are GPL v3; see their own licence files. The Atkinson Hyperlegible Next font is under the SIL Open Font License 1.1.

@@ -46,6 +46,8 @@ class roles {
         'participants' => 'moodle/course:viewparticipants',
         'preview' => 'moodle/course:viewhiddenactivities',
         'restricted' => 'moodle/course:ignoreavailabilityrestrictions',
+        'recordings' => access::MANAGERECORDINGS,
+        'cohortreport' => access::VIEWCOHORTREPORT,
         'records' => 'moodle/grade:viewall',
         'accommodate' => 'mod/quiz:manageoverrides',
     ];
@@ -249,6 +251,10 @@ class roles {
         if ($course) {
             $id = $course->id;
             $add('action_opencourse', new moodle_url('/course/view.php', ['id' => $id]));
+            // Administrators, facilitators and coaches: the cohort report, when their permissions open it.
+            if ($report = access::cohort_report($course)) {
+                $add('action_cohortreport', $report->url, access::VIEWCOHORTREPORT, $context);
+            }
             switch ($role) {
                 case 'admin':
                     $add('action_participants', new moodle_url('/user/index.php', ['id' => $id]),

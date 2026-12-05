@@ -71,11 +71,20 @@ Do not describe the recording requirement as complete. Do not describe the stati
 
 ### 7:00–9:00 — Assessment and accommodation
 
-- Module 1's **Check your learning** is the timed quiz: 10 minutes for everyone, 15 for Demo Learner 1. The other modules' checks are untimed and use placeholder questions until the curriculum developer replaces them.
+- Every module's **Check your learning** has five questions, one per page. Their text is a placeholder until the curriculum developer writes them.
+- As Demo Learner 4 (`demo_org_4`), open module 2's check:
+  - show the line above the question (module · 5 questions · answers save automatically) and the answers as full-width rows;
+  - choose an answer, then **Check**: the feedback appears at once, and the panel shows a tick on question 1 and "1 of 5 answered";
+  - **Your time** says "No time limit";
+  - choose an answer on question 2, then **Save and leave**: the quiz page opens, and **Continue your attempt** shows the saved answer.
+- Module 1's check is the timed one. On its quiz page and in **Your time**, Demo Learner 4 sees 10 minutes and Demo Learner 1 (`demo_learner`) sees 15. Neither sees why.
 - As an administrator, show the extra-time override on that quiz. Only administrators can see it. Avoid displaying or inventing a disability or medical reason.
-- Do not submit a real learner’s attempt. The demo accounts and quiz data are synthetic.
+- After the demo, delete the attempts you started (quiz **Results**, as an administrator), so the demo learners' progress stays as built. The demo accounts and quiz data are synthetic.
 - Show **Reflect**: a private written reflection. Facilitators and coaches cannot read it; administrators can.
-- Show the sample certificate (Program home) only as a generated example; its PDF accessibility has not been validated.
+- The **certificate** (Program home) opens once all eight checks are complete. No demo learner has earned it: modules 3–6 open in 2027 and module 7 is unpublished.
+  - As a learner, open its **web page version** (in the course's **Program home** section, the link under **Certificate of completion**): it lists each module's check, done or not.
+  - As an administrator, open the web page version: a preview with a sample name, **Print** (the certificate alone) and **Edit and preview the PDF**.
+  - An earned certificate shows the learner's name, date of completion and verification code, in the page's language, with a link to verify it. The PDF follows the learner's profile language. The PDF's own accessibility has not been validated; the web page version is the accessible one.
 
 ### 9:00–12:00 — Role boundaries and privacy
 
@@ -109,6 +118,7 @@ Record each result as **Pass**, **Fail**, or **Not tested**. Include the browser
 - [ ] Test at 200% zoom and then 400%. Check that content reflows and controls remain usable. Note the known wide-gradebook-table reflow exception.
 - [ ] Test the operating system’s reduced-motion preference and note any distracting drawer animation.
 - [ ] On Windows, test a forced-colors/high-contrast mode. Record any text or controls that disappear or become hard to distinguish.
+- [ ] In a check, Tab from the first answer before choosing one: focus moves to **Check**, then **Next question**. Arrow keys choose an answer.
 
 ### Assistive technology and language
 
@@ -124,7 +134,8 @@ Record each result as **Pass**, **Fail**, or **Not tested**. Include the browser
 - [ ] Test a cohort CSV export with synthetic data. Label the current static summary accurately; do not call it a live Report Builder report.
 - [ ] Run `scripts/check-roles.php` (see `README.md`). It must end with "Every role matches the client's roles table."
 - [ ] Repeat the role-boundary checks above in the browser, especially reviewer and coach access to individual learner records, recordings and the cohort snapshot.
-- [ ] Check the certificate PDF with accessibility tools and screen-reader/keyboard tests before describing it as accessible.
+- [ ] Test the certificate's web page version with a screen reader and the keyboard, and print it.
+- [ ] Check the certificate PDF with accessibility tools before describing the PDF itself as accessible.
 
 ### Media and hosting
 
@@ -136,9 +147,9 @@ Record each result as **Pass**, **Fail**, or **Not tested**. Include the browser
 
 ## 5. RFP status to communicate accurately
 
-**Configured for this local demo:** one bilingual program course that shows one language at a time; eight modules with the same six steps; 13 bilingual session briefs with the planned durations; capability and tier tags on every item; opening dates and live-session calendar entries; an unpublished module for reviewer preview; the timed quiz with an administrator-only extra-time accommodation; private reflections; seven role accounts whose access matches the client's roles table (checked by `scripts/check-roles.php`); sample media restricted to a cohort group; wellness seminars excluded from tracking; sample certificate; and a cohort-summary/CSV example.
+**Configured for this local demo:** one bilingual program course that shows one language at a time; eight modules with the same six steps; 13 bilingual session briefs with the planned durations; capability and tier tags on every item; opening dates and live-session calendar entries; an unpublished module for reviewer preview; a five-question check per module with immediate feedback, Save and leave, and the person's own time; the timed quiz with an administrator-only extra-time accommodation; private reflections; seven role accounts whose access matches the client's roles table (checked by `scripts/check-roles.php`); sample media restricted to a cohort group; wellness seminars excluded from tracking; a certificate that opens when all eight checks are complete, in the learner's language, with a verification code and an accessible web page version; and a cohort-summary/CSV example.
 
-**Still pending or not fully verified:** the 13 actual provider recordings and companion files; real quiz questions for modules 2–8 (placeholders now) and the module documents (generated placeholders now); full screen-reader, mobile, 200%/400% zoom, reduced-motion, and forced-colors testing; live Moodle Report Builder reporting; certificate accessibility validation; and production hosting, Canadian data residency, backups, and encryption evidence. The local demo does not prove these production requirements.
+**Still pending or not fully verified:** the 13 actual provider recordings and companion files; real quiz questions for every module (placeholders now) and the module documents (generated placeholders now); full screen-reader, mobile, 200%/400% zoom, reduced-motion, and forced-colors testing; live Moodle Report Builder reporting; validation of the certificate PDF's accessibility (the web page version is provided); and production hosting, Canadian data residency, backups, and encryption evidence. The local demo does not prove these production requirements.
 
 ## 6. After the demo
 

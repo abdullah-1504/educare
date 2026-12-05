@@ -86,10 +86,10 @@ export COMPOSE_PROJECT_NAME=educare2 MOODLE_DOCKER_WEB_PORT=127.0.0.1:8086
 | `moodle-docker/` | [moodlehq/moodle-docker](https://github.com/moodlehq/moodle-docker) at `f0583ec` |
 | `data/educare-db.sql.gz` | The demo site's PostgreSQL database |
 | `data/moodledata.tar.gz` | Uploaded files and the French language packs |
-| `moodle/public/theme/educare/` | The EduCare theme: the Learning Hub look, top bar, footer, login page, Program home, module page and course headers (see its README) |
+| `moodle/public/theme/educare/` | The EduCare theme: the Learning Hub look, top bar, footer, login page, Program home, module page, course headers, the quiz attempt page and the certificate's web page version (see its README) |
 | `moodle/public/course/format/educare/` | The Learning Hub modules course format: Custom sections, where a module opens as the module page (see its README) |
 | `moodle/public/filter/multilang2/` | The [Multi-Language Content (v2)](https://moodle.org/plugins/filter_multilang2) filter, 2.0.5.5, which shows the course content in one language at a time |
-| `scripts/build-program.php` | Builds the program course from the loaded demo data: sections, the six steps, tags, dates, calendar sessions, and the demo learners' progress |
+| `scripts/build-program.php` | Builds the program course from the loaded demo data: sections, the six steps, tags, dates, calendar sessions, each module's five-question check (complete when graded, with immediate feedback), the program's completion (all eight checks), the certificate (open once they are complete, one language at a time, with a date and verification code), and the demo learners' progress |
 | `scripts/apply-roles.php`, `scripts/apply-theme.php` | Role permissions from the client's account and roles tables; the theme and site settings |
 | `scripts/check-roles.php` | Checks each role's real access against the client's roles table, cell by cell |
 | `setup.sh`, `env.sh`, `scripts/` | Setup and environment |

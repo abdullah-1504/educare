@@ -17,6 +17,8 @@ modified, and Moodle security updates apply as usual.
 | Login | One centred card with core's login form, "About the program" and the language switch above it, and a help panel below it. A site's own login instructions (`auth_instructions`) replace the help text | `templates/core/login_layout.mustache` |
 | Home (dashboard) | **Program home** for learners in the program course: a welcome and "Your next step" (the step and module, and "Continue where you left off"), then their figures, what is coming up (the next live session, a new recording, their pace), a card per module with its status and one action, the wellness seminars, how-to guides and a private message to the coordinator. Learners outside the program get their courses' figures and the course to continue. Every other role: their role's figures and a "Your role" card with the role's tasks, plus the limits of the role | `classes/output/core_renderer.php` (`dashboard_header()`, `custom_block_region()`), `classes/local/program.php`, `classes/local/roles.php` → `templates/header_dashboard.mustache`, `program_home`, `glance`, `module_card`; `amd/src/coordinator_message.js` |
 | Module page | A module's own page: "Module 2 of 8" above its name, its capability and level, a progress bar, the six-step tracker (Done / You are here / Not started), a card per step with the step's activities, "Back to home" and "Next step", and a side panel with every module, the next live session and "Stuck?" (a private message to the coordinator). On a phone, the current step comes first and the tracker is a list | The course format `format_educare` (`course/format/educare`) chooses the page; `classes/local/module_page.php` → `templates/module_page.mustache`, `module_nav`, `coordinator_form` |
+| Quiz attempt ("Check your learning") | "Save and leave" in place of "Back"; a line naming the module, the number of questions and that answers save automatically; each question as a card with full-width answer rows; "Previous question" / "Next question"; in the navigation panel, numbered squares with a tick when answered, "1 of 5 answered" and **Your time** (the person's own total, or "No time limit") | `classes/output/mod_quiz_renderer.php` → `templates/quiz_meta`, `quiz_time`, `quiz_save_leave`; `amd/src/quiz_save_leave.js`, `quiz_keyboard.js`; `scss/post/_quiz.scss` |
+| Certificate, web page version | The program certificate as an HTML page: name, statement, date of completion, verification code and link, Print and Download the PDF. Before it is earned: each module's check, done or not | `certificate.php`, `classes/local/certificate.php` → `templates/certificate_web`, `certificate_locked`; `scss/post/_certificate.scss` |
 | Course home | A course header with summary, outline and "Your role". Tracked learners get a progress ring with a "Continue" button; every other role gets "Your access", what their permissions allow and don't | `templates/header_course.mustache` |
 | Course cards | Generated artwork for courses without an image | `classes/local/artwork.php` |
 | Course overview block | A progress bar next to Moodle's "% complete" text | `templates/block_myoverview/progress-bar.mustache` |
@@ -78,7 +80,7 @@ Moodle's default dashboard blocks, which the Program home replaces.
 
 **Message the coordinator** sends a Moodle message through core's `core_message_send_instant_messages` web
 service (`amd/src/coordinator_message.js`, a plain AMD module, so `amd/build` holds a copy until the theme is
-built with `grunt amd`; the same goes for `drawer_bounds.js`). Without JavaScript the form opens the conversation in Moodle's messaging page. The
+built with `grunt amd`; the same goes for `drawer_bounds.js`, `quiz_save_leave.js` and `quiz_keyboard.js`). Without JavaScript the form opens the conversation in Moodle's messaging page. The
 form shows only when Moodle's messaging rules allow the learner to write to the coordinator; otherwise the
 support form link replaces it.
 
@@ -104,6 +106,42 @@ The goals, practice, check and reflection texts on the cards are the activities'
 
 Planned for later: the recording's resume point, audio-only version and playback speed on the Watch step, and
 "Explain this module in simpler words". The reflection stays Moodle's assignment, which keeps it private.
+
+### Quiz pages
+Each module's check is a five-question quiz in interactive mode: one question per page, free navigation, and
+"Check" after each answer gives the feedback at once (`scripts/build-program.php` sets this). The theme's
+`mod_quiz` renderer only adds to core's output; core keeps the questions, the response form, the timer and the
+navigation:
+- **Save and leave** posts the page's answers to the attempt form's own address, without "next" or "finish",
+  then returns to the quiz page. Without JavaScript it is a link to the quiz page; answers also save
+  automatically every 60 seconds (`quiz/autosaveperiod`, which `apply-theme.php` keeps at 60 or less);
+- **Your time** reads the person's own quiz settings, with their overrides (`quiz_settings::create($quizid,
+  $userid)`). A learner with extra time sees their own total ("Your total: 15 mins"), never a reason, and
+  nothing about anyone else. Only administrators set accommodations;
+- **answered** counts the questions core marks as answered. In interactive mode an answer counts once it is
+  checked;
+- `quiz_keyboard.js` fixes a keyboard trap from core: before an answer is chosen, core's hidden "Clear my
+  choice" radio is the group's Tab stop and `qtype_multichoice/clearchoice` sends its focus back to the first
+  answer, so Tab could not leave the question. Coming from the question's answers, it now moves on.
+
+Differences from the prototype, by design: "Check" keeps Moodle's wording (a theme can't change another
+component's strings), and the question header keeps core's "Question 2"; "2 of 5" is in the panel and the line
+above. The questions are placeholders until the curriculum developer writes them.
+
+`mod_quiz_renderer::attempt_page()` copies core's method to add one line; re-compare it after each Moodle
+upgrade.
+
+### The certificate's web page version
+The certificate is `mod_customcert`'s PDF, in the learner's profile language. The PDF is not tagged for screen
+readers, so `certificate.php?id={cmid}` gives the same facts as HTML, in the page's language, and prints as the
+certificate alone. The certificate's description links to it.
+- A learner who has earned it (it opens when the eight checks are complete) and hasn't downloaded it is issued
+  it on this page, as customcert does on download, so both carry the same verification code. The code links to
+  customcert's verification page, which anyone can open (`verifyany`).
+- Someone who manages the certificate sees a preview with a sample name, and a link to the PDF's editor, where
+  customcert previews the PDF.
+- Anyone else sees each module's check, done or not (in words), with links to those open now. Unpublished
+  modules are left out.
 
 ### Course order with subsections
 Each program module holds six subsections (`mod_subsection`). Moodle's `get_cms()` lists the contents of
@@ -154,9 +192,11 @@ site has no logo yet. The accessibility statement is a Page on the site home wit
 | `scss/post/_dashboard.scss` | Dashboard and My courses: the Program home sections, blocks as open sections, course cards |
 | `scss/post/_course.scss` | The syllabus sheet, activity rows and icon tiles, the course index |
 | `scss/post/_module.scss` | The module page: the steps and side panel, the tracker, step cards, the module list |
-| `scss/post/_activity.scss` | Lesson reading surface, media, the previous/next footer, quiz and forum details |
+| `scss/post/_activity.scss` | Lesson reading surface, media, the previous/next footer, forum details |
 | `scss/post/_login.scss` | Login page |
-| `scss/post/_pages.scss` | Every other page: the page header and its rule; data tables and long forms as white sheets; the profile banner; preferences, site administration and settings pages; calendar; course catalogue; quiz, forum and certificate pages; messaging and the notification popovers |
+| `scss/post/_pages.scss` | Every other page: the page header and its rule; data tables and long forms as white sheets; the profile banner; preferences, site administration and settings pages; calendar; course catalogue; forum and certificate pages; messaging and the notification popovers |
+| `scss/post/_quiz.scss` | The quiz page's facts; during an attempt, the question cards, answer rows, navigation squares and Your time; the attempt summary |
+| `scss/post/_certificate.scss` | The certificate's web page version, and its print styles |
 | `scss/post/_a11y.scss` | Breakpoints, touch targets, reduced motion, forced colours |
 
 To change a colour or size, edit `_tokens.scss`, then purge caches with
@@ -193,7 +233,11 @@ small text on teal.
 - Progress bars and rings are decorative (`aria-hidden`); the same value is always given as text.
 - `prefers-reduced-motion` switches off transitions and hover movement.
 - `forced-colors` (Windows High Contrast) keeps borders, progress and focus outlines visible.
-- On coarse pointers, course-index rows, buttons and previous/next links are at least 44px tall.
+- On coarse pointers, course-index rows, buttons and previous/next links are at least 44px tall. Quiz answer
+  rows and question buttons are 44px on every screen.
+- A question button's tick for "answered" is decorative; the button's title gives the state in words. A
+  check's "Done" on the certificate page is a word, with the tick beside it.
+- Tab moves through a quiz question and on to "Check" and "Next question", even before an answer is chosen.
 - The colour-mode (dark) switch of Boost is off on this site. EduCare is designed as a light theme.
 
 ## Install

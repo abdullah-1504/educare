@@ -405,6 +405,32 @@ a.badge.bg-info[href*="/tag/"] {
     border-radius: $edu-radius-pill;
 }
 
+// A status in a pill (module cards, the step tracker, the module list). The status is always the pill's text;
+// its colour only repeats it.
+.edu-pill {
+    display: inline-block;
+    padding: .1875rem .625rem;
+    border-radius: $edu-radius-pill;
+    background-color: $edu-paper-deep;
+    font-size: $edu-font-size-xs;
+    font-weight: $edu-weight-bold;
+    line-height: 1.4;
+    color: $edu-ink-soft;
+    white-space: nowrap;
+
+    &.edu-pill--complete,
+    &.edu-pill--done {
+        background-color: $edu-success-tint;
+        color: $edu-success;
+    }
+
+    &.edu-pill--inprogress,
+    &.edu-pill--current {
+        background-color: $edu-brand;
+        color: #fff;
+    }
+}
+
 // A slim progress bar used in the EduCare headers and course cards.
 .edu-progress {
     position: relative;

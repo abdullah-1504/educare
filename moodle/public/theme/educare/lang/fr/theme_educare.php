@@ -170,3 +170,18 @@ $string['welcomeback'] = 'Bon retour, {$a}';
 $string['yourmessage'] = 'Votre message';
 $string['yourmodules'] = 'Vos modules';
 $string['yourpace'] = 'Votre rythme';
+
+// Module page: a module's own page in the Learning Hub modules course format.
+$string['allmodules'] = 'Les {$a} modules';
+$string['backtohome'] = 'Retour à l\'accueil';
+$string['moduleof'] = 'Module {$a->number} sur {$a->total}';
+$string['modulesteps'] = 'Les étapes du module';
+$string['nextmodulebutton'] = 'Module suivant : {$a}';
+$string['nextstepbutton'] = 'Étape suivante : {$a}';
+$string['stepheading'] = '{$a->number} · {$a->name}';
+$string['stepstatus_current'] = 'Vous êtes ici';
+$string['stepstatus_done'] = 'Terminée';
+$string['stepstatus_locked'] = 'Pas encore ouverte';
+$string['stepstatus_notstarted'] = 'Pas commencée';
+$string['stuck'] = 'Besoin d\'aide?';
+$string['stucktext'] = 'Posez une question en privé. Personne d\'autre de votre cohorte ne la voit.';

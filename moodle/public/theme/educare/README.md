@@ -13,8 +13,10 @@ modified, and Moodle security updates apply as usual.
 |---|---|---|
 | Top bar | The logo and "Black Opportunity Fund · Learning Hub" (translated). Two links: **Home** (the dashboard) and **My modules** (the program course). The language switch is one link to the other language | `templates/theme_boost/navbar.mustache`, `classes/hook_callbacks.php`, `config.php` |
 | Footer | A visible band with support hours, the accessibility statement and the language switch, then everything Boost's footer shows (help and support links, login information, data-privacy links, "Powered by Moodle") | `templates/theme_boost/footer.mustache` |
+| Side drawers | On wide screens the course index and the block drawer start level with the page content and always end above the footer, as the page scrolls or changes size | `lib.php` (`theme_educare_page_init()`) loads `amd/src/drawer_bounds.js`; `scss/post/_shell.scss` |
 | Login | One centred card with core's login form, "About the program" and the language switch above it, and a help panel below it. A site's own login instructions (`auth_instructions`) replace the help text | `templates/core/login_layout.mustache` |
 | Home (dashboard) | **Program home** for learners in the program course: a welcome and "Your next step" (the step and module, and "Continue where you left off"), then their figures, what is coming up (the next live session, a new recording, their pace), a card per module with its status and one action, the wellness seminars, how-to guides and a private message to the coordinator. Learners outside the program get their courses' figures and the course to continue. Every other role: their role's figures and a "Your role" card with the role's tasks, plus the limits of the role | `classes/output/core_renderer.php` (`dashboard_header()`, `custom_block_region()`), `classes/local/program.php`, `classes/local/roles.php` → `templates/header_dashboard.mustache`, `program_home`, `glance`, `module_card`; `amd/src/coordinator_message.js` |
+| Module page | A module's own page: "Module 2 of 8" above its name, its capability and level, a progress bar, the six-step tracker (Done / You are here / Not started), a card per step with the step's activities, "Back to home" and "Next step", and a side panel with every module, the next live session and "Stuck?" (a private message to the coordinator). On a phone, the current step comes first and the tracker is a list | The course format `format_educare` (`course/format/educare`) chooses the page; `classes/local/module_page.php` → `templates/module_page.mustache`, `module_nav`, `coordinator_form` |
 | Course home | A course header with summary, outline and "Your role". Tracked learners get a progress ring with a "Continue" button; every other role gets "Your access", what their permissions allow and don't | `templates/header_course.mustache` |
 | Course cards | Generated artwork for courses without an image | `classes/local/artwork.php` |
 | Course overview block | A progress bar next to Moodle's "% complete" text | `templates/block_myoverview/progress-bar.mustache` |
@@ -46,9 +48,32 @@ Moodle's default dashboard blocks, which the Program home replaces.
 
 **Message the coordinator** sends a Moodle message through core's `core_message_send_instant_messages` web
 service (`amd/src/coordinator_message.js`, a plain AMD module, so `amd/build` holds a copy until the theme is
-built with `grunt amd`). Without JavaScript the form opens the conversation in Moodle's messaging page. The
+built with `grunt amd`; the same goes for `drawer_bounds.js`). Without JavaScript the form opens the conversation in Moodle's messaging page. The
 form shows only when Moodle's messaging rules allow the learner to write to the coordinator; otherwise the
 support form link replaces it.
+
+### The module page
+The program course uses the **Learning Hub modules** course format (`format_educare`): Custom sections, with
+one addition. A module's own page (`course/section.php`) shows the module page, outside editing mode. The
+format's single output class picks the template; the data and template are the theme's, next to the Program
+home's, and use the same structure rules:
+- the page is used for a **module** the person can open, whose items are all steps (subsections). Every other
+  section, editing mode, a module that also holds activities of its own, and a module that is not open yet
+  (core's restricted-section page explains why) keep Moodle's own pages;
+- a step is **Done** when all its tracked activities are complete (`learning::progress()`). **You are here** is
+  the step holding the module's next activity. A step whose subsection is not open yet says so. People whose
+  completion is not tracked (staff) see the steps without statuses;
+- each step's activities are **core's own course output** (`content\section\cmlist`), rendered as HTML: names,
+  icons, "Mark as done", completion, availability, descriptions, and file type and size. Completion and the
+  course index keep working through core's JavaScript;
+- the module list is the Program home's module data (`program::modules()`), and "Stuck?" is the same
+  coordinator form (`coordinator_form`).
+
+The goals, practice, check and reflection texts on the cards are the activities' descriptions
+(`scripts/build-program.php` sets them), so the program team edits them in Moodle.
+
+Planned for later: the recording's resume point, audio-only version and playback speed on the Watch step, and
+"Explain this module in simpler words". The reflection stays Moodle's assignment, which keeps it private.
 
 ### Course order with subsections
 Each program module holds six subsections (`mod_subsection`). Moodle's `get_cms()` lists the contents of
@@ -65,7 +90,8 @@ Re-compare these with their source after each Moodle upgrade.
 | `templates/core/login_layout.mustache` | `theme/boost/templates/core/login_layout.mustache` (Boost's own override) | One column: the top row, the login card and the help panel |
 | `templates/header_*.mustache`, `block_myoverview/progress-bar.mustache` | Boost's header and the block's progress bar | See the table above |
 
-The Program home's own templates (`program_home`, `glance`, `module_card`) are not overrides.
+The Program home's and module page's own templates (`program_home`, `glance`, `module_card`, `module_page`,
+`module_nav`, `coordinator_form`) are not overrides.
 
 The language switch is its own template, `templates/language_toggle.mustache`, rendered by
 `core_renderer::language_toggle()` (top bar) and `language_toggle_full()` (footer and login). It uses core's
@@ -97,6 +123,7 @@ site has no logo yet. The accessibility statement is a Page on the site home wit
 | `scss/post/_hero.scss` | Dashboard and course headers |
 | `scss/post/_dashboard.scss` | Dashboard and My courses: the Program home sections, blocks as open sections, course cards |
 | `scss/post/_course.scss` | The syllabus sheet, activity rows and icon tiles, the course index |
+| `scss/post/_module.scss` | The module page: the steps and side panel, the tracker, step cards, the module list |
 | `scss/post/_activity.scss` | Lesson reading surface, media, the previous/next footer, quiz and forum details |
 | `scss/post/_login.scss` | Login page |
 | `scss/post/_pages.scss` | Every other page: the page header and its rule; data tables and long forms as white sheets; the profile banner; preferences, site administration and settings pages; calendar; course catalogue; quiz, forum and certificate pages; messaging and the notification popovers |

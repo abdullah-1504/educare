@@ -137,7 +137,8 @@ class learning {
      * @return array|null Null when the course does not track completion for this user, otherwise:
      *     'done', 'total', 'percent', 'next' => cm_info|null (the first unfinished activity in course order),
      *     'watched' => completed session recordings (ID number m{N}-watch-*), and 'modules' keyed by top-level
-     *     section number: ['done', 'total', 'steps', 'stepsdone', 'next' => cm_info|null, 'first' => cm_info|null].
+     *     section number: ['done', 'total', 'steps', 'stepsdone', 'stepstate' => [step section id => done],
+     *     'next' => cm_info|null, 'first' => cm_info|null].
      *     A step is a subsection with tracked activities; it is done when all of them are complete.
      */
     public static function progress(stdClass $course, int $userid): ?array {
@@ -201,6 +202,7 @@ class learning {
         foreach ($modules as $num => $module) {
             $modules[$num]['steps'] = count($steps[$num] ?? []);
             $modules[$num]['stepsdone'] = count(array_filter($steps[$num] ?? []));
+            $modules[$num]['stepstate'] = $steps[$num] ?? [];
         }
 
         return [

@@ -5,8 +5,7 @@
 // ---- The syllabus: one white sheet, sections divided by hairlines. Sections are not numbered: a CSS counter
 // skips the modules a person cannot see, so its numbers would not match the program's. ----
 .course-content {
-    ul.topics,
-    ul.weeks,
+    ul.section-list,
     [data-for="course_sectionlist"] {
         padding: $edu-space-2 $edu-space-5;
         border: 1px solid $edu-line;

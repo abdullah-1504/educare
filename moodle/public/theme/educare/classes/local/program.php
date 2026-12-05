@@ -63,42 +63,12 @@ class program {
         $modinfo = get_fast_modinfo($course, $userid);
         $progress = learning::progress($course, $userid);
 
-        // Sort the top-level sections by what they hold.
-        $modulesections = [];
-        $untracked = null;
-        $moduletotal = 0;
-        foreach ($modinfo->get_section_info_all() as $section) {
-            if ($section->section == 0 || $section->is_delegated()) {
-                continue;
-            }
-            $cms = $section->get_sequence_cm_infos();
-            if (array_filter($cms, fn(cm_info $cm) => $cm->get_delegated_section_info() !== null)) {
-                $moduletotal++;
-                $modulesections[$section->section] = $section;
-            } else if ($cms && !array_filter($cms, fn(cm_info $cm) => $cm->completion != COMPLETION_TRACKING_NONE)) {
-                $untracked ??= $section;
-            }
-        }
-
-        // The modules this person can see, by the course page's own rule (open, or locked with a reason shown).
+        [$modulesections, $untracked, $moduletotal] = self::module_sections($modinfo);
         $format = course_get_format($course);
-        $modules = [];
-        $current = null;
-        foreach ($modulesections as $num => $section) {
-            if ($format->is_section_visible($section)) {
-                $modules[$num] = self::module($course, $section, $progress['modules'][$num] ?? null);
-                if ($modules[$num]['status'] === 'inprogress' && $current === null) {
-                    $current = $num;
-                }
-            }
-        }
-        self::add_tags($modules, $modulesections);
-
         $next = self::next_step($course, $progress, $userid);
-        $currentmodule = $next['modulenumber'] ?? $current ?? ($modules ? array_key_first($modules) : null);
-        if ($currentmodule !== null && isset($modules[$currentmodule])) {
-            $modules[$currentmodule]['current'] = true;
-        }
+        $modules = self::modules($course, $modulesections, $progress, $next['modulenumber'] ?? null);
+        $currentmodule = $next['modulenumber'] ??
+            (array_key_first(array_filter($modules, fn(array $module) => $module['current'])));
 
         $message = self::message($userid);
         $live = self::live_session($course, $context);
@@ -156,6 +126,82 @@ class program {
     }
 
     /**
+     * Whether a section is a module: a top-level section, not section 0, that holds at least one subsection.
+     *
+     * @param section_info $section
+     * @return bool
+     */
+    public static function is_module(section_info $section): bool {
+        if ($section->section == 0 || $section->is_delegated()) {
+            return false;
+        }
+        foreach ($section->get_sequence_cm_infos() as $cm) {
+            if ($cm->get_delegated_section_info() !== null) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * The course's top-level sections, sorted by what they hold.
+     *
+     * @param \course_modinfo $modinfo
+     * @return array [module sections keyed by section number, the first untracked section or null,
+     *     the number of modules, hidden ones included]
+     */
+    public static function module_sections($modinfo): array {
+        $modules = [];
+        $untracked = null;
+        foreach ($modinfo->get_section_info_all() as $section) {
+            if ($section->section == 0 || $section->is_delegated()) {
+                continue;
+            }
+            if (self::is_module($section)) {
+                $modules[$section->section] = $section;
+                continue;
+            }
+            $cms = $section->get_sequence_cm_infos();
+            if ($cms && !array_filter($cms, fn(cm_info $cm) => $cm->completion != COMPLETION_TRACKING_NONE)) {
+                $untracked ??= $section;
+            }
+        }
+        return [$modules, $untracked, count($modules)];
+    }
+
+    /**
+     * The module cards a person can see, by the course page's own rule (open, or locked with a reason shown),
+     * keyed by section number. The current module is the one holding the next step, or else the first in
+     * progress, or else the first.
+     *
+     * @param stdClass $course
+     * @param section_info[] $modulesections From module_sections().
+     * @param array|null $progress From learning::progress().
+     * @param int|null $nextmodule The section number of the module holding the next step.
+     * @return array
+     */
+    public static function modules(stdClass $course, array $modulesections, ?array $progress, ?int $nextmodule): array {
+        $format = course_get_format($course);
+        $modules = [];
+        $inprogress = null;
+        foreach ($modulesections as $num => $section) {
+            if ($format->is_section_visible($section)) {
+                $modules[$num] = self::module($course, $section, $progress['modules'][$num] ?? null);
+                if ($modules[$num]['status'] === 'inprogress' && $inprogress === null) {
+                    $inprogress = $num;
+                }
+            }
+        }
+        self::add_tags($modules, $modulesections);
+
+        $current = $nextmodule ?? $inprogress ?? ($modules ? array_key_first($modules) : null);
+        if ($current !== null && isset($modules[$current])) {
+            $modules[$current]['current'] = true;
+        }
+        return $modules;
+    }
+
+    /**
      * One module card.
      *
      * @param stdClass $course
@@ -192,6 +238,7 @@ class program {
         return [
             'number' => $section->section,
             'name' => $name,
+            'sectionurl' => $sectionurl,
             'art' => artwork::data_uri($section->section - 1),
             'status' => $status,
             'statuslabel' => get_string('status_' . $status, 'theme_educare'),
@@ -300,7 +347,7 @@ class program {
      * @param \context $context
      * @return array|null
      */
-    private static function live_session(stdClass $course, \context $context): ?array {
+    public static function live_session(stdClass $course, \context $context): ?array {
         global $CFG;
         require_once($CFG->dirroot . '/calendar/lib.php');
 
@@ -409,7 +456,7 @@ class program {
      * @param int $userid
      * @return array|null
      */
-    private static function message(int $userid): ?array {
+    public static function message(int $userid): ?array {
         global $CFG;
         $coordinator = learning::coordinator();
         if (!$coordinator || empty($CFG->messaging) || $coordinator->id == $userid ||

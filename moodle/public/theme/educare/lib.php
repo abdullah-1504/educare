@@ -52,6 +52,7 @@ function theme_educare_get_extra_scss($theme) {
         'post/_hero.scss',
         'post/_dashboard.scss',
         'post/_course.scss',
+        'post/_module.scss',
         'post/_activity.scss',
         'post/_login.scss',
         'post/_pages.scss',
@@ -73,4 +74,15 @@ function theme_educare_read_scss(array $files): string {
         $scss .= file_get_contents(__DIR__ . '/scss/' . $file) . "\n";
     }
     return $scss;
+}
+
+/**
+ * Sets up every page: keeps the side drawers above the footer (theme_educare/drawer_bounds).
+ *
+ * Moodle calls this when the theme is set up for a page.
+ *
+ * @param moodle_page $page
+ */
+function theme_educare_page_init(moodle_page $page) {
+    $page->requires->js_call_amd('theme_educare/drawer_bounds', 'init');
 }

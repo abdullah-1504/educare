@@ -112,29 +112,8 @@
             {{/guides.0}}
             <div class="edu-help__card" id="edu-message" tabindex="-1">
                 <h3 class="edu-help__title">{{#str}}messagecoordinator, theme_educare{{/str}}</h3>
-                {{#message}}
-                <p>{{#str}}messagecoordinatorintro, theme_educare, {{name}}{{/str}}</p>
-                <form class="edu-message" id="edu-message-form" action="{{url}}" method="get"
-                    data-touserid="{{touserid}}">
-                    <input type="hidden" name="id" value="{{touserid}}">
-                    <label class="form-label" for="edu-message-text">{{#str}}yourmessage, theme_educare{{/str}}</label>
-                    <textarea class="form-control" id="edu-message-text" name="text" rows="4"
-                        placeholder="{{#str}}messageplaceholder, theme_educare{{/str}}"></textarea>
-                    <button type="submit" class="btn btn-primary">{{#str}}sendmessage, theme_educare{{/str}}</button>
-                    <p class="edu-message__status" role="status" aria-live="polite"></p>
-                </form>
-                {{/message}}
-                {{^message}}
-                <p><a href="{{output.support_form_url}}">{{#str}}contactsitesupport, admin{{/str}}</a></p>
-                {{/message}}
+                {{> theme_educare/coordinator_form }}
             </div>
         </div>
     </section>
 </div>
-{{#message}}
-{{#js}}
-require(['theme_educare/coordinator_message'], function(message) {
-    message.init('#edu-message-form');
-});
-{{/js}}
-{{/message}}

@@ -1,0 +1,339 @@
+// =====================================================================================================
+// Module page: a module's own page in the Learning Hub modules format (format_educare). The six-step
+// tracker, a card per step around core's activity list, and a side panel.
+// =====================================================================================================
+
+// The steps and the side panel: side by side when the steps keep at least 36rem, otherwise the panel goes
+// below. The width is core's course width: Boost anchors the drawers to it.
+.edu-modpage {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: $edu-space-6;
+    margin-top: $edu-space-2;
+}
+
+.edu-modpage__main {
+    flex: 999 1 36rem;
+    min-width: 0;
+}
+
+.edu-modpage__chips {
+    margin-bottom: $edu-space-5;
+}
+
+.edu-modpage__heading {
+    margin: 0 0 $edu-space-4;
+    font-size: $edu-h3;
+}
+
+.edu-modpage__progress {
+    margin-bottom: $edu-space-5;
+}
+
+.edu-modpage__progresstext {
+    margin: $edu-space-2 0 0;
+    font-size: $edu-font-size-sm;
+    font-weight: $edu-weight-medium;
+    color: $edu-ink-soft;
+}
+
+// ---- "You are here" (small screens): the current step first, with its next activity. ----
+.edu-here {
+    @include edu-home-card;
+    margin-bottom: $edu-space-5;
+    padding: $edu-space-4;
+    border: 2px solid $edu-brand;
+}
+
+.edu-here__eyebrow {
+    margin: 0 0 $edu-space-1;
+    font-size: $edu-eyebrow-size;
+    font-weight: $edu-weight-bold;
+    letter-spacing: $edu-eyebrow-tracking;
+    text-transform: uppercase;
+    color: $edu-brand;
+}
+
+.edu-here__title {
+    margin: 0 0 $edu-space-4;
+    font-size: $edu-h4;
+
+    a {
+        color: $edu-ink;
+    }
+}
+
+// ---- The tracker: a row of six numbered steps, a vertical list on small screens. ----
+.edu-tracker {
+    display: grid;
+    gap: $edu-space-2;
+    margin: 0 0 $edu-space-6;
+    padding: 0;
+    list-style: none;
+    counter-reset: none;
+
+    @include media-breakpoint-up(md) {
+        grid-auto-columns: minmax(0, 1fr);
+        grid-auto-flow: column;
+        gap: 0;
+    }
+}
+
+.edu-tracker__step {
+    position: relative;
+
+    // The connector between steps (decorative): to the next step on wide screens.
+    @include media-breakpoint-up(md) {
+        &:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            top: 1.125rem;
+            inset-inline-start: calc(50% + 1.375rem);
+            inset-inline-end: calc(-50% + 1.375rem);
+            height: 2px;
+            background-color: $edu-line-strong;
+        }
+
+        &.edu-tracker__step--done:not(:last-child)::after {
+            background-color: $edu-success;
+        }
+    }
+}
+
+.edu-tracker__link {
+    display: flex;
+    align-items: center;
+    gap: $edu-space-3;
+    padding: $edu-space-2 $edu-space-3;
+    border: 1px solid $edu-line;
+    border-radius: $edu-radius;
+    background-color: $edu-surface;
+    color: $edu-ink;
+    text-decoration: none;
+
+    &:hover {
+        background-color: $edu-brand-wash;
+        color: $edu-ink;
+    }
+
+    .edu-pill {
+        margin-inline-start: auto;
+    }
+
+    @include media-breakpoint-up(md) {
+        flex-direction: column;
+        gap: $edu-space-1;
+        height: 100%;
+        padding: 0 $edu-space-1;
+        border: 0;
+        background-color: transparent;
+        text-align: center;
+
+        &:hover {
+            background-color: transparent;
+
+            .edu-tracker__name {
+                text-decoration: underline;
+            }
+        }
+
+        .edu-pill {
+            margin-inline-start: 0;
+        }
+    }
+}
+
+.edu-tracker__dot {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 2px solid $edu-line-control;
+    border-radius: 50%;
+    background-color: $edu-surface;
+    font-weight: $edu-weight-bold;
+    color: $edu-ink;
+
+    .edu-tracker__step--done & {
+        border-color: $edu-success;
+        background-color: $edu-success;
+        color: #fff;
+    }
+
+    .edu-tracker__step--current & {
+        border-color: $edu-brand;
+        background-color: $edu-brand;
+        color: #fff;
+        box-shadow: 0 0 0 4px $edu-brand-tint;
+    }
+}
+
+.edu-tracker__name {
+    font-size: $edu-font-size-sm;
+    font-weight: $edu-weight-medium;
+    line-height: 1.3;
+
+    .edu-tracker__step--current & {
+        font-weight: $edu-weight-bold;
+    }
+}
+
+// ---- Step cards: core's activity list on a white sheet. ----
+.edu-steps {
+    display: grid;
+    gap: $edu-space-4;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.edu-step {
+    @include edu-home-card;
+    padding: $edu-space-4 $edu-space-5;
+    scroll-margin-top: calc(#{$navbar-height} + #{$edu-space-4});
+
+    &.edu-step--current {
+        border: 2px solid $edu-brand;
+    }
+
+    // Core's activity rows sit flush in the card.
+    .section {
+        margin: 0;
+    }
+
+    .activity-item {
+        padding-inline: 0;
+    }
+}
+
+.edu-step__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $edu-space-2;
+    margin-bottom: $edu-space-2;
+}
+
+.edu-step__title {
+    margin: 0;
+    font-size: $edu-h4;
+}
+
+.edu-step__summary {
+    color: $edu-ink-soft;
+
+    > :last-child {
+        margin-bottom: $edu-space-2;
+    }
+}
+
+// ---- Back to home / next step. ----
+.edu-modpage__nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: $edu-space-3;
+    margin-top: $edu-space-6;
+}
+
+// ---- Side panel. ----
+.edu-modpage__aside {
+    display: grid;
+    flex: 1 1 16rem;
+    gap: $edu-space-4;
+    min-width: 0;
+}
+
+.edu-aside__card {
+    @include edu-home-card;
+    padding: $edu-space-4;
+}
+
+.edu-aside__title {
+    margin: 0 0 $edu-space-3;
+    font-size: $edu-h5;
+    font-weight: $edu-weight-bold;
+}
+
+.edu-aside__name {
+    margin: 0 0 $edu-space-1;
+    font-weight: $edu-weight-bold;
+}
+
+.edu-aside__when,
+.edu-aside__text {
+    margin: 0 0 $edu-space-2;
+    font-size: $edu-font-size-sm;
+    color: $edu-ink-muted;
+}
+
+.edu-aside__details {
+    font-size: $edu-font-size-sm;
+
+    > :last-child {
+        margin-bottom: $edu-space-2;
+    }
+}
+
+.edu-modnav__list {
+    display: grid;
+    gap: $edu-space-1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.edu-modnav__link {
+    display: flex;
+    align-items: center;
+    gap: $edu-space-2;
+    padding: $edu-space-2;
+    border-radius: $edu-radius-sm;
+    color: $edu-ink;
+    text-decoration: none;
+
+    &:hover {
+        background-color: $edu-brand-wash;
+        color: $edu-ink;
+    }
+
+    &[aria-current="page"] {
+        background-color: $edu-brand-tint;
+        color: $edu-brand-strong;
+
+        .edu-modnav__number {
+            background-color: $edu-brand;
+            color: #fff;
+        }
+    }
+
+    .edu-pill {
+        margin-inline-start: auto;
+    }
+}
+
+.edu-modnav__number {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: $edu-radius-sm;
+    background-color: $edu-paper-deep;
+    font-size: $edu-font-size-sm;
+    font-weight: $edu-weight-bold;
+}
+
+.edu-modnav__name {
+    min-width: 0;
+    font-size: $edu-font-size-sm;
+    font-weight: $edu-weight-medium;
+    line-height: 1.3;
+}

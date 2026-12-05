@@ -1,0 +1,49 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_educare/coordinator_form
+
+    A private message to the program coordinator, sent through core messaging
+    (theme_educare/coordinator_message). Without JavaScript, Send opens the conversation in Moodle's messaging
+    page. Without a coordinator the learner may write to, the site support link replaces the form.
+    Used by the Program home's Help section and the module page's "Stuck?" card.
+
+    Example context (json):
+    {
+        "message": {"touserid": 3, "name": "Program Coordinator", "url": "#"}
+    }
+}}
+{{#message}}
+<p>{{#str}}messagecoordinatorintro, theme_educare, {{name}}{{/str}}</p>
+<form class="edu-message" id="edu-message-form" action="{{url}}" method="get"
+    data-touserid="{{touserid}}">
+    <input type="hidden" name="id" value="{{touserid}}">
+    <label class="form-label" for="edu-message-text">{{#str}}yourmessage, theme_educare{{/str}}</label>
+    <textarea class="form-control" id="edu-message-text" name="text" rows="4"
+        placeholder="{{#str}}messageplaceholder, theme_educare{{/str}}"></textarea>
+    <button type="submit" class="btn btn-primary">{{#str}}sendmessage, theme_educare{{/str}}</button>
+    <p class="edu-message__status" role="status" aria-live="polite"></p>
+</form>
+{{#js}}
+require(['theme_educare/coordinator_message'], function(message) {
+    message.init('#edu-message-form');
+});
+{{/js}}
+{{/message}}
+{{^message}}
+<p><a href="{{output.support_form_url}}">{{#str}}contactsitesupport, admin{{/str}}</a></p>
+{{/message}}

@@ -570,6 +570,12 @@ $DB->update_record('course', (object) [
     'enablecompletion' => 1,
 ]);
 $course = get_course($course->id);
+// The Learning Hub modules format (course/format/educare): Custom sections, with the module page.
+if ($course->format !== 'educare') {
+    update_course((object) ['id' => $course->id, 'format' => 'educare']);
+    $course = get_course($course->id);
+    cli_writeln('  course format: educare');
+}
 course_create_sections_if_missing($course, range(0, 9));
 
 // The group whose members may watch recordings: the one the existing recording is restricted to.
@@ -672,11 +678,15 @@ foreach ($modules as $num => $module) {
                         '<span lang="fr-CA">« Apprendre ensemble, diriger ensemble. »</span> ' .
                         '<span lang="en">(Learn together, lead together.)</span></p>';
                 }
+                // The goals also show on the module page, as the page's description.
                 $items[] = ensure_cm($course, "{$prefix}-goals", 'page', $stepsection->section, [
                     'name' => ml('Goals and overview', 'Objectifs et aperçu'),
+                    'intro' => ml("<p>By the end of this module you will be able to:</p><ul>{$goalsen}</ul>",
+                        "<p>À la fin de ce module, vous pourrez :</p><ul>{$goalsfr}</ul>"),
+                    'introformat' => FORMAT_HTML,
                     'content' => $content,
                     'contentformat' => FORMAT_HTML,
-                ], ['completion' => COMPLETION_TRACKING_AUTOMATIC, 'completionview' => 1],
+                ], ['completion' => COMPLETION_TRACKING_AUTOMATIC, 'completionview' => 1, 'showdescription' => 1],
                     ['display' => RESOURCELIB_DISPLAY_OPEN, 'printintro' => 0, 'printlastmodified' => 0]);
                 break;
 
@@ -769,6 +779,9 @@ foreach ($modules as $num => $module) {
             case 'practice':
                 $items[] = ensure_cm($course, "{$prefix}-activity", 'page', $stepsection->section, [
                     'name' => ml('Practice activity', 'Activité pratique'),
+                    'intro' => ml("<p>About 30 minutes. {$module['practice'][0]}</p>",
+                        "<p>Environ 30 minutes. {$module['practice'][1]}</p>"),
+                    'introformat' => FORMAT_HTML,
                     'content' => ml(
                         "<p><strong>About 30 minutes.</strong> {$module['practice'][0]}</p><p>Use the worksheet in " .
                             'Resources if it helps. When you are done, mark this step as done.</p>',
@@ -777,7 +790,7 @@ foreach ($modules as $num => $module) {
                             'terminée.</p>'
                     ),
                     'contentformat' => FORMAT_HTML,
-                ], ['completion' => COMPLETION_TRACKING_MANUAL],
+                ], ['completion' => COMPLETION_TRACKING_MANUAL, 'showdescription' => 1],
                     ['display' => RESOURCELIB_DISPLAY_OPEN, 'printintro' => 0, 'printlastmodified' => 0]);
                 break;
 
@@ -796,11 +809,17 @@ foreach ($modules as $num => $module) {
                 $quiz = ['id' => $cm->instance, 'name' => ml('Check your learning', 'Vérifier vos apprentissages')];
                 if ($num === 1) {
                     // The one timed check: 10 minutes, with 15 for one learner (a user override, admins only).
-                    $quiz += ['timelimit' => 600];
+                    $quiz += ['timelimit' => 600, 'intro' => ml('<p>10 minutes, timed. Questions on this module.</p>',
+                        '<p>10 minutes, chronométré. Des questions sur ce module.</p>')];
                 } else {
-                    $quiz += ['timelimit' => 0, 'attempts' => 0, 'preferredbehaviour' => 'interactive'];
+                    $quiz += ['timelimit' => 0, 'attempts' => 0, 'preferredbehaviour' => 'interactive',
+                        'intro' => ml('<p>About 10 minutes. No time limit: take as long as you need.</p>',
+                            '<p>Environ 10 minutes. Aucune limite de temps : prenez le temps qu\'il vous faut.</p>')];
                 }
+                $quiz['introformat'] = FORMAT_HTML;
                 $DB->update_record('quiz', (object) $quiz);
+                // The description shows on the module page: how long the check takes.
+                $DB->set_field('course_modules', 'showdescription', 1, ['id' => $cm->id]);
                 \course_modinfo::purge_course_module_cache($course->id, $cm->id);
                 refresh_modinfo($course->id);
                 $items[] = find_cm($course->id, $idnumber);
@@ -848,7 +867,7 @@ foreach ($modules as $num => $module) {
                             'et les deux personnes qui administrent le programme pouvez le lire.</p>'
                     ),
                     'introformat' => FORMAT_HTML,
-                ], ['completion' => COMPLETION_TRACKING_AUTOMATIC], $extra);
+                ], ['completion' => COMPLETION_TRACKING_AUTOMATIC, 'showdescription' => 1], $extra);
                 break;
         }
 

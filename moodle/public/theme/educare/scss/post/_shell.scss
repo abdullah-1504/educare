@@ -220,12 +220,53 @@
     }
 }
 
+// ---- Anchored drawers (course and activity pages, wide screens): Boost fixes the course index and the block
+// drawer beside the content, from the top of .main-inner. ----
+@include media-breakpoint-up(lg) {
+    .pagelayout-standard,
+    body.limitedwidth {
+        // The content starts level with the drawers: no padding above the page header (the course header
+        // included). The ids match the specificity of Boost's single-section page padding.
+        #page.drawers #topofscroll {
+            padding-top: 0;
+        }
+
+        #page-header {
+            padding-top: 0;
+        }
+
+        // On a short page the content is at least as tall as an open drawer, so the footer starts below it.
+        #page.drawers.show-drawer-left,
+        #page.drawers.show-drawer-right {
+            #topofscroll {
+                min-height: calc(100vh - #{$drawer-anchored-vertical-offset} - #{$edu-space-7});
+            }
+        }
+
+        // theme_educare/drawer_bounds caps a drawer's height at the footer as the page scrolls; an animated
+        // max-height would trail behind it.
+        .drawer.drawer-left {
+            transition-property: width, right, visibility;
+        }
+
+        .drawer.drawer-right {
+            transition-property: clip-path, left, visibility;
+        }
+    }
+}
+
 // ---- Footer (templates/theme_boost/footer.mustache): a dark band, then Moodle's own footer details. ----
 #page-footer.edu-footer {
-    // Boost positions its footer as a popover; this one is part of the page.
-    position: static;
+    // Boost positions its footer as a popover; this one is part of the page. It is drawn above the anchored
+    // course index (as Boost's sticky footer is), which is fixed beside the content: at the end of the page the
+    // band covers the index's lower edge instead of the index covering the band's text.
+    position: relative;
+    z-index: map-get($zindex-levels, 3);
     margin-top: $edu-space-7;
     background-color: $edu-ink;
+    // Full width, also where the page leaves room for an open drawer.
+    box-shadow: 0 0 0 100vmax $edu-ink;
+    clip-path: inset(0 -100vmax);
     color: #fff;
     // White text and the light amber focus ring on the dark band (12.7:1 and 9.6:1).
     --edu-focus-color: #{$edu-accent-soft};

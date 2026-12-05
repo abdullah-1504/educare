@@ -360,26 +360,6 @@
     color: $edu-ink;
 }
 
-// The status is text in a pill; its colour only repeats what the text says.
-.edu-module__status {
-    padding: .1875rem .625rem;
-    border-radius: $edu-radius-pill;
-    background-color: $edu-paper-deep;
-    font-size: $edu-font-size-xs;
-    font-weight: $edu-weight-bold;
-    color: $edu-ink-soft;
-
-    .edu-module--complete & {
-        background-color: $edu-success-tint;
-        color: $edu-success;
-    }
-
-    .edu-module--inprogress & {
-        background-color: $edu-brand;
-        color: #fff;
-    }
-}
-
 .edu-module__name {
     margin: 0 0 $edu-space-2;
     font-size: 1.125rem;

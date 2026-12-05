@@ -22,6 +22,7 @@ use moodle_url;
 use stdClass;
 use theme_educare\local\artwork;
 use theme_educare\local\learning;
+use theme_educare\local\module_page;
 use theme_educare\local\program;
 use theme_educare\local\roles;
 
@@ -117,6 +118,11 @@ class core_renderer extends \theme_boost\output\core_renderer {
                 // The course format returns the name already formatted and escaped.
                 $label .= ' · ' . $section;
             }
+        } else if (str_starts_with($pagetype, 'course-view-section-') && $page->url->param('id')) {
+            // A section's own page: "Module 2 of 8" for a module, otherwise the course's category.
+            $section = get_fast_modinfo($course)->get_section_info_by_id((int) $page->url->param('id'));
+            $label = $section ? s(module_page::eyebrow($section)) : '';
+            $label = $label !== '' ? $label : learning::category_name($course);
         } else if ($course && $course->id != SITEID && $page->context->contextlevel == CONTEXT_COURSE) {
             $label = learning::category_name($course);
         } else if ($page->context->contextlevel == CONTEXT_USER || str_starts_with($pagetype, 'user-')) {

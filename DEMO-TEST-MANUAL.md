@@ -47,9 +47,16 @@ Do not describe the recording requirement as complete. Do not describe the stati
 
 ### 2:00–5:00 — The six steps and module structure
 
-- Open module 1. Walk through its six steps. Demo Learner 1 has completed all of them.
+- On Home, select **Continue** on module 2. The **module page** opens:
+  - "Module 2 of 8" above the name, its capability and level, and "1 of 6 steps done";
+  - the six-step tracker: Start here **Done**, Watch the session **You are here**, the others **Not started**. Each step links to its card;
+  - a card per step with its activities. The session page has **Mark as done**, the Resources show the file type and size, and Practice, Check and Reflect show what to do and how long it takes;
+  - **Back to home** and **Next step**;
+  - the side panel: every module with its status, the next live session, and **Stuck?**, the same private message to the coordinator as on Home.
+- Narrow the window to phone width and switch to **FR**. The current step ("Vous êtes ici") comes first, then the steps as a list, the step cards, the modules and help.
+- Open module 1 from the side panel. Demo Learner 1 has completed all six steps; the page offers **Next module**.
 - In module 1 Start here, point out the short French passage: it stays in French in both languages and is marked so screen readers read it in French.
-- Show module 2 in progress (Start here done), modules 3–6 with their opening dates, and the Public speaking segments, where only session 1 is open.
+- Show modules 3–6 with their opening dates (opening one shows Moodle's "not available yet" page), and the Public speaking segments, where only session 1 is open.
 - Show that items carry capability and tier tags (for example *capability: Planning*, *tier: Foundations* in module 2). Tag names are in English in both languages.
 - Open the wellness seminars. They are never tracked: they have no completion mark and do not count toward progress.
 - Module 7 is not visible to learners: it is unpublished. Show it later as the reviewer.

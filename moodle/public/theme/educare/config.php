@@ -19,7 +19,8 @@
  *
  * A child of Boost. It restyles Boost through design tokens and SCSS, and adds two page headers (dashboard
  * and course home), generated course artwork and a course-card progress bar through its own renderer and
- * templates. Layouts and every other template are Boost's, and no Moodle core file is modified.
+ * templates. Pages inside a program module use its module layout (layout/module.php); every other layout and
+ * template is Boost's, and no Moodle core file is modified.
  *
  * @package   theme_educare
  * @copyright 2026 EduCare
@@ -44,7 +45,21 @@ $THEME->scss = function($theme) {
 $THEME->prescsscallback = 'theme_educare_get_pre_scss';
 $THEME->extrascsscallback = 'theme_educare_get_extra_scss';
 
-$THEME->layouts = [];
+// Course and in-course pages inside a program module get the module layout (layout/module.php), which hands
+// every other page to Boost's drawers layout. Every other layout is Boost's.
+$THEME->layouts = [
+    'course' => [
+        'file' => 'module.php',
+        'regions' => ['side-pre'],
+        'defaultregion' => 'side-pre',
+        'options' => ['langmenu' => true],
+    ],
+    'incourse' => [
+        'file' => 'module.php',
+        'regions' => ['side-pre'],
+        'defaultregion' => 'side-pre',
+    ],
+];
 $THEME->enable_dock = false;
 $THEME->yuicssmodules = [];
 $THEME->rendererfactory = 'theme_overridden_renderer_factory';

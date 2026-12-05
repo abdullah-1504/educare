@@ -25,9 +25,9 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_educare';
-$plugin->version   = 2026120901;
+$plugin->version   = 2026120902;
 $plugin->requires  = 2026100500;
-$plugin->release   = '3.4.1';
+$plugin->release   = '3.5.0';
 $plugin->maturity  = MATURITY_STABLE;
 $plugin->dependencies = [
     'theme_boost' => 2026100500,

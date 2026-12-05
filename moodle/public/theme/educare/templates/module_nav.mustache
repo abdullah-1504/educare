@@ -17,7 +17,7 @@
 {{!
     @template theme_educare/module_nav
 
-    The module page's list of every module the person can see, with each module's status when it has one. Fed
+    The module layout's list of every module the person can see, with each module's status in words. Fed
     by the same module data as theme_educare/module_card; the page's own module is marked aria-current.
 
     Example context (json):
@@ -38,10 +38,12 @@
         <li>
             <a class="edu-modnav__link edu-modnav__link--{{status}}" href="{{sectionurl}}"{{#iscurrentpage}} aria-current="page"{{/iscurrentpage}}>
                 <span class="edu-modnav__number" aria-hidden="true">{{number}}</span>
-                <span class="edu-modnav__name">
-                    <span class="visually-hidden">{{#str}}modulenumber, theme_educare, {{number}}{{/str}}: </span>{{{name}}}
+                <span class="edu-modnav__text">
+                    <span class="edu-modnav__name">
+                        <span class="visually-hidden">{{#str}}modulenumber, theme_educare, {{number}}{{/str}}: </span>{{{name}}}
+                    </span>
+                    {{#statuslabel}}<span class="edu-modnav__state">{{.}}</span>{{/statuslabel}}
                 </span>
-                {{#statuslabel}}<span class="edu-pill edu-pill--{{status}}">{{.}}</span>{{/statuslabel}}
             </a>
         </li>
         {{/modules}}

@@ -69,8 +69,8 @@ class module_page {
     }
 
     /**
-     * Everything the module page shows, for the current user: the band's and rail's data ({@see module_shell}),
-     * plus each step's card and the footer links.
+     * The module page's content, for the current user: each step's card and the footer links. The band and the
+     * rail around it are the module layout's ({@see module_shell}).
      *
      * @param \core_courseformat\base $format
      * @param section_info $module
@@ -80,7 +80,6 @@ class module_page {
     public static function data(\core_courseformat\base $format, section_info $module, renderer_base $output): array {
         $course = $format->get_course();
         $state = module_shell::state($course, $module);
-        $shell = module_shell::data($course, $module, null, true);
 
         $steps = self::steps($format, $module, $output, $state);
         $current = module_shell::current_step($steps, $state);
@@ -93,7 +92,7 @@ class module_page {
         $next = $state['moduleprogress']['next'] ?? null;
         $nextstep = $next ? learning::place($next)['step'] : null;
 
-        return $shell + [
+        return [
             'steps' => $steps,
             'current' => $current !== null ? [
                 'number' => $steps[$current]['number'],

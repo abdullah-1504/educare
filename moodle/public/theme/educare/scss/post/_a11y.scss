@@ -135,7 +135,6 @@
     .edu-langtoggle,
     .edu-comingup__link,
     .edu-wellness__item,
-    .edu-tracker__link,
     .edu-modnav__link,
     .path-mod-quiz .que .answer > div,
     .btn {
@@ -174,7 +173,7 @@
     .edu-wellness__item,
     .edu-help__card,
     .edu-here,
-    .edu-tracker__dot,
+    .edu-steps-nav__link,
     .edu-step,
     .edu-aside__card,
     .edu-course-progress,
@@ -204,7 +203,7 @@
     }
 
     // The current step and the page's own module keep a mark beyond their text.
-    .edu-tracker__step--current .edu-tracker__dot,
+    .edu-steps-nav__link[aria-current="step"],
     .edu-step--current,
     .edu-modnav__link[aria-current="page"],
     .path-mod-quiz .que .answer > div:has(input:checked),

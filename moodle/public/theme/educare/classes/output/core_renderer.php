@@ -112,7 +112,9 @@ class core_renderer extends \theme_boost\output\core_renderer {
 
         if ($page->cm) {
             $cm = $page->cm;
-            $label = s(get_string('modulename', $cm->modname));
+            $place = learning::place($cm);
+            // Inside a program module: "Module 2 of 8 · Watch the session" (the module, then the step).
+            $label = s(module_page::eyebrow($place['module'])) ?: s(get_string('modulename', $cm->modname));
             $section = \core_courseformat\base::instance($course)->get_section_name($cm->sectionnum);
             if ($section !== '') {
                 // The course format returns the name already formatted and escaped.

@@ -17,17 +17,14 @@
 {{!
     @template theme_educare/module_page
 
-    The module page: a module's own page (course/section.php) in the Learning Hub modules course format,
-    outside editing mode. The page header (eyebrow "Module 2 of 8", h1, breadcrumbs) is the theme's page
-    header. Each step's activities are core's own course output (cmlist), rendered as HTML.
-
-    Below md the "You are here" card comes first and the tracker is a vertical list. The side panel sits beside
-    the steps when there is room for both, otherwise below them.
+    The module page's content: a module's own page (course/section.php) in the Learning Hub modules course
+    format, outside editing mode. The band (page header, chips, the six-step tracker) and the rail (every
+    module, progress, live session, "Stuck?") are the module layout's (theme_educare/module_layout). Each step's
+    activities are core's own course output (cmlist), rendered as HTML. Below md the "You are here" card comes
+    first.
 
     Example context (json):
     {
-        "haschips": true,
-        "chips": [{"text": "Planning"}, {"text": "Foundations"}],
         "steps": [
             {"id": 11, "number": 1, "name": "Start here", "heading": "1 · Start here", "anchor": "step-1",
                 "status": "done", "statuslabel": "Done", "iscurrent": false, "summary": "", "availability": "",
@@ -38,108 +35,55 @@
         ],
         "current": {"number": 2, "title": "Step 2: Watch the session", "anchor": "step-2",
             "activity": {"name": "Session recording", "url": "#", "modname": "Page"} },
-        "progress": {"stepstext": "1 of 6 steps done", "percent": 16},
-        "moduletotal": 8,
-        "modules": [],
-        "live": {"title": "Live session: Strategic planning", "when": "Wednesday, 9 December 2026, 6:00 PM",
-            "details": "<p>Interpretation</p>", "linktext": "View in calendar", "url": "#"},
-        "message": null,
         "nav": {"homeurl": "#", "nexturl": "#", "nextlabel": "Next step: Watch the session"},
         "sectionreturn": 2,
         "pagesectionid": 35
     }
 }}
 <div class="edu-modpage">
-    <div class="edu-modpage__main">
-        {{#haschips}}
-        <ul class="edu-module__chips edu-modpage__chips">
-            {{#chips}}<li>{{text}}</li>{{/chips}}
-        </ul>
-        {{/haschips}}
+    {{#current}}
+    <section class="edu-here d-md-none" aria-labelledby="edu-here-title">
+        <p class="edu-here__eyebrow">{{#str}}stepstatus_current, theme_educare{{/str}}</p>
+        <h2 class="edu-here__title" id="edu-here-title">
+            <a href="#{{anchor}}">{{{title}}}</a>
+        </h2>
+        {{#activity}}
+        <a class="btn btn-primary edu-cta" href="{{url}}">
+            <span class="edu-cta__text">
+                <span class="edu-cta__label">{{modname}}</span>
+                <span class="edu-cta__name">{{{name}}}</span>
+            </span>
+            <span class="edu-cta__arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        {{/activity}}
+    </section>
+    {{/current}}
 
-        {{#progress}}
-        <div class="edu-modpage__progress">
-            <div class="edu-progress" aria-hidden="true">{{#percent}}<span style="width: {{percent}}%;"></span>{{/percent}}</div>
-            <p class="edu-modpage__progresstext">{{stepstext}}</p>
-        </div>
-        {{/progress}}
+    <section class="edu-modpage__steps" aria-labelledby="edu-steps-title">
+        <h2 class="visually-hidden" id="edu-steps-title">{{#str}}modulesteps, theme_educare{{/str}}</h2>
+        <ol class="edu-steps">
+            {{#steps}}
+            <li class="edu-step edu-step--{{status}}" id="{{anchor}}" tabindex="-1">
+                <div class="edu-step__head">
+                    <h3 class="edu-step__title" id="{{anchor}}-title">{{{heading}}}</h3>
+                    {{#statuslabel}}<span class="edu-pill edu-pill--{{status}}">{{.}}</span>{{/statuslabel}}
+                </div>
+                {{#summary}}<div class="edu-step__summary">{{{.}}}</div>{{/summary}}
+                {{{availability}}}
+                {{{cmlist}}}
+            </li>
+            {{/steps}}
+        </ol>
+    </section>
 
-        {{#current}}
-        <section class="edu-here d-md-none" aria-labelledby="edu-here-title">
-            <p class="edu-here__eyebrow">{{#str}}stepstatus_current, theme_educare{{/str}}</p>
-            <h2 class="edu-here__title" id="edu-here-title">
-                <a href="#{{anchor}}">{{{title}}}</a>
-            </h2>
-            {{#activity}}
-            <a class="btn btn-primary edu-cta" href="{{url}}">
-                <span class="edu-cta__text">
-                    <span class="edu-cta__label">{{modname}}</span>
-                    <span class="edu-cta__name">{{{name}}}</span>
-                </span>
-                <span class="edu-cta__arrow" aria-hidden="true">&rarr;</span>
-            </a>
-            {{/activity}}
-        </section>
-        {{/current}}
-
-        <section class="edu-modpage__steps" aria-labelledby="edu-steps-title">
-            <h2 class="edu-modpage__heading" id="edu-steps-title">{{#str}}modulesteps, theme_educare{{/str}}</h2>
-            <ol class="edu-tracker">
-                {{#steps}}
-                <li class="edu-tracker__step edu-tracker__step--{{status}}">
-                    <a class="edu-tracker__link" href="#{{anchor}}"{{#iscurrent}} aria-current="step"{{/iscurrent}}>
-                        <span class="edu-tracker__dot" aria-hidden="true">{{number}}</span>
-                        <span class="edu-tracker__name">{{{name}}}</span>
-                        {{#statuslabel}}<span class="edu-pill edu-pill--{{status}}">{{.}}</span>{{/statuslabel}}
-                    </a>
-                </li>
-                {{/steps}}
-            </ol>
-
-            <ol class="edu-steps">
-                {{#steps}}
-                <li class="edu-step edu-step--{{status}}" id="{{anchor}}" tabindex="-1">
-                    <div class="edu-step__head">
-                        <h3 class="edu-step__title" id="{{anchor}}-title">{{{heading}}}</h3>
-                        {{#statuslabel}}<span class="edu-pill edu-pill--{{status}}">{{.}}</span>{{/statuslabel}}
-                    </div>
-                    {{#summary}}<div class="edu-step__summary">{{{.}}}</div>{{/summary}}
-                    {{{availability}}}
-                    {{{cmlist}}}
-                </li>
-                {{/steps}}
-            </ol>
-        </section>
-
-        <div class="edu-modpage__nav">
-            <a class="btn btn-outline-primary" href="{{nav.homeurl}}">{{#str}}backtohome, theme_educare{{/str}}</a>
-            {{#nav.nexturl}}
-            <a class="btn btn-primary edu-cta" href="{{nav.nexturl}}">
-                {{{nav.nextlabel}}}<span class="edu-cta__arrow" aria-hidden="true">&rarr;</span>
-            </a>
-            {{/nav.nexturl}}
-        </div>
+    <div class="edu-modpage__nav">
+        <a class="btn btn-outline-primary" href="{{nav.homeurl}}">{{#str}}backtohome, theme_educare{{/str}}</a>
+        {{#nav.nexturl}}
+        <a class="btn btn-primary edu-cta" href="{{nav.nexturl}}">
+            {{{nav.nextlabel}}}<span class="edu-cta__arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        {{/nav.nexturl}}
     </div>
-
-    <aside class="edu-modpage__aside">
-        {{> theme_educare/module_nav }}
-
-        {{#live}}
-        <section class="edu-aside__card edu-aside__live" aria-labelledby="edu-live-title">
-            <h2 class="edu-aside__title" id="edu-live-title">{{#str}}livesession, theme_educare{{/str}}</h2>
-            <p class="edu-aside__name">{{{title}}}</p>
-            <p class="edu-aside__when">{{{when}}}</p>
-            {{#details}}<div class="edu-aside__details">{{{.}}}</div>{{/details}}
-            <a class="edu-comingup__link" href="{{url}}">{{linktext}}<span class="visually-hidden">: {{{title}}}</span></a>
-        </section>
-        {{/live}}
-
-        <section class="edu-aside__card" id="edu-message" tabindex="-1" aria-labelledby="edu-stuck-title">
-            <h2 class="edu-aside__title" id="edu-stuck-title">{{#str}}stuck, theme_educare{{/str}}</h2>
-            {{#message}}<p class="edu-aside__text">{{#str}}stucktext, theme_educare{{/str}}</p>{{/message}}
-            {{> theme_educare/coordinator_form }}
-        </section>
-    </aside>
 </div>
 {{#js}}
 require(['core_courseformat/local/content'], function(component) {

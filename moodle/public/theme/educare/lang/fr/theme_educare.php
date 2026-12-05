@@ -177,13 +177,16 @@ $string['yourmodules'] = 'Vos modules';
 $string['yourpace'] = 'Votre rythme';
 
 // Module page: a module's own page in the Learning Hub modules course format.
+$string['aboutmodule'] = 'À propos de ce module';
 $string['allmodules'] = 'Les {$a} modules';
 $string['backtohome'] = 'Retour à l\'accueil';
 $string['moduleof'] = 'Module {$a->number} sur {$a->total}';
 $string['modulesteps'] = 'Les étapes du module';
+$string['modulestepsnav'] = 'Étapes du module';
 $string['nextmodulebutton'] = 'Module suivant : {$a}';
 $string['nextstepbutton'] = 'Étape suivante : {$a}';
 $string['stepheading'] = '{$a->number} · {$a->name}';
+$string['stepnumber'] = 'Étape {$a} :';
 $string['stepstatus_current'] = 'Vous êtes ici';
 $string['stepstatus_done'] = 'Terminée';
 $string['stepstatus_locked'] = 'Pas encore ouverte';

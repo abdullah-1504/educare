@@ -1,5 +1,5 @@
 // =====================================================================================================
-// Activity pages: lessons, media, quizzes, forums, certificates.
+// Activity pages: lessons, media, forums, certificates (quizzes: _quiz.scss).
 // =====================================================================================================
 
 // Activity title in the page header.
@@ -235,45 +235,6 @@
     @supports (backdrop-filter: blur(1px)) {
         background-color: rgba(255, 255, 255, .85);
         backdrop-filter: saturate(1.4) blur(12px);
-    }
-}
-
-// ---- Quiz. ----
-.path-mod-quiz {
-    .quizinfo,
-    .box.quizinfo {
-        padding: $edu-space-4 $edu-space-5;
-        border: 1px solid $edu-line;
-        border-radius: $edu-radius-lg;
-        background-color: $edu-surface;
-        text-align: start;
-    }
-
-    .quizattempt {
-        margin-top: $edu-space-5;
-    }
-
-    .que {
-        .info {
-            border-color: $edu-line;
-            border-radius: $edu-radius-lg;
-            background-color: $edu-paper;
-        }
-
-        .content .formulation,
-        .formulation {
-            border-radius: $edu-radius-lg;
-            color: $edu-ink;
-        }
-
-        .qno {
-            font-family: $edu-font-display;
-            font-size: 1.375rem;
-        }
-    }
-
-    #mod_quiz_navblock .qnbutton {
-        border-radius: $edu-radius;
     }
 }
 

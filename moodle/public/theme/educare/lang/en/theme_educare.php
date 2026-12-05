@@ -190,3 +190,17 @@ $string['stepstatus_locked'] = 'Not open yet';
 $string['stepstatus_notstarted'] = 'Not started';
 $string['stuck'] = 'Stuck?';
 $string['stucktext'] = 'Ask a question in private. Nobody else in your cohort sees it.';
+
+// Quiz pages ("Check your learning").
+$string['nextquestion'] = 'Next question';
+$string['previousquestion'] = 'Previous question';
+$string['quizanswered'] = '{$a->done} of {$a->total} answered';
+$string['quizautosave'] = 'Your answers save automatically';
+$string['quiznotimelimit'] = 'No time limit';
+$string['quiznotimelimittext'] = 'Take breaks whenever you need. Your answers are saved.';
+$string['quizquestions'] = '{$a} questions';
+$string['quiztime'] = 'Your time';
+$string['quiztimetext'] = 'The timer shows the time you have left. Your answers are saved as you go.';
+$string['quiztimetotal'] = 'Your total: {$a}';
+$string['saveandleave'] = 'Save and leave';
+$string['saveleaveerror'] = 'Your answers could not be saved. Check your connection, then try again.';

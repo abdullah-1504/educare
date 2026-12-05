@@ -137,6 +137,7 @@
     .edu-wellness__item,
     .edu-tracker__link,
     .edu-modnav__link,
+    .path-mod-quiz .que .answer > div,
     .btn {
         min-height: 2.75rem;
     }
@@ -188,7 +189,11 @@
     .educare-welcome__tags span,
     .course-linear-navigation-link,
     .primary-navigation .mds-nav-pill,
-    .edu-langtoggle {
+    .edu-langtoggle,
+    .path-mod-quiz .que,
+    .path-mod-quiz .que .answer > div,
+    .path-mod-quiz #mod_quiz_navblock .qnbutton,
+    .edu-quiz-time {
         border: 1px solid CanvasText;
     }
 
@@ -201,7 +206,9 @@
     // The current step and the page's own module keep a mark beyond their text.
     .edu-tracker__step--current .edu-tracker__dot,
     .edu-step--current,
-    .edu-modnav__link[aria-current="page"] {
+    .edu-modnav__link[aria-current="page"],
+    .path-mod-quiz .que .answer > div:has(input:checked),
+    .path-mod-quiz #mod_quiz_navblock .qnbutton.thispage {
         outline: 3px solid Highlight;
         outline-offset: 2px;
     }

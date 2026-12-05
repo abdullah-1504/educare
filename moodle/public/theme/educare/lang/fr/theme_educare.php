@@ -190,3 +190,17 @@ $string['stepstatus_locked'] = 'Pas encore ouverte';
 $string['stepstatus_notstarted'] = 'Pas commencée';
 $string['stuck'] = 'Besoin d\'aide?';
 $string['stucktext'] = 'Posez une question en privé. Personne d\'autre de votre cohorte ne la voit.';
+
+// Pages des tests (« Vérifier vos apprentissages »).
+$string['nextquestion'] = 'Question suivante';
+$string['previousquestion'] = 'Question précédente';
+$string['quizanswered'] = '{$a->done} sur {$a->total} répondues';
+$string['quizautosave'] = 'Vos réponses sont enregistrées automatiquement';
+$string['quiznotimelimit'] = 'Aucune limite de temps';
+$string['quiznotimelimittext'] = 'Prenez des pauses quand vous en avez besoin. Vos réponses sont enregistrées.';
+$string['quizquestions'] = '{$a} questions';
+$string['quiztime'] = 'Votre temps';
+$string['quiztimetext'] = 'La minuterie indique le temps qu\'il vous reste. Vos réponses sont enregistrées au fur et à mesure.';
+$string['quiztimetotal'] = 'Votre total : {$a}';
+$string['saveandleave'] = 'Enregistrer et quitter';
+$string['saveleaveerror'] = 'Vos réponses n\'ont pas pu être enregistrées. Vérifiez votre connexion, puis réessayez.';

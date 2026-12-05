@@ -1,0 +1,41 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_educare/quiz_time
+
+    Below the question buttons during an attempt: how many questions are answered, and the person's own time.
+    A person with extra time sees only their own total; no reason is ever shown.
+
+    Example context (json):
+    {
+        "answered": "1 of 5 answered",
+        "timed": true,
+        "total": "Your total: 15 mins"
+    }
+}}
+<p class="edu-quiz-answered">{{answered}}</p>
+<section class="edu-quiz-time" aria-labelledby="edu-quiz-time-title">
+    <h4 class="edu-quiz-time__title" id="edu-quiz-time-title">{{#str}}quiztime, theme_educare{{/str}}</h4>
+    {{#timed}}
+    <p class="edu-quiz-time__value">{{total}}</p>
+    <p class="edu-quiz-time__text">{{#str}}quiztimetext, theme_educare{{/str}}</p>
+    {{/timed}}
+    {{^timed}}
+    <p class="edu-quiz-time__value">{{#str}}quiznotimelimit, theme_educare{{/str}}</p>
+    <p class="edu-quiz-time__text">{{#str}}quiznotimelimittext, theme_educare{{/str}}</p>
+    {{/timed}}
+</section>

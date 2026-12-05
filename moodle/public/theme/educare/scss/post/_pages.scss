@@ -1,7 +1,7 @@
 // =====================================================================================================
 // Every other page, in the language of the dashboard and course headers: an editorial page header,
 // white sheets for content, and treatments for account, administration, calendar, catalogue,
-// messaging, quiz, forum and certificate pages.
+// messaging, forum and certificate pages (quiz pages: _quiz.scss).
 // =====================================================================================================
 
 // A white sheet on the paper page, the surface used by the course syllabus and the lesson text.
@@ -591,48 +591,6 @@ body[id^="page-admin-category"] {
 .course_category_tree .category > .info > .categoryname {
     font-family: $edu-font-display;
     font-weight: 540;
-}
-
-// ---- Quiz: the facts as a quiet panel; attempts as cards. ----
-.path-mod-quiz {
-    .quizinfo,
-    .box.quizinfo {
-        display: flex;
-        flex-wrap: wrap;
-        gap: $edu-space-2 $edu-space-6;
-        padding: $edu-space-4 $edu-space-5;
-        border-left: 4px solid $edu-accent;
-
-        p {
-            margin: 0;
-            color: $edu-ink-soft;
-            font-weight: $edu-weight-medium;
-        }
-    }
-
-    #region-main .card {
-        border-color: $edu-line;
-        border-radius: $edu-radius-lg;
-        overflow: hidden;
-
-        .card-header {
-            background-color: $edu-paper;
-        }
-
-        .card-header,
-        .card-title {
-            font-family: $edu-font-display;
-            font-weight: 560;
-        }
-    }
-
-    .quizattempt {
-        display: flex;
-        flex-wrap: wrap;
-        gap: $edu-space-3;
-        justify-content: center;
-        margin-top: $edu-space-6;
-    }
 }
 
 // ---- Forum: the discussion list and empty state. ----

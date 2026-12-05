@@ -44,18 +44,34 @@
     }
 }
 
-// On narrow screens the name stays, shortened to its first line.
+// On a phone only the logo shows, so the language switch, notifications and user menu stay on screen. The
+// name stays for screen readers, as the logo's alt text is empty.
 @include media-breakpoint-down(sm) {
     .navbar .edu-brand {
-        gap: $edu-space-2;
+        margin-right: $edu-space-1 !important; // Overrides the template's me-4 utility.
 
-        .edu-brand__sub {
+        .edu-brand__text {
+            @include visually-hidden();
+        }
+    }
+
+    .navbar.fixed-top > .container-fluid {
+        padding-right: $edu-space-2;
+        padding-left: $edu-space-2;
+    }
+
+    // The language link keeps its code (FR / EN); the globe is decorative.
+    #usernavigation .edu-langtoggle {
+        padding: 0 $edu-space-2;
+
+        .icon {
             display: none;
         }
+    }
 
-        .edu-brand__name {
-            font-size: $edu-font-size-sm;
-        }
+    #user-menu-toggle {
+        padding-right: $edu-space-1;
+        padding-left: $edu-space-1;
     }
 }
 

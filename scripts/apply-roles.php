@@ -17,13 +17,22 @@
 //   Accessibility specialist  Independent review and testing: every item, including restricted media,
 //                             quiz previews and the accessibility toolkit. No learner records.
 //
-// Privacy limits are set as "prohibit", which no course or activity override can undo.
-// Only role definitions change (system context); no user, enrolment or course data is touched.
+// It follows the prototype's roles table row by row; scripts/check-roles.php checks the result. Two rows have
+// no core capability and are the theme's program capabilities (theme_educare\local\access): cohort-level
+// reports (administrators, facilitators and coaches) and uploading recordings (administrators and the content
+// developer).
+//
+// Part 1 sets the role definitions (system context). Privacy limits are set as "prohibit", which no course or
+// activity override can undo. Part 2 guards the program items those two rows are about, so it runs after
+// scripts/build-program.php. No user, enrolment or learner data is touched.
 
 define('CLI_SCRIPT', true);
 require('/var/www/html/config.php');
 require_once($CFG->libdir . '/clilib.php');
 require_once($CFG->libdir . '/accesslib.php');
+require_once($CFG->dirroot . '/course/lib.php');
+
+use theme_educare\local\access;
 
 $system = context_system::instance();
 
@@ -43,6 +52,14 @@ $accommodations = ['mod/quiz:viewoverrides', 'mod/quiz:manageoverrides', 'mod/le
     'mod/assign:grantextension'];
 // Who is enrolled, and their profiles.
 $people = ['moodle/course:viewparticipants', 'moodle/user:viewdetails'];
+// Managing users and groups: administrators only.
+$usermanagement = ['moodle/course:managegroups', 'moodle/course:enrolreview', 'moodle/course:enrolconfig',
+    'enrol/manual:enrol', 'enrol/manual:unenrol', 'moodle/role:assign', 'moodle/role:override',
+    'moodle/role:safeoverride', 'moodle/cohort:assign', 'moodle/user:create', 'moodle/user:update'];
+// Recording audio, video or the screen in the editor: a way of adding recordings.
+$recordingcapture = ['tiny/recordrtc:recordvideo', 'tiny/recordrtc:recordscreen', 'tiny/recordrtc:recordaudio'];
+// Every limit that applies to all roles except the administrator.
+$nonadmin = array_merge($accommodations, $usermanagement);
 
 // Adding and arranging content.
 $authoring = [
@@ -72,57 +89,89 @@ $teaching = ['mod/forum:startdiscussion', 'mod/forum:replypost', 'mod/forum:addn
     'moodle/calendar:manageentries', 'moodle/calendar:managegroupentries', 'moodle/course:viewparticipants',
     'moodle/site:accessallgroups'];
 
+/**
+ * Text in both languages, shown one at a time by filter_multilang2 (as in scripts/build-program.php).
+ *
+ * @param string $en
+ * @param string $fr
+ * @return string
+ */
+function ml(string $en, string $fr): string {
+    return "{mlang en}{$en}{mlang}{mlang fr}{$fr}{mlang}";
+}
+
+// The two program capabilities, by row of the roles table.
+$cohortreports = [access::VIEWCOHORTREPORT];
+$recordings = [access::MANAGERECORDINGS];
+// "Use AI explain and summarise": every role. Nothing happens until an AI provider is enabled, which is off by
+// default.
+$ai = ['aiplacement/courseassist:explain_text', 'aiplacement/courseassist:summarise_text'];
+
 $roles = [
     'educare_demo_learner' => [
-        'description' => 'Takes the modules in English or French. Sees only their own activity, progress and grades. / ' .
-            'Suit les modules en anglais ou en français. Ne voit que sa propre activité.',
-        'allow' => [],
+        'description' => ml('Takes the modules in English or French. Sees only their own activity, progress and grades.',
+            'Suit les modules en anglais ou en français. Ne voit que sa propre activité, sa progression et ses notes.'),
+        'allow' => $ai,
         // Learners keep their own grades overview and their own activity report.
         'prohibit' => array_merge(array_diff($learnerrecords, ['gradereport/overview:view',
-            'report/outline:viewuserreport', 'moodle/user:viewuseractivitiesreport']), $accommodations, $people),
+            'report/outline:viewuserreport', 'moodle/user:viewuseractivitiesreport']), $nonadmin, $people,
+            $cohortreports, $recordings),
     ],
     'educare_demo_facilitator' => [
-        'description' => 'Teaches and contributes content: announcements, discussions, session scheduling and ' .
-            'basic resources. No individual learner activity, grades or accommodation details. / ' .
-            'Enseigne et ajoute du contenu. Aucun accès à l’activité individuelle ni aux mesures d’adaptation.',
-        'allow' => array_merge($authoring, $basiccontent, $teaching),
-        'prohibit' => array_merge($learnerrecords, $accommodations, ['moodle/user:viewdetails']),
+        'description' => ml('Teaches and contributes content: announcements, discussions, session scheduling and ' .
+            'basic resources. Sees cohort reports (group totals, no names). No individual learner activity, grades ' .
+            'or accommodation details; recordings are uploaded by the content team.',
+            'Enseigne et ajoute du contenu : annonces, discussions, planification des séances et ressources. Voit ' .
+            'les rapports de cohorte (totaux de groupe, sans noms). Aucun accès à l’activité individuelle ni aux ' .
+            'mesures d’adaptation; les enregistrements sont téléversés par l’équipe de contenu.'),
+        'allow' => array_merge($authoring, $basiccontent, $teaching, $cohortreports, $ai),
+        'prohibit' => array_merge($learnerrecords, $nonadmin, ['moodle/user:viewdetails'], $recordings,
+            $recordingcapture),
     ],
     'educare_demo_contentdeveloper' => [
-        'description' => 'Curriculum Developer: builds and imports content, quizzes, question banks, SCORM and H5P. ' .
-            'No learner records. / Concepteur·rice : crée et importe le contenu. Aucun dossier d’apprenant.',
-        'allow' => array_merge($authoring, $basiccontent, $curriculum),
-        'prohibit' => array_merge($learnerrecords, $accommodations, $people),
+        'description' => ml('Curriculum Developer: builds and imports content, quizzes, question banks, SCORM and ' .
+            'H5P, and uploads the session recordings and captions. No learner records.',
+            'Conception pédagogique : crée et importe le contenu, les tests, les banques de questions, SCORM et H5P, ' .
+            'et téléverse les enregistrements et les sous-titres. Aucun dossier d’apprenant.'),
+        'allow' => array_merge($authoring, $basiccontent, $curriculum, $recordings, $ai),
+        'prohibit' => array_merge($learnerrecords, $nonadmin, $people, $cohortreports),
     ],
     'educare_demo_coach' => [
-        'description' => 'Views module content only. No learner records. / ' .
-            'Consulte uniquement le contenu des modules. Aucun dossier d’apprenant.',
-        'allow' => [],
-        'prohibit' => array_merge($learnerrecords, $accommodations, $people),
+        'description' => ml('Views the module content and session recordings, and cohort reports (group totals, no ' .
+            'names). No learner records.',
+            'Consulte le contenu des modules, les enregistrements des séances et les rapports de cohorte (totaux de ' .
+            'groupe, sans noms). Aucun dossier d’apprenant.'),
+        // Recordings are restricted to the cohort's group: coaches see past that restriction, as facilitators do.
+        'allow' => array_merge(['moodle/site:accessallgroups'], $cohortreports, $ai),
+        'prohibit' => array_merge($learnerrecords, $nonadmin, $people, $recordings),
     ],
     'educare_demo_reviewer' => [
-        'description' => 'Advisory Council: learning resources plus a preview of unpublished modules. No recordings, ' .
-            'no learner records. / Conseil consultatif : ressources et aperçu des modules non publiés. ' .
-            'Aucun enregistrement, aucun dossier d’apprenant.',
-        'allow' => ['moodle/course:viewhiddenactivities', 'moodle/course:viewhiddensections'],
+        'description' => ml('Advisory Council: learning resources plus a preview of unpublished modules. No ' .
+            'recordings, no learner records.',
+            'Conseil consultatif : ressources d’apprentissage et aperçu des modules non publiés. Aucun ' .
+            'enregistrement, aucun dossier d’apprenant.'),
+        'allow' => array_merge(['moodle/course:viewhiddenactivities', 'moodle/course:viewhiddensections'], $ai),
         // Recordings are restricted by group; reviewers may never bypass that restriction.
-        'prohibit' => array_merge($learnerrecords, $accommodations, $people,
+        'prohibit' => array_merge($learnerrecords, $nonadmin, $people, $cohortreports, $recordings,
             ['moodle/course:ignoreavailabilityrestrictions', 'moodle/site:accessallgroups']),
     ],
     'educare_demo_accessibility' => [
-        'description' => 'Independent accessibility review and testing: every item including restricted media, ' .
-            'quiz previews and the accessibility toolkit. No learner records. / Évaluation indépendante de ' .
-            'l’accessibilité. Aucun dossier d’apprenant.',
-        'allow' => ['moodle/course:viewhiddenactivities', 'moodle/course:viewhiddensections',
+        'description' => ml('Independent accessibility review and testing: every item including restricted media, ' .
+            'quiz previews and the accessibility toolkit. No learner records.',
+            'Évaluation et essais indépendants de l’accessibilité : tous les éléments, y compris les médias ' .
+            'restreints, l’aperçu des tests et la boîte à outils d’accessibilité. Aucun dossier d’apprenant.'),
+        'allow' => array_merge(['moodle/course:viewhiddenactivities', 'moodle/course:viewhiddensections',
             'moodle/course:ignoreavailabilityrestrictions', 'mod/quiz:preview', 'tool/brickfield:viewcoursetools',
-            'block/accessreview:view'],
-        'prohibit' => array_merge($learnerrecords, $accommodations, $people),
+            'block/accessreview:view'], $ai),
+        'prohibit' => array_merge($learnerrecords, $nonadmin, $people, $cohortreports, $recordings),
     ],
     'educare_demo_administrator' => [
-        'description' => 'Project Coordinator and Project Manager. With the learner, the only role that sees ' .
-            'individual learner activity. Manages courses, accounts, accommodations and reports. / ' .
-            'Coordination et gestion de projet. Seul rôle, avec l’apprenant·e, à voir l’activité individuelle.',
-        'allow' => [],
+        'description' => ml('Project Coordinator and Project Manager. With the learner, the only role that sees ' .
+            'individual learner activity. Manages courses, accounts, groups, accommodations, recordings and reports.',
+            'Coordination et gestion de projet. Seul rôle, avec l’apprenant·e, à voir l’activité individuelle. ' .
+            'Gère les cours, les comptes, les groupes, les mesures d’adaptation, les enregistrements et les rapports.'),
+        // The manager archetype already holds these; listed so the table reads in one place.
+        'allow' => array_merge($cohortreports, $recordings, $ai),
         'prohibit' => [],
     ],
 ];
@@ -158,3 +207,34 @@ if ($missing) {
 $system->mark_dirty();
 accesslib_clear_all_caches(true);
 cli_writeln('EduCare role permissions applied.');
+
+// ---- Part 2: program items with their own access. ----
+// Each is guarded by a program capability, so only the roles that hold it get past: see access::gate().
+$course = $DB->get_record('course', ['shortname' => 'EDUCARE-DEMO']);
+$modinfo = $course ? get_fast_modinfo($course) : null;
+$report = null;
+foreach ($modinfo ? $modinfo->get_cms() : [] as $cm) {
+    if ($cm->idnumber === access::COHORTREPORT) {
+        $report = $cm;
+    }
+}
+if (!$report) {
+    cli_writeln('The program course is not built yet: run scripts/build-program.php, then this script again.');
+    exit(0);
+}
+
+// The cohort report: only roles with cohort-level reports open it (its CSV download included). It is then
+// published, so that roles which do not see unpublished items, such as coaches, can open it too.
+access::gate(context_module::instance($report->id), 'mod/page:view', access::VIEWCOHORTREPORT);
+if (!$report->visible) {
+    set_coursemodule_visible($report->id, 1);
+}
+
+// The session recordings: only roles that upload recordings may edit, replace or delete them.
+$recordings = access::recordings($modinfo);
+foreach ($recordings as $cm) {
+    access::gate(context_module::instance($cm->id), 'moodle/course:manageactivities', access::MANAGERECORDINGS);
+}
+
+accesslib_clear_all_caches(true);
+cli_writeln(sprintf('Program items guarded: the cohort report and %d session recordings.', count($recordings)));

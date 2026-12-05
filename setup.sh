@@ -80,11 +80,11 @@ echo "Installing the EduCare theme and plugins..."
 # Through sh -c so that Git Bash on Windows does not rewrite the container path.
 mdc exec -T webserver sh -c 'php /var/www/html/admin/cli/upgrade.php --non-interactive >/dev/null' </dev/null
 
-echo "Setting role permissions from the client's account table..."
-mdc exec -T webserver php < scripts/apply-roles.php
-
 echo "Building the bilingual program course..."
 mdc exec -T webserver php < scripts/build-program.php
+
+echo "Setting role permissions from the client's account table (after the course: some items have their own access)..."
+mdc exec -T webserver php < scripts/apply-roles.php
 
 echo "Applying the Learning Hub look and site settings..."
 mdc exec -T webserver php < scripts/apply-theme.php

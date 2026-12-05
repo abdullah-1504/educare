@@ -1,6 +1,7 @@
 <?php
 // Runs inside the webserver container after the demo database is loaded (setup.sh pipes it to php), once
-// admin/cli/upgrade.php has installed filter_multilang2 and scripts/apply-roles.php has set the roles.
+// admin/cli/upgrade.php has installed filter_multilang2 and the Learning Hub plugins. scripts/apply-roles.php
+// runs after it: it sets who may open or edit some of the items built here.
 //
 // Builds the Black Opportunity Fund Learning Hub program in the demo course (EDUCARE-DEMO): one bilingual
 // course of eight modules, each with the same six steps (Start here, Watch the session, Resources, Practice,
@@ -626,13 +627,33 @@ $guide = ensure_cm($course, 'program-guide', 'page', 0, [
     ),
     'contentformat' => FORMAT_HTML,
 ], [], ['display' => RESOURCELIB_DISPLAY_OPEN, 'printintro' => 0, 'printlastmodified' => 0]);
+// The cohort snapshot: the existing synthetic example and its CSV, until the live report (Report Builder) replaces
+// it. Who may open it is set by scripts/apply-roles.php: administrators, facilitators and coaches.
+if ($snapshot = find_cm($course->id, 'program-cohort-snapshot')) {
+    $row = fn(string $item, string $done) => "<tr><th scope=\"row\">{$item}</th><td>{$done}</td><td>5</td></tr>";
+    $DB->set_field('page', 'content', ml(
+        '<p>Group totals only: no learner names or individual records. This is an example with synthetic figures; ' .
+            'the live report, by module and tag, will replace it. Wellness seminars are never tracked.</p>' .
+            '<table class="table"><caption>Five synthetic learner accounts</caption><thead><tr>' .
+            '<th scope="col">Learning item</th><th scope="col">Completed</th><th scope="col">Cohort</th></tr></thead>' .
+            '<tbody>' . $row('Lesson 1', '4') . $row('Session video', '2') . $row('Wellness seminar', 'Not tracked') .
+            '</tbody></table><p><a href="@@PLUGINFILE@@/cohort-progress.csv">Download the totals (CSV)</a></p>',
+        '<p>Totaux de groupe seulement : aucun nom ni dossier individuel. Il s\'agit d\'un exemple aux données ' .
+            'fictives; le rapport en direct, par module et par étiquette, le remplacera. Les séminaires bien-être ne ' .
+            'sont jamais suivis.</p>' .
+            '<table class="table"><caption>Cinq comptes fictifs d\'apprenants</caption><thead><tr>' .
+            '<th scope="col">Élément d\'apprentissage</th><th scope="col">Terminés</th><th scope="col">Cohorte</th>' .
+            '</tr></thead><tbody>' . $row('Leçon 1', '4') . $row('Vidéo de séance', '2') .
+            $row('Séminaire bien-être', 'Non suivi') . '</tbody></table>' .
+            '<p><a href="@@PLUGINFILE@@/cohort-progress.csv">Télécharger les totaux (CSV)</a></p>'
+    ), ['id' => $snapshot->instance]);
+}
 $home = [];
 foreach (['program-announcements', 'program-guide', 'program-certificate', 'program-cohort-snapshot'] as $idnumber) {
     if ($cm = find_cm($course->id, $idnumber)) {
         $home[] = $cm;
     }
 }
-$DB->set_field('course_modules', 'visible', 0, ['course' => $course->id, 'idnumber' => 'program-cohort-snapshot']);
 place_cms($course, get_fast_modinfo($course)->get_section_info(0), $home);
 
 // ---- Sections 1–8: the modules. ----

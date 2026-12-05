@@ -50,9 +50,10 @@ class access {
     /**
      * Lets only the roles that hold a program capability use one capability of an item.
      *
-     * A role that holds the program capability (in its definition) keeps its usual permission; every other role,
-     * including the authenticated-user and guest roles, is prevented in the item's context. Denying every other
-     * role matters: Moodle grants a capability when any of the person's roles allows it. Safe to run again.
+     * In the item's context, a role that holds the program capability (in its definition) is allowed, and every
+     * other role, including the authenticated-user and guest roles, is prevented. Both matter: Moodle grants a
+     * capability when any of the person's roles allows it, and a role may otherwise get the item's capability only
+     * through the authenticated-user role. A prohibition in a role's definition still wins. Safe to run again.
      *
      * @param context_module $context The item.
      * @param string $capability The item's capability to guard, for example 'mod/page:view'.
@@ -62,7 +63,7 @@ class access {
         $holders = get_roles_with_capability($programcapability, CAP_ALLOW, context_system::instance());
         foreach (get_all_roles() as $role) {
             role_change_permission($role->id, $context, $capability,
-                isset($holders[$role->id]) ? CAP_INHERIT : CAP_PREVENT);
+                isset($holders[$role->id]) ? CAP_ALLOW : CAP_PREVENT);
         }
     }
 

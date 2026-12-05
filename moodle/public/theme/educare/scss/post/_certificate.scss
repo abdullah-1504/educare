@@ -1,0 +1,212 @@
+// =====================================================================================================
+// The certificate's web page version (certificate.php, templates/certificate_web.mustache): a framed
+// certificate in reading order, then Print and Download. In print, only the certificate.
+// =====================================================================================================
+
+.edu-certificate {
+    max-width: 52rem;
+    margin: 0 auto $edu-space-6;
+    padding: $edu-space-8 $edu-space-6;
+    border: 1px solid $edu-line;
+    border-top: 6px solid $edu-brand;
+    border-radius: $edu-radius-xl;
+    background-color: $edu-surface;
+    box-shadow: $edu-shadow-1;
+    color: $edu-ink;
+    text-align: center;
+
+    // An inner rule, as on the PDF. Decorative.
+    outline: 1px solid $edu-accent-soft;
+    outline-offset: -#{$edu-space-3};
+}
+
+.edu-certificate__brand {
+    margin: 0 0 $edu-space-5;
+    color: $edu-accent-text;
+    font-size: $edu-eyebrow-size;
+    font-weight: $edu-weight-bold;
+    letter-spacing: $edu-eyebrow-tracking;
+    text-transform: uppercase;
+}
+
+.edu-certificate__title {
+    margin: 0 0 $edu-space-5;
+    font-family: $edu-font-display;
+    font-size: $edu-h1;
+    line-height: $edu-line-height-tight;
+}
+
+.edu-certificate__presented,
+.edu-certificate__statement {
+    margin: 0 auto;
+    max-width: $edu-reading-width;
+    color: $edu-ink-soft;
+    font-size: 1.125rem;
+}
+
+.edu-certificate__name {
+    margin: $edu-space-2 0 $edu-space-4;
+    font-family: $edu-font-display;
+    font-size: $edu-h2;
+    font-weight: $edu-weight-bold;
+    line-height: $edu-line-height-tight;
+    overflow-wrap: anywhere;
+}
+
+.edu-certificate__facts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $edu-space-4 $edu-space-8;
+    margin: $edu-space-6 0 0;
+    padding-top: $edu-space-5;
+    border-top: 1px solid $edu-line;
+
+    dt {
+        color: $edu-ink-muted;
+        font-size: $edu-font-size-sm;
+        font-weight: $edu-weight-bold;
+    }
+
+    dd {
+        margin: 0;
+        font-weight: $edu-weight-medium;
+    }
+
+    code {
+        color: inherit;
+        font-size: 1rem;
+        letter-spacing: .05em;
+        overflow-wrap: anywhere;
+    }
+}
+
+.edu-certificate__verify {
+    margin: $edu-space-4 0 0;
+}
+
+.edu-certificate__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $edu-space-3;
+
+    form {
+        margin: 0;
+    }
+}
+
+.edu-certificate__note,
+.edu-certificate__preview {
+    max-width: 52rem;
+    margin: $edu-space-4 auto;
+}
+
+.edu-certificate__note {
+    color: $edu-ink-muted;
+    font-size: $edu-font-size-sm;
+    text-align: center;
+}
+
+.edu-certificate-locked {
+    max-width: $edu-reading-width;
+    padding: $edu-space-6;
+    border: 1px solid $edu-line;
+    border-left: 4px solid $edu-accent;
+    border-radius: $edu-radius-lg;
+    background-color: $edu-surface;
+
+    h2 {
+        font-size: $edu-h3;
+    }
+
+    .edu-certificate-locked__checks {
+        margin: 0 0 $edu-space-5;
+        padding: 0;
+        list-style: none;
+
+        li {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: $edu-space-1 $edu-space-4;
+            padding: $edu-space-2 0;
+            border-bottom: 1px solid $edu-line;
+        }
+    }
+
+    .edu-certificate-locked__state {
+        color: $edu-ink-muted;
+        font-size: $edu-font-size-sm;
+        font-weight: $edu-weight-bold;
+    }
+
+    .is-done .edu-certificate-locked__state {
+        color: $edu-success;
+
+        &::before {
+            content: "✓ " / "";
+        }
+    }
+}
+
+@media (max-width: 575.98px) {
+    .edu-certificate {
+        padding: $edu-space-6 $edu-space-4;
+    }
+
+    .edu-certificate__title {
+        font-size: $edu-h2;
+    }
+
+    .edu-certificate__name {
+        font-size: $edu-h3;
+    }
+}
+
+// Print: the certificate alone, on one page.
+@media print {
+    .edu-certificate-page {
+        background: #fff;
+
+        .navbar,
+        #page-header,
+        .page-context-header,
+        .activity-header,
+        .secondary-navigation,
+        .tertiary-navigation,
+        .drawer,
+        .drawer-toggles,
+        #page-footer,
+        #sticky-footer,
+        .edu-certificate__actions,
+        .edu-certificate__note,
+        .edu-certificate__preview,
+        .edu-certificate__verify,
+        [data-region="footer-container-popover"] {
+            display: none !important;
+        }
+
+        #page,
+        #page-wrapper,
+        #topofscroll,
+        .main-inner,
+        #page-content,
+        #region-main-box,
+        #region-main {
+            margin: 0 !important;
+            padding: 0 !important;
+            box-shadow: none !important;
+            background: none !important;
+        }
+
+        .edu-certificate {
+            max-width: none;
+            margin: 0;
+            box-shadow: none;
+            break-inside: avoid;
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+        }
+    }
+}

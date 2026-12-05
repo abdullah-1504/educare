@@ -1,0 +1,80 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_educare/certificate_web
+
+    The web page version of the program certificate: the PDF's facts in reading order, then Print and
+    Download. Print shows only once JavaScript can print; the page prints without the site's chrome.
+    A preview (for someone who manages the certificate) has a sample name and no code.
+
+    Example context (json):
+    {
+        "title": "Certificate of completion",
+        "statement": "for completing the eight modules of the Black Opportunity Fund leadership program",
+        "preview": false,
+        "name": "Demo Learner 1",
+        "date": "6 December 2026",
+        "code": "a1b2c3d4e5",
+        "verifyurl": "https://example.org/mod/customcert/verify_certificate.php?contextid=1&code=a1b2c3d4e5",
+        "downloadurl": "https://example.org/mod/customcert/view.php",
+        "cmid": 8,
+        "sesskey": "abc123",
+        "templateurl": null
+    }
+}}
+{{#preview}}
+<p class="alert alert-info edu-certificate__preview">{{#str}}certificatepreview, theme_educare{{/str}}</p>
+{{/preview}}
+<article class="edu-certificate" aria-labelledby="edu-certificate-title">
+    <p class="edu-certificate__brand">{{#str}}brandname, theme_educare{{/str}} · {{#str}}brandsub, theme_educare{{/str}}</p>
+    <h2 class="edu-certificate__title" id="edu-certificate-title">{{title}}</h2>
+    <p class="edu-certificate__presented">{{#str}}certificatepresented, theme_educare{{/str}}</p>
+    <p class="edu-certificate__name">{{name}}</p>
+    <p class="edu-certificate__statement">{{statement}}</p>
+    <dl class="edu-certificate__facts">
+        <div>
+            <dt>{{#str}}certificatedate, theme_educare{{/str}}</dt>
+            <dd>{{date}}</dd>
+        </div>
+        {{#code}}
+        <div>
+            <dt>{{#str}}certificatecode, theme_educare{{/str}}</dt>
+            <dd><code>{{code}}</code></dd>
+        </div>
+        {{/code}}
+    </dl>
+    {{#verifyurl}}
+    <p class="edu-certificate__verify"><a href="{{verifyurl}}">{{#str}}certificateverify, theme_educare{{/str}}</a></p>
+    {{/verifyurl}}
+</article>
+<div class="edu-certificate__actions">
+    <button type="button" class="btn btn-primary" data-edu-print hidden>{{#str}}certificateprint, theme_educare{{/str}}</button>
+    {{#downloadurl}}
+    <form method="post" action="{{downloadurl}}">
+        <input type="hidden" name="id" value="{{cmid}}">
+        <input type="hidden" name="downloadown" value="1">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <button type="submit" class="btn btn-secondary">{{#str}}certificatedownload, theme_educare{{/str}}</button>
+    </form>
+    {{/downloadurl}}
+    {{#templateurl}}
+    <a class="btn btn-secondary" href="{{templateurl}}">{{#str}}certificatetemplate, theme_educare{{/str}}</a>
+    {{/templateurl}}
+</div>
+{{^preview}}
+<p class="edu-certificate__note">{{#str}}certificatenote, theme_educare{{/str}}</p>
+{{/preview}}

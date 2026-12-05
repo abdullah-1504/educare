@@ -57,6 +57,7 @@ function theme_educare_get_extra_scss($theme) {
         'post/_login.scss',
         'post/_pages.scss',
         'post/_quiz.scss',
+        'post/_certificate.scss',
         'post/_a11y.scss',
     ]);
 }

@@ -204,3 +204,22 @@ $string['quiztimetext'] = 'The timer shows the time you have left. Your answers 
 $string['quiztimetotal'] = 'Your total: {$a}';
 $string['saveandleave'] = 'Save and leave';
 $string['saveleaveerror'] = 'Your answers could not be saved. Check your connection, then try again.';
+
+// Certificate: the web page version.
+$string['certificatecheck'] = 'Module {$a->number}: {$a->name}';
+$string['certificatechecktodo'] = 'Not done yet';
+$string['certificatecode'] = 'Verification code';
+$string['certificatedate'] = 'Date of completion';
+$string['certificatedownload'] = 'Download the PDF';
+$string['certificatelocked'] = 'Your certificate is not ready yet';
+$string['certificatelockedtext'] = 'It opens when you have completed the check at the end of each of the eight modules. Take the time you need.';
+$string['certificatenote'] = 'This page is the accessible version of your certificate. The PDF is for printing and sharing; both carry the same verification code.';
+$string['certificatepresented'] = 'Presented to';
+$string['certificatepreview'] = 'Preview: this is how the certificate looks. Each learner sees their own name, date and verification code.';
+$string['certificateprint'] = 'Print';
+$string['certificatesample'] = 'Sample learner';
+$string['certificatestatement'] = 'for completing the eight modules of the Black Opportunity Fund leadership program';
+$string['certificatetemplate'] = 'Edit and preview the PDF';
+$string['certificatetitle'] = 'Certificate of completion';
+$string['certificateverify'] = 'Check that this certificate is genuine';
+$string['certificatewebpage'] = 'Web page version';

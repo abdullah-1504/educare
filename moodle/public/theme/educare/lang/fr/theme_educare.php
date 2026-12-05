@@ -204,3 +204,22 @@ $string['quiztimetext'] = 'La minuterie indique le temps qu\'il vous reste. Vos 
 $string['quiztimetotal'] = 'Votre total : {$a}';
 $string['saveandleave'] = 'Enregistrer et quitter';
 $string['saveleaveerror'] = 'Vos réponses n\'ont pas pu être enregistrées. Vérifiez votre connexion, puis réessayez.';
+
+// Certificat : la version page Web.
+$string['certificatecheck'] = 'Module {$a->number} : {$a->name}';
+$string['certificatechecktodo'] = 'Pas encore fait';
+$string['certificatecode'] = 'Code de vérification';
+$string['certificatedate'] = 'Date de réussite';
+$string['certificatedownload'] = 'Télécharger le PDF';
+$string['certificatelocked'] = 'Votre certificat n\'est pas encore prêt';
+$string['certificatelockedtext'] = 'Il s\'ouvre lorsque vous avez terminé la vérification à la fin de chacun des huit modules. Prenez le temps qu\'il vous faut.';
+$string['certificatenote'] = 'Cette page est la version accessible de votre certificat. Le PDF sert à l\'impression et au partage; les deux portent le même code de vérification.';
+$string['certificatepresented'] = 'Remis à';
+$string['certificatepreview'] = 'Aperçu : voici à quoi ressemble le certificat. Chaque apprenant y voit son nom, sa date et son code de vérification.';
+$string['certificateprint'] = 'Imprimer';
+$string['certificatesample'] = 'Apprenant exemple';
+$string['certificatestatement'] = 'pour avoir terminé les huit modules du programme de leadership du Black Opportunity Fund';
+$string['certificatetemplate'] = 'Modifier et prévisualiser le PDF';
+$string['certificatetitle'] = 'Certificat de réussite';
+$string['certificateverify'] = 'Vérifier l\'authenticité de ce certificat';
+$string['certificatewebpage'] = 'Version page Web';

@@ -79,21 +79,21 @@ Do not describe the recording requirement as complete. Do not describe the stati
 
 ### 9:00–12:00 — Role boundaries and privacy
 
-Use separate private windows and one account at a time. Each account's dashboard names its role and shows that role's tasks. The course header shows "Your access": what the account's permissions allow and what they don't. `scripts/apply-roles.php` sets these permissions from the client's account table.
+Use separate private windows and one account at a time. Each account's dashboard names its role and shows that role's tasks. The course header shows "Your access": what the account's permissions allow and what they don't. `scripts/apply-roles.php` sets these permissions from the client's account and roles tables. `scripts/check-roles.php` checks every cell of the roles table against each role's real access; run it before the demo (see section 4).
 
-- **Learner — `demo_learner`:** sees their own progress and "Continue learning", and the module 2 recording (their group). Should not see module 7, the Participants page or anyone else's records.
-- **Facilitator — `demo_facilitator`:** "Your role · Facilitator": open the course, Participants, post an announcement, schedule a session; can add and edit content. Verify that grades, logs, quiz reports and accommodations are not available.
-- **Content developer — `demo_content`:** "Your role · Content developer": course settings, question banks, content bank; can build quizzes, SCORM and H5P. Verify that Participants, grades and learner records are not available.
-- **Coach — `demo_coach`:** "Your role · Coach": course content only. Verify that the recording, module 7, Participants and learner records are not available.
-- **Reviewer — `demo_reviewer`:** "Your role · Advisory Council reviewer": module 7, which is unpublished, to review before release. Verify that the recording and learner records are not available.
-- **Accessibility specialist — `demo_accessibility`:** "Your role · Accessibility specialist": every item including the restricted recording, quiz preview. Verify that learner records and accommodations are not available.
-- **Administrator — `demo_admin` or `demo_admin_2`:** "Your role · Administrator": accounts, cohort reports, course management, the accommodation (extra time for Demo Learner 1). The only accounts besides the learner that see individual activity.
+- **Learner — `demo_learner`:** sees their own progress and "Continue learning", and the module 2 recording (their group). Should not see module 7, the cohort snapshot, the Participants page or anyone else's records.
+- **Facilitator — `demo_facilitator`:** "Your role · Facilitator": open the course, **Cohort progress report**, Participants, post an announcement, schedule a session; can add and edit content. In editing mode, show that a session recording offers no Edit settings or Delete: only the content developer and administrators upload recordings. Verify that grades, logs, quiz reports and accommodations are not available.
+- **Content developer — `demo_content`:** "Your role · Content developer": course settings, question banks, content bank; can build quizzes, SCORM and H5P, and edit the session recordings. Verify that the cohort snapshot, Participants, grades and learner records are not available.
+- **Coach — `demo_coach`:** "Your role · Coach": course content, the module 2 recording and the **Cohort progress report** (group totals, no names). Verify that module 7, Participants and learner records are not available.
+- **Reviewer — `demo_reviewer`:** "Your role · Advisory Council reviewer": module 7, which is unpublished, to review before release. Verify that the recording, the cohort snapshot and learner records are not available.
+- **Accessibility specialist — `demo_accessibility`:** "Your role · Accessibility specialist": every item including the restricted recording, quiz preview. Verify that the cohort snapshot, learner records and accommodations are not available.
+- **Administrator — `demo_admin` or `demo_admin_2`:** "Your role · Administrator": accounts, reports, the cohort progress report, course management, the accommodation (extra time for Demo Learner 1). The only accounts besides the learner that see individual activity.
 
 If an account sees information outside its intended role, stop the demo of that scenario and record the result for correction. Do not infer privacy compliance from the role names alone.
 
 ### 12:00–15:00 — Cohort summary and close
 
-- As an administrator, show the cohort summary and CSV example (Program home; hidden from learners). Explain that this is static synthetic data, not a live Moodle Report Builder export.
+- As an administrator, facilitator or coach, open **Cohort progress report** from the dashboard: the cohort snapshot and its CSV example (group totals, no names). Only those three roles can open it. Explain that this is static synthetic data, not a live Moodle Report Builder export.
 - Summarize what is configured and what remains dependent on provider files or further testing.
 
 **Suggested closing:** “This local prototype demonstrates the planned bilingual course, role-based scenarios, assessments, and session structure. Provider media and several accessibility, reporting, and deployment checks remain outstanding before this can be represented as a complete production solution.”
@@ -122,7 +122,8 @@ Record each result as **Pass**, **Fail**, or **Not tested**. Include the browser
 - [ ] In the page editor, run the available accessibility checker for headings, alt text, contrast, and table captions.
 - [ ] Confirm whether the Brickfield whole-course checker is installed and run it before claiming whole-course checking.
 - [ ] Test a cohort CSV export with synthetic data. Label the current static summary accurately; do not call it a live Report Builder report.
-- [ ] Repeat the role-boundary checks above, especially reviewer and coach access to individual learner records and recordings.
+- [ ] Run `scripts/check-roles.php` (see `README.md`). It must end with "Every role matches the client's roles table."
+- [ ] Repeat the role-boundary checks above in the browser, especially reviewer and coach access to individual learner records, recordings and the cohort snapshot.
 - [ ] Check the certificate PDF with accessibility tools and screen-reader/keyboard tests before describing it as accessible.
 
 ### Media and hosting
@@ -135,7 +136,7 @@ Record each result as **Pass**, **Fail**, or **Not tested**. Include the browser
 
 ## 5. RFP status to communicate accurately
 
-**Configured for this local demo:** one bilingual program course that shows one language at a time; eight modules with the same six steps; 13 bilingual session briefs with the planned durations; capability and tier tags on every item; opening dates and live-session calendar entries; an unpublished module for reviewer preview; the timed quiz with an administrator-only extra-time accommodation; private reflections; role accounts; sample media restricted to a cohort group; wellness seminars excluded from tracking; sample certificate; and a cohort-summary/CSV example.
+**Configured for this local demo:** one bilingual program course that shows one language at a time; eight modules with the same six steps; 13 bilingual session briefs with the planned durations; capability and tier tags on every item; opening dates and live-session calendar entries; an unpublished module for reviewer preview; the timed quiz with an administrator-only extra-time accommodation; private reflections; seven role accounts whose access matches the client's roles table (checked by `scripts/check-roles.php`); sample media restricted to a cohort group; wellness seminars excluded from tracking; sample certificate; and a cohort-summary/CSV example.
 
 **Still pending or not fully verified:** the 13 actual provider recordings and companion files; real quiz questions for modules 2–8 (placeholders now) and the module documents (generated placeholders now); full screen-reader, mobile, 200%/400% zoom, reduced-motion, and forced-colors testing; live Moodle Report Builder reporting; certificate accessibility validation; and production hosting, Canadian data residency, backups, and encryption evidence. The local demo does not prove these production requirements.
 

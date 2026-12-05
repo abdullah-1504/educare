@@ -25,10 +25,40 @@ modified, and Moodle security updates apply as usual.
 All figures come from Moodle's enrolment and completion APIs (`classes/local/learning.php`). Nothing is
 invented or stored. Role views are presentation only: every task link and every line of "Your access" is
 checked with `has_capability()`, so the interface never offers what the permissions refuse. The
-permissions themselves are set by `scripts/apply-roles.php` at the root of the demo. When there is no data,
+permissions themselves are set by `scripts/apply-roles.php` at the root of the demo (see "Program capabilities"
+below). When there is no data,
 the headers say so: for example, "You are not enrolled in any courses yet". The headers keep everything
 Boost's header shows: breadcrumbs, the `h1`, and header actions and extras. If a header ever fails, the
 renderer falls back to Boost's header.
+
+### Program capabilities
+
+Two rows of the client's roles table have no Moodle capability, so the theme defines them (`db/access.php`):
+
+| Capability | Row of the roles table | Roles |
+|---|---|---|
+| `theme/educare:viewcohortreport` | Cohort-level reports: group totals, no names | Administrator; facilitator and coach ("cohort only") |
+| `theme/educare:managerecordings` | Upload recordings and captions | Administrator, content developer |
+
+`classes/local/access.php` is the one place that names them. Everything that applies or shows those rows reads
+them from there: `scripts/apply-roles.php`, the course header's "Your access", the dashboards' **Cohort progress
+report** action and `scripts/check-roles.php`. The live cohort report (chunk 7) and the recordings upload tool
+will use them too.
+
+A page can't check a custom capability, so `access::gate()` guards an item with permission overrides in the
+item's own context. Every role that holds the program capability is allowed the item's capability, and every
+other role is prevented, including the authenticated-user and guest roles. Moodle grants a capability if any of
+a person's roles allows it, which is why the gate denies every other role.
+- **The cohort report** (the "Cohort snapshot" page, ID number `program-cohort-snapshot`): `mod/page:view`. The
+  page is published, so coaches, who don't see unpublished items, can open it. Its CSV download is covered too.
+- **The 13 session recordings** (ID numbers `m{N}-watch-session`, plus module 8's `...-session{n}`):
+  `moodle/course:manageactivities`. Facilitators can't edit, replace or delete them.
+
+One limit can't be enforced: Moodle can't stop someone who may edit pages from embedding a video in one. What is
+enforced:
+- facilitators can't change the program's recordings;
+- they can't record audio, video or the screen in the editor;
+- the upload tool will require `theme/educare:managerecordings`.
 
 ### The Program home reads the course's structure
 `classes/local/program.php` never depends on names, so the program team can rename anything in Moodle:

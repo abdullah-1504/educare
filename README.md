@@ -60,9 +60,15 @@ To bring a demo that was set up earlier up to date (`setup.sh` does this for new
 ```sh
 source ./env.sh
 mdc exec -T webserver php /var/www/html/admin/cli/upgrade.php --non-interactive
-mdc exec -T webserver php < scripts/apply-roles.php
 mdc exec -T webserver php < scripts/build-program.php
+mdc exec -T webserver php < scripts/apply-roles.php
 mdc exec -T webserver php < scripts/apply-theme.php
+```
+
+`apply-roles.php` runs after `build-program.php`, because it also sets who may open the cohort report and who may edit the session recordings. To check every role against the client's roles table (read-only; exits with 1 on any difference):
+
+```sh
+mdc exec -T webserver php < scripts/check-roles.php
 ```
 
 If port 8085 is taken, or another copy of the demo runs on the same computer, export a different port and project name first, and keep them set in any shell you use `mdc` from:
@@ -84,7 +90,8 @@ export COMPOSE_PROJECT_NAME=educare2 MOODLE_DOCKER_WEB_PORT=127.0.0.1:8086
 | `moodle/public/course/format/educare/` | The Learning Hub modules course format: Custom sections, where a module opens as the module page (see its README) |
 | `moodle/public/filter/multilang2/` | The [Multi-Language Content (v2)](https://moodle.org/plugins/filter_multilang2) filter, 2.0.5.5, which shows the course content in one language at a time |
 | `scripts/build-program.php` | Builds the program course from the loaded demo data: sections, the six steps, tags, dates, calendar sessions, and the demo learners' progress |
-| `scripts/apply-roles.php`, `scripts/apply-theme.php` | Role permissions from the client's account table; the theme and site settings |
+| `scripts/apply-roles.php`, `scripts/apply-theme.php` | Role permissions from the client's account and roles tables; the theme and site settings |
+| `scripts/check-roles.php` | Checks each role's real access against the client's roles table, cell by cell |
 | `setup.sh`, `env.sh`, `scripts/` | Setup and environment |
 
 All accounts and data are synthetic. The exported database contains no passwords, sessions, site keys or salts: `setup.sh` sets the password you choose and generates new keys for each install.

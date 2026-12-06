@@ -23,6 +23,7 @@ modified, and Moodle security updates apply as usual.
 | Explore by topic | The program's activities by capability and level, grouped by module and step, with filters. The module band's tag chips open it, filtered to that tag | `explore.php`, `classes/local/explore.php`, `tags.php` → `templates/explore`, `filters`; `scss/post/_explore.scss` |
 | Cohort progress report | For administrators, facilitators and coaches: organizations enrolled, modules completed, average progress and recordings watched, then each module's organizations started and completed and average progress, filtered by module, capability and tier, with a CSV export. Group totals only, and "Fewer than 3" for small groups | `cohortreport.php`, `classes/local/cohort_report.php`, `organisations.php` → `templates/cohort_report`, `filters`, `glance`; `scss/post/_report.scss` |
 | Course home | A course header with summary, outline and "Your role". Tracked learners get a progress ring with a "Continue" button; every other role gets "Your access", what their permissions allow and don't | `templates/header_course.mustache` |
+| The course's own pages | Grades, Activities, Competencies, Participants, Settings and the rest of the course's navigation: titled by their own name ("Grades", not the course's name) under the program's eyebrow, without the course index, like the cohort report and Explore by topic | `classes/local/course_pages.php`; `layout/coursepage.php` (report and admin layouts) and `layout/module.php`; `classes/output/core_renderer.php` |
 | Course cards | Generated artwork for courses without an image | `classes/local/artwork.php` |
 | Course overview block | A progress bar next to Moodle's "% complete" text | `templates/block_myoverview/progress-bar.mustache` |
 | Every other page | Core's header markup with an eyebrow label above the title: the activity type and section, the course's category, "Your account", "Site administration", "Course catalogue" or today's date on the calendar. The label is left out when it would repeat the title | `core_renderer::page_header()` → `templates/header_page.mustache` |
@@ -148,6 +149,19 @@ module", an `aside` outside `main`). The keyboard order follows them.
 
 "My modules" opens the person's current module (the course format redirects the course page, see its README),
 and is the current tab on every page in the module layout.
+
+### The course's own pages
+`course_pages::applies()` picks the program course's pages that sit beside its content: in the course's own
+context (not an activity's), other than the course page and the sections' pages. Participants shares the course
+page's `course-view-` page type, so those two are told apart by address. On these pages:
+- the course index is left out (`course_pages::prepare()`, called by `layout/module.php` for the course and
+  in-course layouts, and by `layout/coursepage.php` for the report and admin layouts, before Boost's
+  `drawers.php` reads it);
+- the title is the course navigation's current tab (`course_pages::title()`), in place of the course's name,
+  which is Moodle's default heading for them ("Course: …" on Competencies). A page with a title of its own, such
+  as the cohort report, keeps it.
+
+Activities inside the course (a quiz's results, for example) and site pages are unchanged.
 
 ### The module page
 The program course uses the **Learning Hub modules** course format (`format_educare`): Custom sections, with

@@ -21,6 +21,7 @@ use html_writer;
 use moodle_url;
 use stdClass;
 use theme_educare\local\artwork;
+use theme_educare\local\course_pages;
 use theme_educare\local\learning;
 use theme_educare\local\module_page;
 use theme_educare\local\program;
@@ -89,6 +90,11 @@ class core_renderer extends \theme_boost\output\core_renderer {
         }
         if ($homepagetype !== null && $this->page->pagetype == $homepagetype) {
             $header->welcomemessage = \core_user::welcome_message();
+        }
+
+        // The course's own pages (Grades, Activities, Competencies) are titled by their name, not the course's.
+        if ($title = course_pages::title($this->page)) {
+            $header->contextheader = $this->context_header(['heading' => s($title)]);
         }
 
         $header->eyebrow = $this->page_eyebrow();

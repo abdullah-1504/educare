@@ -20,7 +20,8 @@
  * A page inside a module (the module page, an activity, a quiz attempt) gets the prototype's layout: a band with
  * the page header and the module's six steps, then the content beside a rail with every module, the person's
  * progress, the next live session and "Stuck?". The page's blocks, such as the quiz navigation, open the rail.
- * There is no course index or block drawer. Every other page, and editing mode, keeps Boost's drawers layout.
+ * There is no course index or block drawer. Every other page, and editing mode, keeps Boost's drawers layout
+ * (without the course index on the course's own pages, such as Activities: see course_pages).
  *
  * The template context below started from theme/boost/layout/drawers.php (Moodle 5.3), without the drawers:
  * re-compare it after each Moodle upgrade.
@@ -32,10 +33,13 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+use theme_educare\local\course_pages;
 use theme_educare\local\module_shell;
 
 $place = module_shell::for_page($PAGE);
 if ($place === null) {
+    // The course's own pages, such as Activities and Competencies, leave out the course index.
+    course_pages::prepare($PAGE);
     require($CFG->dirroot . '/theme/boost/layout/drawers.php');
     return;
 }

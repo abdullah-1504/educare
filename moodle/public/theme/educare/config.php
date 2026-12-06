@@ -46,7 +46,9 @@ $THEME->prescsscallback = 'theme_educare_get_pre_scss';
 $THEME->extrascsscallback = 'theme_educare_get_extra_scss';
 
 // Course and in-course pages inside a program module get the module layout (layout/module.php), which hands
-// every other page to Boost's drawers layout. Every other layout is Boost's.
+// every other page to Boost's drawers layout. Report and admin pages get Boost's drawers layout through
+// layout/coursepage.php, which leaves out the course index on the program course's own pages (Grades,
+// Participants, Settings). Every other layout is Boost's.
 $THEME->layouts = [
     'course' => [
         'file' => 'module.php',
@@ -56,6 +58,16 @@ $THEME->layouts = [
     ],
     'incourse' => [
         'file' => 'module.php',
+        'regions' => ['side-pre'],
+        'defaultregion' => 'side-pre',
+    ],
+    'report' => [
+        'file' => 'coursepage.php',
+        'regions' => ['side-pre'],
+        'defaultregion' => 'side-pre',
+    ],
+    'admin' => [
+        'file' => 'coursepage.php',
         'regions' => ['side-pre'],
         'defaultregion' => 'side-pre',
     ],

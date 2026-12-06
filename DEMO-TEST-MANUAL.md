@@ -40,21 +40,22 @@ Do not describe the recording requirement as complete. Do not describe the stati
   - the **Holistic wellness seminars**, never tracked;
   - **Help**: the how-to guide and **Message the coordinator**.
 - Type a short message to the coordinator and send it. It goes privately to `demo_admin_2` as a Moodle message: log in as `demo_admin_2` later to show it arrived.
-- Open **My modules**. Show the same modules on the course page. Each module has the same six steps.
+- Open **My modules**. It opens the learner's current module (module 2), with the six steps at the top and every module on the right. Each module has the same six steps.
 - Use **FR** in the top bar to switch to Canadian French and back. You stay on the same page; the interface, module names and page text all change language, and the progress ring does not change. Only one language shows at a time.
 
 **Say:** “The interface language and course materials support English and Canadian French. This local language-switch scenario has been checked; a full accessibility audit has not.”
 
 ### 2:00–5:00 — The six steps and module structure
 
-- On Home, select **Continue** on module 2. The **module page** opens:
-  - "Module 2 of 8" above the name, its capability and level, and "1 of 6 steps done";
-  - the six-step tracker: Start here **Done**, Watch the session **You are here**, the others **Not started**. Each step links to its card;
+- Select **My modules** in the top bar. Module 2's **module page** opens:
+  - at the top, "Module 2 of 8" above the name, its capability and level;
+  - below it, the six steps as a row of cards: Start here **Done**, Watch the session **You are here**, the others **Not started**. Each step links to its card;
   - a card per step with its activities. The session page has **Mark as done**, the Resources show the file type and size, and Practice, Check and Reflect show what to do and how long it takes;
   - **Back to home** and **Next step**;
-  - the side panel: every module with its status, the next live session, and **Stuck?**, the same private message to the coordinator as on Home.
-- Narrow the window to phone width and switch to **FR**. The current step ("Vous êtes ici") comes first, then the steps as a list, the step cards, the modules and help.
-- Open module 1 from the side panel. Demo Learner 1 has completed all six steps; the page offers **Next module**.
+  - on the right: every module with its status, **Your progress** ("1 of 6 steps done"), the next live session, and **Stuck?**, the same private message to the coordinator as on Home.
+- Open any activity in the module, for example the session recording (Home's **Continue** on module 2 opens it too). The same steps stay at the top, with that activity's step marked **You are here**, and the modules stay on the right. A step card opens the module page at that step. During a quiz attempt, the quiz panel comes first on the right.
+- Narrow the window to phone width and switch to **FR**. The steps at the top wrap into two columns. Below them, the module page starts with the current step ("Vous êtes ici"), then the step cards, then the modules and help.
+- Open module 1 from the list on the right. Demo Learner 1 has completed all six steps; the page offers **Next module**.
 - In module 1 Start here, point out the short French passage: it stays in French in both languages and is marked so screen readers read it in French.
 - Show modules 3–6 with their opening dates (opening one shows Moodle's "not available yet" page), and the Public speaking segments, where only session 1 is open.
 - Show that items carry capability and tier tags (for example *capability: Planning*, *tier: Foundations* in module 2). Tag names are in English in both languages.

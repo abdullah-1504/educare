@@ -102,16 +102,21 @@ class module_shell {
         }
 
         $card = $state['card'];
+        // Each chip opens Explore by topic with that capability or level.
+        $chips = array_map(fn(array $chip) => $chip + [
+            'url' => explore::url($course, [$chip['kind'] => $chip['slug']])->out(false),
+        ], $card['chips'] ?? []);
         return [
             'eyebrow' => module_page::eyebrow($module),
             'modulename' => get_section_name($course, $module),
             'moduleurl' => (new moodle_url('/course/section.php', ['id' => $module->id]))->out(false),
-            'chips' => $card['chips'] ?? [],
-            'haschips' => !empty($card['haschips']),
+            'chips' => $chips,
+            'haschips' => !empty($chips),
             'tracker' => $steps,
             'hastracker' => !empty($steps),
             'modules' => array_values($state['modules']),
             'moduletotal' => $state['total'],
+            'exploreurl' => explore::url($course)->out(false),
             'progress' => $state['tracked'] && $card ? [
                 'stepstext' => $card['stepstext'],
                 'percent' => $card['percent'],

@@ -243,3 +243,17 @@ $string['tagtier_advanced'] = 'Avancé';
 $string['tagtier_all_levels'] = 'Tous les niveaux';
 $string['tagtier_building'] = 'Consolidation';
 $string['tagtier_foundations'] = 'Fondements';
+
+// Explorer par thème, et le formulaire de filtres qu'il partage avec le rapport de cohorte.
+$string['applyfilters'] = 'Appliquer les filtres';
+$string['explore'] = 'Explorer par thème';
+$string['explore_desc'] = 'Trouvez les activités d\'une capacité ou d\'un niveau, dans tous les modules.';
+$string['explorecount'] = '{$a->items} activités dans {$a->modules} modules';
+$string['explorecountmodule'] = '{$a->items} activités dans 1 module';
+$string['explorecountone'] = '1 activité dans 1 module';
+$string['explorefilters'] = 'Filtrer les activités';
+$string['explorenone'] = 'Aucune activité ne correspond à ces filtres.';
+$string['explorenonehelp'] = 'Essayez une autre capacité ou un autre niveau, ou affichez toutes les activités.';
+$string['filterall_capability'] = 'Toute capacité';
+$string['filterall_tier'] = 'Tout niveau';
+$string['filtersclear'] = 'Tout afficher';

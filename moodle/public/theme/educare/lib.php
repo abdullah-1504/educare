@@ -54,6 +54,7 @@ function theme_educare_get_extra_scss($theme) {
         'post/_course.scss',
         'post/_module.scss',
         'post/_modlayout.scss',
+        'post/_explore.scss',
         'post/_activity.scss',
         'post/_login.scss',
         'post/_pages.scss',

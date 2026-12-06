@@ -1,0 +1,177 @@
+// =====================================================================================================
+// Explore by topic (explore.php, templates/explore.mustache), the filter form it shares with the cohort report
+// (templates/filters.mustache), and the band's chips, which link to it.
+// =====================================================================================================
+
+// ---- The filter form: labelled menus side by side, then "Apply filters"; stacked on a phone. ----
+.edu-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: $edu-space-3 $edu-space-4;
+    margin: 0 0 $edu-space-5;
+    padding: $edu-space-4;
+    border: 1px solid $edu-line;
+    border-radius: $edu-radius-lg;
+    background-color: $edu-surface;
+}
+
+.edu-filters__field {
+    display: flex;
+    flex: 1 1 12rem;
+    flex-direction: column;
+    gap: $edu-space-1;
+    min-width: 0;
+}
+
+.edu-filters__label {
+    margin: 0;
+    color: $edu-ink-soft;
+    font-size: $edu-font-size-label;
+    font-weight: $edu-weight-bold;
+}
+
+.edu-filters__select {
+    min-height: 2.75rem;
+    border: 2px solid $edu-line-control;
+}
+
+.edu-filters__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $edu-space-3;
+
+    .btn {
+        min-height: 2.75rem;
+    }
+}
+
+.edu-filters__reset {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+}
+
+// ---- The band's chips: each opens Explore by topic with its capability or level. ----
+.edu-module__chips li:has(> .edu-chip) {
+    padding: 0;
+}
+
+.edu-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: .125rem .5rem;
+    border-radius: inherit;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: .15em;
+
+    &:hover {
+        color: inherit;
+        text-decoration-color: currentColor;
+    }
+}
+
+// ---- The results. ----
+.edu-explore__lede {
+    max-width: $edu-reading-width;
+    color: $edu-ink-muted;
+}
+
+.edu-explore__count {
+    margin: 0 0 $edu-space-4;
+    font-weight: $edu-weight-bold;
+}
+
+.edu-explore__module {
+    margin: 0 0 $edu-space-5;
+    padding: $edu-space-4 $edu-space-5;
+    border: 1px solid $edu-line;
+    border-radius: $edu-radius-lg;
+    background-color: $edu-surface;
+    box-shadow: $edu-shadow-1;
+}
+
+.edu-explore__heading {
+    display: flex;
+    flex-direction: column;
+    gap: $edu-space-1;
+    margin: 0 0 $edu-space-3;
+    font-size: $edu-h3;
+}
+
+.edu-explore__eyebrow {
+    color: $edu-accent-text;
+    font-size: $edu-eyebrow-size;
+    font-weight: $edu-weight-bold;
+    letter-spacing: $edu-eyebrow-tracking;
+    text-transform: uppercase;
+}
+
+.edu-explore__items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.edu-explore__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: $edu-space-3;
+    padding: $edu-space-3 0;
+    border-top: 1px solid $edu-line;
+
+    &:first-child {
+        border-top: 0;
+    }
+
+    .edu-pill {
+        flex: none;
+        margin-left: auto;
+    }
+}
+
+.edu-explore__icon {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: .125rem;
+}
+
+.edu-explore__text {
+    display: flex;
+    flex: 1 1 12rem;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.edu-explore__name {
+    font-weight: $edu-weight-bold;
+}
+
+.edu-explore__meta,
+.edu-explore__availability {
+    color: $edu-ink-muted;
+    font-size: $edu-font-size-sm;
+}
+
+.edu-modnav__more {
+    margin: $edu-space-3 0 0;
+    padding-top: $edu-space-3;
+    border-top: 1px solid $edu-line;
+}
+
+@media (pointer: coarse) {
+    .edu-chip,
+    .edu-modnav__more a {
+        min-height: 2.75rem;
+    }
+
+    .edu-modnav__more a {
+        display: inline-flex;
+        align-items: center;
+    }
+}

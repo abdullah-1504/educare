@@ -23,6 +23,7 @@
     Example context (json):
     {
         "moduletotal": 8,
+        "exploreurl": "#",
         "modules": [
             {"number": 1, "name": "Organizational health", "sectionurl": "#", "status": "complete",
                 "statuslabel": "Completed", "iscurrentpage": false},
@@ -48,4 +49,5 @@
         </li>
         {{/modules}}
     </ol>
+    {{#exploreurl}}<p class="edu-modnav__more"><a href="{{.}}">{{#str}}explore, theme_educare{{/str}}</a></p>{{/exploreurl}}
 </nav>

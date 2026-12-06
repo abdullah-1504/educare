@@ -68,6 +68,10 @@ class tags {
      * @return array [kind => [slug => label]]
      */
     public static function values(stdClass $course): array {
+        static $cache = [];
+        if (isset($cache[$course->id])) {
+            return $cache[$course->id];
+        }
         $cms = learning::cms_in_order(get_fast_modinfo($course));
         $values = array_fill_keys(self::KINDS, []);
         foreach (self::for_cms(array_keys($cms)) as $kinds) {
@@ -75,7 +79,7 @@ class tags {
                 $values[$kind][$tag['slug']] ??= self::label($kind, $tag['slug'], $tag['value']);
             }
         }
-        return $values;
+        return $cache[$course->id] = $values;
     }
 
     /**

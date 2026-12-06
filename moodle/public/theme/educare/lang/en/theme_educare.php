@@ -243,3 +243,17 @@ $string['tagtier_advanced'] = 'Advanced';
 $string['tagtier_all_levels'] = 'All levels';
 $string['tagtier_building'] = 'Building';
 $string['tagtier_foundations'] = 'Foundations';
+
+// Explore by topic, and the filter form it shares with the cohort report.
+$string['applyfilters'] = 'Apply filters';
+$string['explore'] = 'Explore by topic';
+$string['explore_desc'] = 'Find the activities on one capability or at one level, across every module.';
+$string['explorecount'] = '{$a->items} activities in {$a->modules} modules';
+$string['explorecountmodule'] = '{$a->items} activities in 1 module';
+$string['explorecountone'] = '1 activity in 1 module';
+$string['explorefilters'] = 'Filter the activities';
+$string['explorenone'] = 'No activities match these filters.';
+$string['explorenonehelp'] = 'Try another capability or level, or show all activities.';
+$string['filterall_capability'] = 'Any capability';
+$string['filterall_tier'] = 'Any level';
+$string['filtersclear'] = 'Show all';

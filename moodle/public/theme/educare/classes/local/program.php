@@ -119,7 +119,11 @@ class program {
             'stepcount' => $modules ? max(array_column($modules, 'steps')) : 0,
             'comingup' => $comingup,
             'wellness' => $untracked && $format->is_section_visible($untracked) ? self::wellness($course, $untracked) : null,
-            'guides' => self::guides($modinfo),
+            // The how-to guides, then Explore by topic.
+            'guides' => array_merge(self::guides($modinfo), [[
+                'name' => s(get_string('explore', 'theme_educare')),
+                'url' => explore::url($course)->out(false),
+            ]]),
             'message' => $message,
         ];
     }

@@ -1,0 +1,78 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_educare/explore
+
+    Explore by topic: a filter form (capability and level), the number of results, then the matching activities
+    grouped by module. The form is a plain GET form: it works without JavaScript.
+
+    Example context (json):
+    {
+        "action": "#",
+        "formlabel": "Filter the activities",
+        "hidden": [{"name": "id", "value": 2}],
+        "menus": [
+            {"name": "capability", "label": "Capability", "options": [
+                {"value": "", "label": "All capabilities", "selected": false},
+                {"value": "planning", "label": "Planning", "selected": true}
+            ]},
+            {"name": "tier", "label": "Level", "options": [
+                {"value": "", "label": "All levels", "selected": true}
+            ]}
+        ],
+        "showallurl": "#",
+        "count": "7 activities in 1 module",
+        "hasmodules": true,
+        "modules": [
+            {"number": 2, "eyebrow": "Module 2 of 8", "name": "Strategic planning", "url": "#", "items": [
+                {"name": "Goals and overview", "url": "#", "iconurl": "", "type": "Page", "step": "Start here",
+                    "availability": "", "status": "done", "statuslabel": "Done"}
+            ]}
+        ]
+    }
+}}
+<div class="edu-explore">
+    <p class="edu-explore__lede">{{#str}}explore_desc, theme_educare{{/str}}</p>
+
+    {{> theme_educare/filters }}
+
+    <p class="edu-explore__count">{{count}}</p>
+
+    {{^hasmodules}}<p class="edu-explore__none">{{#str}}explorenonehelp, theme_educare{{/str}}</p>{{/hasmodules}}
+    {{#modules}}
+    <section class="edu-explore__module" aria-labelledby="edu-explore-module-{{number}}">
+        <h2 class="edu-explore__heading" id="edu-explore-module-{{number}}">
+            <span class="edu-explore__eyebrow">{{eyebrow}}</span>
+            <a href="{{url}}">{{{name}}}</a>
+        </h2>
+        <ul class="edu-explore__items">
+            {{#items}}
+            <li class="edu-explore__item">
+                <img class="edu-explore__icon" src="{{iconurl}}" alt="">
+                <div class="edu-explore__text">
+                    {{#url}}<a class="edu-explore__name" href="{{url}}">{{{name}}}</a>{{/url}}
+                    {{^url}}<span class="edu-explore__name">{{{name}}}</span>{{/url}}
+                    <span class="edu-explore__meta">{{#step}}{{.}} · {{/step}}{{type}}</span>
+                    {{#availability}}<div class="edu-explore__availability">{{{.}}}</div>{{/availability}}
+                </div>
+                {{#statuslabel}}<span class="edu-pill edu-pill--{{status}}">{{.}}</span>{{/statuslabel}}
+            </li>
+            {{/items}}
+        </ul>
+    </section>
+    {{/modules}}
+</div>

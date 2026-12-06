@@ -19,7 +19,6 @@ namespace theme_educare\local;
 use cm_info;
 use completion_info;
 use context_course;
-use core_tag_tag;
 use moodle_url;
 use section_info;
 use stdClass;
@@ -258,37 +257,43 @@ class program {
     }
 
     /**
-     * Adds each module's capability and tier, from the first such tags on its activities (one query).
+     * Each module's capability and level: the first such tags on its activities (one query).
+     *
+     * @param section_info[] $sections Module sections, keyed by section number.
+     * @return array [section number => [kind => ['slug', 'value']]], for the modules with such tags.
+     */
+    public static function module_tags(array $sections): array {
+        $modulebycm = [];
+        foreach ($sections as $num => $section) {
+            foreach (self::section_cms($section) as $cm) {
+                $modulebycm[$cm->id] = $num;
+            }
+        }
+        $found = [];
+        foreach (tags::for_cms(array_keys($modulebycm)) as $cmid => $kinds) {
+            foreach ($kinds as $kind => $tag) {
+                $found[$modulebycm[$cmid]][$kind] ??= $tag;
+            }
+        }
+        return $found;
+    }
+
+    /**
+     * Adds each module's capability and level chips ("Capability: Planning").
      *
      * @param array $modules Module cards, keyed by section number.
      * @param section_info[] $sections Module sections, keyed by section number.
      */
     private static function add_tags(array &$modules, array $sections): void {
-        $cmids = [];
-        foreach ($modules as $num => $module) {
-            foreach (self::section_cms($sections[$num]) as $cm) {
-                $cmids[$cm->id] = $num;
-            }
-        }
-        if (!$cmids) {
-            return;
-        }
-        $tags = core_tag_tag::get_items_tags('core', 'course_modules', array_keys($cmids));
-        $found = [];
-        foreach ($cmids as $cmid => $num) {
-            foreach ($tags[$cmid] ?? [] as $tag) {
-                $name = $tag->get_display_name(false);
-                foreach (['capability', 'tier'] as $kind) {
-                    if (!isset($found[$num][$kind]) && str_starts_with(\core_text::strtolower($name), $kind . ':')) {
-                        $found[$num][$kind] = trim(substr($name, strlen($kind) + 1));
-                    }
+        foreach (self::module_tags(array_intersect_key($sections, $modules)) as $num => $kinds) {
+            $chips = [];
+            foreach (tags::KINDS as $kind) {
+                if (isset($kinds[$kind])) {
+                    $chips[] = tags::chip($kind, $kinds[$kind]['slug'], $kinds[$kind]['value']);
                 }
             }
-        }
-        foreach ($found as $num => $chips) {
-            $modules[$num]['chips'] = array_map(fn($text) => ['text' => $text], array_values(array_filter([
-                $chips['capability'] ?? null, $chips['tier'] ?? null])));
-            $modules[$num]['haschips'] = !empty($modules[$num]['chips']);
+            $modules[$num]['chips'] = $chips;
+            $modules[$num]['haschips'] = !empty($chips);
         }
     }
 

@@ -226,3 +226,20 @@ $string['certificatetemplate'] = 'Edit and preview the PDF';
 $string['certificatetitle'] = 'Certificate of completion';
 $string['certificateverify'] = 'Check that this certificate is genuine';
 $string['certificatewebpage'] = 'Web page version';
+
+// Tags: each activity's capability and level (tier), as the program tags them ("capability: Planning").
+$string['tagchip'] = '{$a->kind}: {$a->value}';
+$string['tagcapability'] = 'Capability';
+$string['tagcapability_communication'] = 'Communication';
+$string['tagcapability_finance'] = 'Finance';
+$string['tagcapability_impact'] = 'Impact';
+$string['tagcapability_leadership'] = 'Leadership';
+$string['tagcapability_partnerships'] = 'Partnerships';
+$string['tagcapability_people'] = 'People';
+$string['tagcapability_planning'] = 'Planning';
+$string['tagcapability_sustainability'] = 'Sustainability';
+$string['tagtier'] = 'Level';
+$string['tagtier_advanced'] = 'Advanced';
+$string['tagtier_all_levels'] = 'All levels';
+$string['tagtier_building'] = 'Building';
+$string['tagtier_foundations'] = 'Foundations';

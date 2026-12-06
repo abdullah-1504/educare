@@ -226,3 +226,20 @@ $string['certificatetemplate'] = 'Modifier et prévisualiser le PDF';
 $string['certificatetitle'] = 'Certificat de réussite';
 $string['certificateverify'] = 'Vérifier l\'authenticité de ce certificat';
 $string['certificatewebpage'] = 'Version page Web';
+
+// Étiquettes : la capacité et le niveau de chaque activité, tels que le programme les étiquette.
+$string['tagchip'] = '{$a->kind} : {$a->value}';
+$string['tagcapability'] = 'Capacité';
+$string['tagcapability_communication'] = 'Communication';
+$string['tagcapability_finance'] = 'Finances';
+$string['tagcapability_impact'] = 'Impact';
+$string['tagcapability_leadership'] = 'Leadership';
+$string['tagcapability_partnerships'] = 'Partenariats';
+$string['tagcapability_people'] = 'Personnes';
+$string['tagcapability_planning'] = 'Planification';
+$string['tagcapability_sustainability'] = 'Pérennité';
+$string['tagtier'] = 'Niveau';
+$string['tagtier_advanced'] = 'Avancé';
+$string['tagtier_all_levels'] = 'Tous les niveaux';
+$string['tagtier_building'] = 'Consolidation';
+$string['tagtier_foundations'] = 'Fondements';

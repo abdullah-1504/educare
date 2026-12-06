@@ -1,0 +1,98 @@
+// =====================================================================================================
+// The cohort progress report (cohortreport.php, templates/cohort_report.mustache), as in the prototype: the
+// subtitle and Export CSV, the privacy note, the filters (_explore.scss), four figures (the glance tiles) and
+// the table by module and tag.
+// =====================================================================================================
+
+.edu-report__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $edu-space-3 $edu-space-5;
+    margin: 0 0 $edu-space-4;
+}
+
+.edu-report__subtitle {
+    max-width: $edu-reading-width;
+    margin: 0;
+    color: $edu-ink-muted;
+}
+
+.edu-report__export {
+    min-height: 3rem;
+    display: inline-flex;
+    align-items: center;
+}
+
+.edu-report__note {
+    margin: 0 0 $edu-space-5;
+    padding: $edu-space-4 $edu-space-5;
+    border-radius: $edu-radius;
+    background-color: $edu-brand-tint;
+    color: $edu-ink;
+
+    p {
+        margin: 0;
+    }
+
+    p + p {
+        margin-top: $edu-space-2;
+    }
+}
+
+.edu-report .edu-glance {
+    margin-bottom: $edu-space-5;
+}
+
+.edu-report__section {
+    margin: 0 0 $edu-space-5;
+}
+
+.edu-report__heading {
+    margin: 0 0 $edu-space-3;
+    font-size: $edu-h3;
+}
+
+// The table scrolls inside its own labelled region on narrow screens, so the page never does.
+.edu-report__scroll {
+    overflow-x: auto;
+    border: 1px solid $edu-line;
+    border-radius: $edu-radius-lg;
+    background-color: $edu-surface;
+}
+
+.edu-report__table {
+    min-width: 50rem;
+    margin: 0;
+
+    th,
+    td {
+        padding: $edu-space-3 $edu-space-4;
+        border-bottom: 1px solid $edu-line;
+        vertical-align: top;
+    }
+
+    thead th {
+        background-color: $edu-paper-deep;
+        color: $edu-ink-soft;
+        font-size: $edu-font-size-sm;
+    }
+
+    tbody tr:last-child > * {
+        border-bottom: 0;
+    }
+
+    tbody th {
+        font-weight: $edu-weight-bold;
+    }
+}
+
+.edu-report__row--notopen td {
+    color: $edu-ink-muted;
+}
+
+.edu-report__footnote {
+    color: $edu-ink-muted;
+    font-size: $edu-font-size-sm;
+}

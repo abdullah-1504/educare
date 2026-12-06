@@ -47,4 +47,13 @@ if ($ADMIN->fulltree) {
         '',
         PARAM_USERNAME
     ));
+    [$low, $high] = \theme_educare\local\cohort_report::MINIMUM_RANGE;
+    $sizes = range($low, $high);
+    $settings->add(new admin_setting_configselect(
+        'theme_educare/reportminimum',
+        get_string('reportminimum', 'theme_educare'),
+        get_string('reportminimum_desc', 'theme_educare'),
+        \theme_educare\local\cohort_report::MINIMUM_DEFAULT,
+        array_combine($sizes, $sizes)
+    ));
 }

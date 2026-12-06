@@ -137,7 +137,7 @@ class learning {
      * @return array|null Null when the course does not track completion for this user, otherwise:
      *     'done', 'total', 'percent', 'next' => cm_info|null (the first unfinished activity in course order),
      *     'watched' => completed session recordings (ID number m{N}-watch-*), and 'modules' keyed by top-level
-     *     section number: ['done', 'total', 'steps', 'stepsdone', 'stepstate' => [step section id => done],
+     *     section number: ['done', 'total', 'watched', 'steps', 'stepsdone', 'stepstate' => [step section id => done],
      *     'next' => cm_info|null, 'first' => cm_info|null].
      *     A step is a subsection with tracked activities; it is done when all of them are complete.
      */
@@ -171,7 +171,7 @@ class learning {
                 continue;
             }
             $num = $place['module']->section;
-            $modules[$num] ??= ['done' => 0, 'total' => 0, 'next' => null, 'first' => null];
+            $modules[$num] ??= ['done' => 0, 'total' => 0, 'watched' => 0, 'next' => null, 'first' => null];
             $module = &$modules[$num];
 
             $total++;
@@ -186,6 +186,7 @@ class learning {
                 $module['done']++;
                 if (preg_match('/^m\d+-watch-/', (string) $cm->idnumber)) {
                     $watched++;
+                    $module['watched']++;
                 }
             } else if (!empty($cm->url)) {
                 $next ??= $cm;

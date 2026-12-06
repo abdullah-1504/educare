@@ -55,6 +55,7 @@ function theme_educare_get_extra_scss($theme) {
         'post/_module.scss',
         'post/_modlayout.scss',
         'post/_explore.scss',
+        'post/_report.scss',
         'post/_activity.scss',
         'post/_login.scss',
         'post/_pages.scss',
@@ -89,4 +90,21 @@ function theme_educare_read_scss(array $files): string {
  */
 function theme_educare_page_init(moodle_page $page) {
     $page->requires->js_call_amd('theme_educare/drawer_bounds', 'init');
+}
+
+/**
+ * Adds the cohort progress report to the course's Reports, for the people who may open it.
+ *
+ * @param navigation_node $navigation The course's settings node.
+ * @param stdClass $course
+ * @param context_course $context
+ */
+function theme_educare_extend_navigation_course(navigation_node $navigation, stdClass $course, context_course $context) {
+    $url = \theme_educare\local\access::cohort_report($course);
+    if (!$url) {
+        return;
+    }
+    $parent = $navigation->get('coursereports') ?: $navigation;
+    $parent->add(get_string('cohortreport_title', 'theme_educare'), $url, navigation_node::TYPE_SETTING, null,
+        'educarecohortreport', new pix_icon('i/report', ''));
 }

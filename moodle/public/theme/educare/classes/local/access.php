@@ -17,9 +17,11 @@
 namespace theme_educare\local;
 
 use cm_info;
+use context_course;
 use context_module;
 use context_system;
 use course_modinfo;
+use moodle_url;
 use stdClass;
 
 /**
@@ -41,7 +43,7 @@ class access {
     /** Uploading and replacing the session recordings and their captions. */
     public const MANAGERECORDINGS = 'theme/educare:managerecordings';
 
-    /** The idnumber of the cohort report in the program course. */
+    /** The idnumber of the static cohort snapshot that the live report replaces (removed by the build script). */
     public const COHORTREPORT = 'program-cohort-snapshot';
 
     /** Session recordings' idnumbers: "m{module}-watch-session", or "...-session{n}" for a module's segments. */
@@ -79,17 +81,28 @@ class access {
     }
 
     /**
-     * The cohort report, when the current user may open it.
+     * Whether a person may open a course's cohort report: they hold the cohort-report capability in the course
+     * and can enter it.
      *
      * @param stdClass $course
-     * @return cm_info|null
+     * @param int|null $userid Defaults to the current user.
+     * @return bool
      */
-    public static function cohort_report(stdClass $course): ?cm_info {
-        foreach (get_fast_modinfo($course)->get_cms() as $cm) {
-            if ($cm->idnumber === self::COHORTREPORT) {
-                return $cm->uservisible ? $cm : null;
-            }
-        }
-        return null;
+    public static function can_view_cohort_report(stdClass $course, ?int $userid = null): bool {
+        global $USER;
+        $userid ??= (int) $USER->id;
+        return has_capability(self::VIEWCOHORTREPORT, context_course::instance($course->id), $userid)
+            && can_access_course($course, $userid, '', true);
+    }
+
+    /**
+     * The cohort report's address, when the current user may open it.
+     *
+     * @param stdClass $course
+     * @return moodle_url|null
+     */
+    public static function cohort_report(stdClass $course): ?moodle_url {
+        return self::can_view_cohort_report($course) ?
+            new moodle_url('/theme/educare/cohortreport.php', ['id' => $course->id]) : null;
     }
 }

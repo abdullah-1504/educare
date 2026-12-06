@@ -253,7 +253,7 @@ class roles {
             $add('action_opencourse', new moodle_url('/course/view.php', ['id' => $id]));
             // Administrators, facilitators and coaches: the cohort report, when their permissions open it.
             if ($report = access::cohort_report($course)) {
-                $add('action_cohortreport', $report->url, access::VIEWCOHORTREPORT, $context);
+                $add('action_cohortreport', $report);
             }
             switch ($role) {
                 case 'admin':

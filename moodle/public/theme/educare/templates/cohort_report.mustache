@@ -1,0 +1,92 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_educare/cohort_report
+
+    The cohort progress report, as in the client's prototype: the subtitle and Export CSV, the privacy note, the
+    filters, four figures at a glance and the table by module and tag. Group totals only: no names.
+
+    Example context (json):
+    {
+        "minimumnote": "Figures based on fewer than 3 organizations or learners are not shown.",
+        "exporturl": "#",
+        "action": "#",
+        "formlabel": "Filter the report",
+        "hidden": [{"name": "id", "value": 2}],
+        "menus": [{"name": "module", "label": "Module", "options": [
+            {"value": "", "label": "All modules", "selected": true}
+        ]}],
+        "showallurl": "",
+        "heading": "At a glance",
+        "stats": [{"label": "Organizations enrolled", "value": "5"}],
+        "hasrows": true,
+        "rows": [{"number": 1, "module": "1. Governance and board leadership", "capability": "Leadership",
+            "tier": "Foundations", "open": true, "started": "4 of 5", "completed": "Fewer than 3 of 5",
+            "average": "54%"}]
+    }
+}}
+<div class="edu-report">
+    <div class="edu-report__top">
+        <p class="edu-report__subtitle">{{#str}}cohortreport_subtitle, theme_educare{{/str}}</p>
+        <a class="btn btn-primary edu-report__export" href="{{exporturl}}">{{#str}}cohortreport_export, theme_educare{{/str}}</a>
+    </div>
+
+    <div class="edu-report__note" role="note">
+        <p>{{#str}}cohortreport_note, theme_educare{{/str}}</p>
+        <p>{{minimumnote}}</p>
+    </div>
+
+    {{> theme_educare/filters }}
+
+    {{> theme_educare/glance }}
+
+    <section class="edu-report__section" aria-labelledby="edu-report-table-title">
+        <h2 class="edu-report__heading" id="edu-report-table-title">{{#str}}cohortreport_table, theme_educare{{/str}}</h2>
+        {{#hasrows}}
+        <div class="edu-report__scroll" role="region" aria-labelledby="edu-report-table-title" tabindex="0">
+            <table class="table edu-report__table">
+                <caption class="visually-hidden">{{#str}}cohortreport_table, theme_educare{{/str}}</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">{{#str}}cohortreport_col_module, theme_educare{{/str}}</th>
+                        <th scope="col">{{#str}}cohortreport_col_capability, theme_educare{{/str}}</th>
+                        <th scope="col">{{#str}}cohortreport_col_tier, theme_educare{{/str}}</th>
+                        <th scope="col">{{#str}}cohortreport_col_started, theme_educare{{/str}}</th>
+                        <th scope="col">{{#str}}cohortreport_col_completed, theme_educare{{/str}}</th>
+                        <th scope="col">{{#str}}cohortreport_col_average, theme_educare{{/str}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#rows}}
+                    <tr{{^open}} class="edu-report__row--notopen"{{/open}}>
+                        <th scope="row">{{{module}}}</th>
+                        <td>{{capability}}</td>
+                        <td>{{tier}}</td>
+                        <td>{{started}}</td>
+                        <td>{{completed}}</td>
+                        <td>{{average}}</td>
+                    </tr>
+                    {{/rows}}
+                </tbody>
+            </table>
+        </div>
+        {{/hasrows}}
+        {{^hasrows}}<p>{{#str}}cohortreport_none, theme_educare{{/str}}</p>{{/hasrows}}
+    </section>
+
+    <p class="edu-report__footnote">{{#str}}cohortreport_footnote, theme_educare{{/str}}</p>
+</div>

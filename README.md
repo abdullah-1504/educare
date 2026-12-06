@@ -76,6 +76,8 @@ mdc exec -T webserver php < scripts/check-roles.php
 mdc exec -T webserver php < scripts/check-report.php
 ```
 
+In the gradebook, each module's check sits in its own grade category, "Module 2: Strategic planning". Learners see a module's category once the module is open, and their totals count the checks they have taken. `apply-roles.php` makes the learner role a graded role, so learners appear in the grader report. The demo's progress is seeded as completion, not quiz attempts, so the grades stay empty until learners take the checks.
+
 `check-report.php` expects the demo's seeded progress: once people work through the program, its figures move on and only its rule checks still apply.
 
 If port 8085 is taken, or another copy of the demo runs on the same computer, export a different port and project name first, and keep them set in any shell you use `mdc` from:

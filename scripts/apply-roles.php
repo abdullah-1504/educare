@@ -204,6 +204,15 @@ if ($missing) {
     cli_writeln('Not installed on this site, skipped: ' . implode(', ', array_keys($missing)));
 }
 
+// Learners are graded: the gradebook lists only the "graded roles", which are Moodle's student role by default.
+$gradebookroles = array_filter(explode(',', (string) get_config('core', 'gradebookroles')));
+$learnerrole = $DB->get_field('role', 'id', ['shortname' => 'educare_demo_learner']);
+if ($learnerrole && !in_array((string) $learnerrole, $gradebookroles, true)) {
+    $gradebookroles[] = (string) $learnerrole;
+    set_config('gradebookroles', implode(',', $gradebookroles));
+    cli_writeln('Graded roles: added the learner role.');
+}
+
 $system->mark_dirty();
 accesslib_clear_all_caches(true);
 cli_writeln('EduCare role permissions applied.');

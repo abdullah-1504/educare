@@ -798,6 +798,61 @@ function ensure_certificate(stdClass $course, cm_info $cm, array $checks): void 
 }
 
 /**
+ * Each module's check in a grade category of its own, "Module 2: Strategic planning", so the gradebook tells the
+ * eight "Check your learning" grades apart. A category is found by its grade item's ID number, "m{N}-grades", so
+ * running this again changes nothing; the program team may rename it. Learners see a category when its module is
+ * open: a dated module's is hidden until the module opens, and an unpublished module's stays hidden.
+ *
+ * @param stdClass $course
+ * @param cm_info[] $checks Each module's check, in order.
+ * @param array $modules The modules, by number, with 'name' => [English, French], 'state' and 'opens'.
+ * @param callable $opens A module's opening date as a timestamp.
+ */
+function ensure_grade_categories(stdClass $course, array $checks, array $modules, callable $opens): void {
+    global $CFG;
+    require_once($CFG->libdir . '/gradelib.php');
+
+    foreach ($checks as $cm) {
+        $num = (int) substr($cm->idnumber, 1);  // "m2-check-quiz".
+        $idnumber = "m{$num}-grades";
+        $catitem = grade_item::fetch(['courseid' => $course->id, 'itemtype' => 'category', 'idnumber' => $idnumber]);
+        if ($catitem) {
+            $category = grade_category::fetch(['id' => $catitem->iteminstance]);
+        } else {
+            $category = new grade_category(['courseid' => $course->id, 'fullname' => ml(
+                "Module {$num}: {$modules[$num]['name'][0]}", "Module {$num} : {$modules[$num]['name'][1]}")], false);
+            $category->insert();
+            $catitem = $category->load_grade_item();
+            $catitem->idnumber = $idnumber;
+            $catitem->update();
+            cli_writeln("  grade category for module {$num}");
+        }
+        $hidden = match ($modules[$num]['state']) {
+            'dated' => $opens($modules[$num]['opens']),
+            'hidden' => 1,
+            default => 0,
+        };
+        if ((int) $catitem->hidden !== $hidden) {
+            $category->set_hidden($hidden, true);  // With its total and its check.
+        }
+        $item = grade_item::fetch(['courseid' => $course->id, 'itemtype' => 'mod', 'itemmodule' => 'quiz',
+            'iteminstance' => $cm->instance, 'itemnumber' => 0]);
+        if ($item && $item->categoryid != $category->id) {
+            $item->set_parent($category->id);
+        }
+    }
+    // Learners' own grades leave out every hidden category, including those hidden until their module opens
+    // (Moodle's default shows those), and their totals show. Moodle's default hides a total that includes anything
+    // hidden, which the course total always does until every module is open. Learners can have no grade in a module
+    // that is not open, so the real total is theirs; recounting it without the hidden modules would show a check
+    // not taken yet as 0.
+    require_once($CFG->dirroot . '/grade/report/user/lib.php');
+    grade_set_setting($course->id, 'report_user_showhiddenitems', GRADE_REPORT_USER_HIDE_HIDDEN);
+    grade_set_setting($course->id, 'report_user_showtotalsifcontainhidden',
+        GRADE_REPORT_SHOW_REAL_TOTAL_IF_CONTAINS_HIDDEN);
+}
+
+/**
  * The participating organizations: one group each, in the grouping the theme reports on (see
  * theme_educare\local\organisations). The demo has five synthetic organizations with one learner each, in user
  * order. Groups and grouping are matched by ID number, so running this again changes nothing.
@@ -1132,7 +1187,8 @@ foreach ($modules as $num => $module) {
                 }
                 $quiz['introformat'] = FORMAT_HTML;
                 // Immediate feedback: after "Check", and at review, the learner sees whether they were right, the
-                // feedback and the right answer. Marks keep their current setting.
+                // feedback and the right answer. After the attempt they see their mark out of the maximum, so the
+                // check's grade shows in their grades (Moodle hides a quiz's grade when learners never see marks).
                 $always = display_options::DURING | display_options::IMMEDIATELY_AFTER |
                     display_options::LATER_WHILE_OPEN | display_options::AFTER_CLOSE;
                 foreach (['reviewattempt', 'reviewcorrectness', 'reviewspecificfeedback', 'reviewgeneralfeedback',
@@ -1140,7 +1196,12 @@ foreach ($modules as $num => $module) {
                     $quiz[$review] = $always;
                 }
                 $quiz['reviewoverallfeedback'] = $always & ~display_options::DURING;
+                $quiz['reviewmarks'] = $quiz['reviewmaxmarks'] = $always & ~display_options::DURING;
                 $DB->update_record('quiz', (object) $quiz);
+                // The grade item follows the quiz: its name, and whether learners see it.
+                $record = $DB->get_record('quiz', ['id' => $cm->instance], '*', MUST_EXIST);
+                $record->cmidnumber = $cm->idnumber;
+                quiz_grade_item_update($record);
                 // The description shows on the module page: how long the check takes. The check is complete when
                 // it is graded, that is, when the learner submits it.
                 $DB->update_record('course_modules', (object) ['id' => $cm->id, 'showdescription' => 1,
@@ -1241,6 +1302,7 @@ foreach ($modules as $num => $module) {
 // ---- Completion of the program and its certificate: all eight checks. ----
 cli_writeln('Program completion and certificate');
 set_completion_criteria($course, $checks);
+ensure_grade_categories($course, $checks, $modules, $opens);
 if ($certificate = find_cm($course->id, 'program-certificate')) {
     ensure_certificate($course, $certificate, $checks);
 }

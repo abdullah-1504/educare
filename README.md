@@ -12,7 +12,11 @@ One course (`EDUCARE-DEMO`) shows one language at a time: the language switch at
 | Modules 1–8 | Governance and board leadership · Strategic planning · Financial empowerment · Fundraising and grant writing · Programs and measuring impact · People, volunteers and wellbeing · Partnerships and advocacy · Public speaking |
 | Holistic wellness seminars | Three seminars, never tracked or reported |
 
-Every module has the same six steps, each a subsection: **Start here**, **Watch the session**, **Resources**, **Practice**, **Check your learning** and **Reflect**. Modules 1, 2 and 8 are open; modules 3–6 and Public speaking sessions 2–6 open on dates in 2027; module 7 is unpublished, so reviewers and content staff can preview it. Each item is tagged with its capability area and tier.
+Every module has the same six steps, each a subsection: **Start here**, **Watch the session**, **Resources**, **Practice**, **Check your learning** and **Reflect**. Modules 1, 2 and 8 are open; modules 3–6 and Public speaking sessions 2–6 open on dates in 2027; module 7 is unpublished, so reviewers and content staff can preview it. Each item is tagged with its capability area and tier; **Explore by topic** lists the program's activities by those tags.
+
+The five demo learners belong to five synthetic organizations, one each. Each organization is a Moodle group in the course's **Organizations** grouping (ID number `organisations`), and only those groups' members (and the staff roles that see every group) can watch the session recordings. To add a real organization, create a group in that grouping (*Participants › Groups*) and add its learners.
+
+The **Cohort progress report** (`/theme/educare/cohortreport.php?id=2`) shows administrators, facilitators and coaches each module's progress by organization, filtered by module, capability and tier, with a CSV export. It shows group totals only, and any figure based on fewer than three organizations or learners reads "Fewer than 3" (a theme setting).
 
 ## What you need
 
@@ -65,11 +69,14 @@ mdc exec -T webserver php < scripts/apply-roles.php
 mdc exec -T webserver php < scripts/apply-theme.php
 ```
 
-`apply-roles.php` runs after `build-program.php`, because it also sets who may open the cohort report and who may edit the session recordings. To check every role against the client's roles table (read-only; exits with 1 on any difference):
+`apply-roles.php` runs after `build-program.php`, because it also sets who may edit the session recordings. To check every role against the client's roles table, and the cohort report's figures (both read-only; each exits with 1 on any difference):
 
 ```sh
 mdc exec -T webserver php < scripts/check-roles.php
+mdc exec -T webserver php < scripts/check-report.php
 ```
+
+`check-report.php` expects the demo's seeded progress: once people work through the program, its figures move on and only its rule checks still apply.
 
 If port 8085 is taken, or another copy of the demo runs on the same computer, export a different port and project name first, and keep them set in any shell you use `mdc` from:
 
@@ -89,9 +96,10 @@ export COMPOSE_PROJECT_NAME=educare2 MOODLE_DOCKER_WEB_PORT=127.0.0.1:8086
 | `moodle/public/theme/educare/` | The EduCare theme: the Learning Hub look, top bar, footer, login page, Program home, the module layout (the six steps at the top and every module on the right, on every page inside a module), module page, course headers, the quiz attempt page and the certificate's web page version (see its README) |
 | `moodle/public/course/format/educare/` | The Learning Hub modules course format: Custom sections, where a module opens as the module page and "My modules" opens the person's current module (see its README) |
 | `moodle/public/filter/multilang2/` | The [Multi-Language Content (v2)](https://moodle.org/plugins/filter_multilang2) filter, 2.0.5.5, which shows the course content in one language at a time |
-| `scripts/build-program.php` | Builds the program course from the loaded demo data: sections, the six steps, tags, dates, calendar sessions, each module's five-question check (complete when graded, with immediate feedback), the program's completion (all eight checks), the certificate (open once they are complete, one language at a time, with a date and verification code), and the demo learners' progress |
+| `scripts/build-program.php` | Builds the program course from the loaded demo data: sections, the six steps, tags, dates, calendar sessions, the five organizations, each module's five-question check (complete when graded, with immediate feedback), the program's completion (all eight checks), the certificate (open once they are complete, one language at a time, with a date and verification code), and the demo learners' progress |
 | `scripts/apply-roles.php`, `scripts/apply-theme.php` | Role permissions from the client's account and roles tables; the theme and site settings |
 | `scripts/check-roles.php` | Checks each role's real access against the client's roles table, cell by cell |
+| `scripts/check-report.php` | Checks the cohort report: its counting rules, the demo's figures with the minimum group size, and that no learner is named |
 | `setup.sh`, `env.sh`, `scripts/` | Setup and environment |
 
 All accounts and data are synthetic. The exported database contains no passwords, sessions, site keys or salts: `setup.sh` sets the password you choose and generates new keys for each install.

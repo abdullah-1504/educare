@@ -10,7 +10,7 @@ This is a local Moodle prototype using synthetic accounts and data. It demonstra
 
 The program is one bilingual course of eight modules. Every module has the same six steps: Start here, Watch the session, Resources, Practice, Check your learning and Reflect. There are 13 session pages: one 90-minute session in each of modules 1–7, and six 45-minute segments in Public speaking (module 8). The provider has not supplied the actual recordings or companion files. Each session page says these assets are pending, except module 2's, which holds a short captioned **test sample**.
 
-Do not describe the recording requirement as complete. Do not describe the static cohort summary as a live Moodle Report Builder report, or claim that unperformed accessibility and device tests have passed.
+Do not describe the recording requirement as complete. The cohort report is live, but its figures come from five synthetic learners; do not claim that unperformed accessibility and device tests have passed.
 
 ## 2. Start and prepare the local demo
 
@@ -58,7 +58,7 @@ Do not describe the recording requirement as complete. Do not describe the stati
 - Open module 1 from the list on the right. Demo Learner 1 has completed all six steps; the page offers **Next module**.
 - In module 1 Start here, point out the short French passage: it stays in French in both languages and is marked so screen readers read it in French.
 - Show modules 3–6 with their opening dates (opening one shows Moodle's "not available yet" page), and the Public speaking segments, where only session 1 is open.
-- Show that items carry capability and tier tags (for example *capability: Planning*, *tier: Foundations* in module 2). Tag names are in English in both languages.
+- Show the tags on module 2: the chips under its title read **Capability: Planning** and **Level: Foundations** (in French, *Capacité : Planification*, *Niveau : Fondements*). Select a chip: **Explore by topic** opens, filtered to that tag, with every planning activity in the program by module and step. Change the filters and select **Apply filters**; locked modules show when they open.
 - Open the wellness seminars. They are never tracked: they have no completion mark and do not count toward progress.
 - Module 7 is not visible to learners: it is unpublished. Show it later as the reviewer.
 
@@ -66,7 +66,7 @@ Do not describe the recording requirement as complete. Do not describe the stati
 
 - Open a module's Watch the session page. Show its bilingual learning brief, planned duration, and pending-resource notice.
 - Explain that all 13 session pages are structured, but the actual external-provider recordings, captions, and transcripts are not available.
-- Module 2's session page holds a **test sample** with English and French caption tracks. It is restricted to the learner's cohort group. Do not count it as one of the 13 required recordings. Demonstrate caption-track selection only if the sample player loads correctly.
+- Module 2's session page holds a **test sample** with English and French caption tracks. It is restricted to the learners' organizations (each a Moodle group). Do not count it as one of the 13 required recordings. Demonstrate caption-track selection only if the sample player loads correctly.
 
 **Say:** “The course is ready to host the media. We still need the 13 provider recordings and their English/French caption and transcript files. We will not count sample clips as delivered sessions.”
 
@@ -91,19 +91,23 @@ Do not describe the recording requirement as complete. Do not describe the stati
 
 Use separate private windows and one account at a time. Each account's dashboard names its role and shows that role's tasks. The course header shows "Your access": what the account's permissions allow and what they don't. `scripts/apply-roles.php` sets these permissions from the client's account and roles tables. `scripts/check-roles.php` checks every cell of the roles table against each role's real access; run it before the demo (see section 4).
 
-- **Learner — `demo_learner`:** sees their own progress and "Continue learning", and the module 2 recording (their group). Should not see module 7, the cohort snapshot, the Participants page or anyone else's records.
+- **Learner — `demo_learner`:** sees their own progress and "Continue learning", and the module 2 recording (their organization). Should not see module 7, the cohort progress report, the Participants page or anyone else's records.
 - **Facilitator — `demo_facilitator`:** "Your role · Facilitator": open the course, **Cohort progress report**, Participants, post an announcement, schedule a session; can add and edit content. In editing mode, show that a session recording offers no Edit settings or Delete: only the content developer and administrators upload recordings. Verify that grades, logs, quiz reports and accommodations are not available.
-- **Content developer — `demo_content`:** "Your role · Content developer": course settings, question banks, content bank; can build quizzes, SCORM and H5P, and edit the session recordings. Verify that the cohort snapshot, Participants, grades and learner records are not available.
+- **Content developer — `demo_content`:** "Your role · Content developer": course settings, question banks, content bank; can build quizzes, SCORM and H5P, and edit the session recordings. Verify that the cohort progress report, Participants, grades and learner records are not available.
 - **Coach — `demo_coach`:** "Your role · Coach": course content, the module 2 recording and the **Cohort progress report** (group totals, no names). Verify that module 7, Participants and learner records are not available.
-- **Reviewer — `demo_reviewer`:** "Your role · Advisory Council reviewer": module 7, which is unpublished, to review before release. Verify that the recording, the cohort snapshot and learner records are not available.
-- **Accessibility specialist — `demo_accessibility`:** "Your role · Accessibility specialist": every item including the restricted recording, quiz preview. Verify that the cohort snapshot, learner records and accommodations are not available.
+- **Reviewer — `demo_reviewer`:** "Your role · Advisory Council reviewer": module 7, which is unpublished, to review before release. Verify that the recording, the cohort progress report and learner records are not available.
+- **Accessibility specialist — `demo_accessibility`:** "Your role · Accessibility specialist": every item including the restricted recording, quiz preview. Verify that the cohort progress report, learner records and accommodations are not available.
 - **Administrator — `demo_admin` or `demo_admin_2`:** "Your role · Administrator": accounts, reports, the cohort progress report, course management, the accommodation (extra time for Demo Learner 1). The only accounts besides the learner that see individual activity.
 
 If an account sees information outside its intended role, stop the demo of that scenario and record the result for correction. Do not infer privacy compliance from the role names alone.
 
-### 12:00–15:00 — Cohort summary and close
+### 12:00–15:00 — Cohort report and close
 
-- As an administrator, facilitator or coach, open **Cohort progress report** from the dashboard: the cohort snapshot and its CSV example (group totals, no names). Only those three roles can open it. Explain that this is static synthetic data, not a live Moodle Report Builder export.
+- As `demo_coach` (or a facilitator or administrator), open **Cohort progress report** from the dashboard. Point out the note: group totals only, no learner names, wellness seminars excluded.
+- The four figures: 5 organizations enrolled, modules completed "Fewer than 3 of 40", average module progress and recordings watched. Then the table: each module's organizations started and completed, and average progress. Modules 3–7 read "Not open yet".
+- Explain **"Fewer than 3"**: any figure based on one or two organizations or learners is hidden, so a small group can't be singled out (an administrator can change the threshold in the theme settings).
+- Filter by **Capability tag: Planning** and select **Apply filters**: only module 2 remains, and the figures above follow. Select **Export CSV** and open the file: the same rows, the same "Fewer than 3", no names.
+- The figures are live: they follow the same rules as each learner's own progress.
 - Summarize what is configured and what remains dependent on provider files or further testing.
 
 **Suggested closing:** “This local prototype demonstrates the planned bilingual course, role-based scenarios, assessments, and session structure. Provider media and several accessibility, reporting, and deployment checks remain outstanding before this can be represented as a complete production solution.”
@@ -132,9 +136,10 @@ Record each result as **Pass**, **Fail**, or **Not tested**. Include the browser
 
 - [ ] In the page editor, run the available accessibility checker for headings, alt text, contrast, and table captions.
 - [ ] Confirm whether the Brickfield whole-course checker is installed and run it before claiming whole-course checking.
-- [ ] Test a cohort CSV export with synthetic data. Label the current static summary accurately; do not call it a live Report Builder report.
+- [ ] Open the cohort progress report as each of the three roles, filter it, and export the CSV: same figures, no names, "Fewer than 3" where a group is small.
+- [ ] Run `scripts/check-report.php` (see `README.md`). It must end with "The cohort report counts as expected and names no one."
 - [ ] Run `scripts/check-roles.php` (see `README.md`). It must end with "Every role matches the client's roles table."
-- [ ] Repeat the role-boundary checks above in the browser, especially reviewer and coach access to individual learner records, recordings and the cohort snapshot.
+- [ ] Repeat the role-boundary checks above in the browser, especially reviewer and coach access to individual learner records, recordings and the cohort progress report.
 - [ ] Test the certificate's web page version with a screen reader and the keyboard, and print it.
 - [ ] Check the certificate PDF with accessibility tools before describing the PDF itself as accessible.
 
@@ -148,9 +153,9 @@ Record each result as **Pass**, **Fail**, or **Not tested**. Include the browser
 
 ## 5. RFP status to communicate accurately
 
-**Configured for this local demo:** one bilingual program course that shows one language at a time; eight modules with the same six steps; 13 bilingual session briefs with the planned durations; capability and tier tags on every item; opening dates and live-session calendar entries; an unpublished module for reviewer preview; a five-question check per module with immediate feedback, Save and leave, and the person's own time; the timed quiz with an administrator-only extra-time accommodation; private reflections; seven role accounts whose access matches the client's roles table (checked by `scripts/check-roles.php`); sample media restricted to a cohort group; wellness seminars excluded from tracking; a certificate that opens when all eight checks are complete, in the learner's language, with a verification code and an accessible web page version; and a cohort-summary/CSV example.
+**Configured for this local demo:** one bilingual program course that shows one language at a time; eight modules with the same six steps; 13 bilingual session briefs with the planned durations; capability and tier tags on every item, in both languages, with Explore by topic to filter by them; opening dates and live-session calendar entries; an unpublished module for reviewer preview; a five-question check per module with immediate feedback, Save and leave, and the person's own time; the timed quiz with an administrator-only extra-time accommodation; private reflections; seven role accounts whose access matches the client's roles table (checked by `scripts/check-roles.php`); five synthetic organizations as Moodle groups, with sample media restricted to them; wellness seminars excluded from tracking; a certificate that opens when all eight checks are complete, in the learner's language, with a verification code and an accessible web page version; and a live cohort progress report by module and tag, with filters, a CSV export, no names and small groups hidden.
 
-**Still pending or not fully verified:** the 13 actual provider recordings and companion files; real quiz questions for every module (placeholders now) and the module documents (generated placeholders now); full screen-reader, mobile, 200%/400% zoom, reduced-motion, and forced-colors testing; live Moodle Report Builder reporting; validation of the certificate PDF's accessibility (the web page version is provided); and production hosting, Canadian data residency, backups, and encryption evidence. The local demo does not prove these production requirements.
+**Still pending or not fully verified:** the 13 actual provider recordings and companion files; real quiz questions for every module (placeholders now) and the module documents (generated placeholders now); full screen-reader, mobile, 200%/400% zoom, reduced-motion, and forced-colors testing; validation of the certificate PDF's accessibility (the web page version is provided); and production hosting, Canadian data residency, backups, and encryption evidence. The local demo does not prove these production requirements.
 
 ## 6. After the demo
 

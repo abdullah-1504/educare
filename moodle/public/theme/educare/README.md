@@ -20,6 +20,8 @@ modified, and Moodle security updates apply as usual.
 | Module page | A module's own page, in the module layout: a card per step with the step's activities, then "Back to home" and "Next step". On a phone, the current step comes first | The course format `format_educare` (`course/format/educare`) chooses the page; `classes/local/module_page.php` → `templates/module_page.mustache` |
 | Quiz attempt ("Check your learning") | "Save and leave" in place of "Back"; a line naming the module, the number of questions and that answers save automatically; each question as a card with full-width answer rows; "Previous question" / "Next question"; in the navigation panel, numbered squares with a tick when answered, "1 of 5 answered" and **Your time** (the person's own total, or "No time limit") | `classes/output/mod_quiz_renderer.php` → `templates/quiz_meta`, `quiz_time`, `quiz_save_leave`; `amd/src/quiz_save_leave.js`, `quiz_keyboard.js`; `scss/post/_quiz.scss` |
 | Certificate, web page version | The program certificate as an HTML page: name, statement, date of completion, verification code and link, Print and Download the PDF. Before it is earned: each module's check, done or not | `certificate.php`, `classes/local/certificate.php` → `templates/certificate_web`, `certificate_locked`; `scss/post/_certificate.scss` |
+| Explore by topic | The program's activities by capability and level, grouped by module and step, with filters. The module band's tag chips open it, filtered to that tag | `explore.php`, `classes/local/explore.php`, `tags.php` → `templates/explore`, `filters`; `scss/post/_explore.scss` |
+| Cohort progress report | For administrators, facilitators and coaches: organizations enrolled, modules completed, average progress and recordings watched, then each module's organizations started and completed and average progress, filtered by module, capability and tier, with a CSV export. Group totals only, and "Fewer than 3" for small groups | `cohortreport.php`, `classes/local/cohort_report.php`, `organisations.php` → `templates/cohort_report`, `filters`, `glance`; `scss/post/_report.scss` |
 | Course home | A course header with summary, outline and "Your role". Tracked learners get a progress ring with a "Continue" button; every other role gets "Your access", what their permissions allow and don't | `templates/header_course.mustache` |
 | Course cards | Generated artwork for courses without an image | `classes/local/artwork.php` |
 | Course overview block | A progress bar next to Moodle's "% complete" text | `templates/block_myoverview/progress-bar.mustache` |
@@ -45,15 +47,13 @@ Two rows of the client's roles table have no Moodle capability, so the theme def
 
 `classes/local/access.php` is the one place that names them. Everything that applies or shows those rows reads
 them from there: `scripts/apply-roles.php`, the course header's "Your access", the dashboards' **Cohort progress
-report** action and `scripts/check-roles.php`. The live cohort report (chunk 7) and the recordings upload tool
-will use them too.
+report** action, the cohort report page (`access::can_view_cohort_report()`) and `scripts/check-roles.php`. The
+recordings upload tool will use them too.
 
 A page can't check a custom capability, so `access::gate()` guards an item with permission overrides in the
 item's own context. Every role that holds the program capability is allowed the item's capability, and every
 other role is prevented, including the authenticated-user and guest roles. Moodle grants a capability if any of
-a person's roles allows it, which is why the gate denies every other role.
-- **The cohort report** (the "Cohort snapshot" page, ID number `program-cohort-snapshot`): `mod/page:view`. The
-  page is published, so coaches, who don't see unpublished items, can open it. Its CSV download is covered too.
+a person's roles allows it, which is why the gate denies every other role. It guards
 - **The 13 session recordings** (ID numbers `m{N}-watch-session`, plus module 8's `...-session{n}`):
   `moodle/course:manageactivities`. Facilitators can't edit, replace or delete them.
 
@@ -84,6 +84,47 @@ service (`amd/src/coordinator_message.js`, a plain AMD module, so `amd/build` ho
 built with `grunt amd`; the same goes for `drawer_bounds.js`, `quiz_save_leave.js` and `quiz_keyboard.js`). Without JavaScript the form opens the conversation in Moodle's messaging page. The
 form shows only when Moodle's messaging rules allow the learner to write to the coordinator; otherwise the
 support form link replaces it.
+
+### Tags and Explore by topic
+Every step activity carries two tags, `capability: X` and `tier: Y` (`scripts/build-program.php` sets them).
+`classes/local/tags.php` is the one place that reads them: the tag `capability: Planning` gives the kind
+`capability` and the slug `planning`. Each value has a label in both languages (strings `tagcapability_{slug}`
+and `tagtier_{slug}`); a value added in Moodle without a string shows the tag's own text. The chips read
+"Capability: Planning" / "Capacité : planification" and "Level: Foundations".
+
+**Explore by topic** (`explore.php`, `classes/local/explore.php`) lists the program's activities by capability and
+level, grouped by module and step, with Done / Not started for learners. It lists what the person can see on the
+course page, plus items in a dated module that is not open yet, shown with when it opens; an item whose own
+restriction is hidden stays out. The filters are a plain GET form (`templates/filters.mustache`, shared with the
+cohort report), so they work without JavaScript; unknown values are ignored. Ways in: the chips in the module
+band (each opens Explore filtered to that tag), the rail's "All modules" card and the Program home's guides.
+
+### The cohort progress report
+`cohortreport.php?id=` (`classes/local/cohort_report.php`, `templates/cohort_report.mustache`) shows a cohort's
+progress by module and tag, as group totals with no names. Administrators, facilitators and coaches open it from
+their dashboard, or from the course's reports (`theme_educare_extend_navigation_course()` in `lib.php`); the page
+checks `access::can_view_cohort_report()` and refuses everyone else.
+
+The figures use the Program home's own rules (`learning::progress()` for each learner), so they always agree with
+what learners see:
+- **learners** are the people whose completion is tracked (`completion_info::get_tracked_users()`), so staff are
+  left out. Wellness seminars are never tracked, so they are never counted;
+- **organizations** are the groups in the course's grouping with the ID number `organisations`
+  (`classes/local/organisations.php`). Each counts its learners only;
+- per module, an organization has **started** when any of its learners has completed an activity, and
+  **completed** when all of them have completed every open activity. **Average progress** is the mean of each
+  learner's share of the module's open activities, rounded down. A module no learner can open yet reads
+  "Not open yet";
+- the tiles cover the modules the filters select: organizations enrolled, completed (organization, module) pairs
+  out of organizations × modules, the mean of the open modules' averages, and recordings watched.
+
+**Minimum group size:** a count from 1 to k−1 reads "Fewer than k", and an average over fewer than k learners reads
+"Fewer than k learners", so a small group can't be singled out. k is the **Cohort report minimum group size**
+setting (below). One formatter (`cohort_report::format()`) applies the rule to the page and to the export.
+
+The filters are module, capability and tier. **Export CSV** downloads the same rows, with the same filters and
+the same rule, through Moodle's data formats (`?download=csv`). `scripts/check-report.php` checks the counting
+rules, the demo's figures and that no learner is named.
 
 ### The module layout
 `config.php` gives Moodle's `course` and `incourse` page layouts the theme's `layout/module.php`. It asks
@@ -183,7 +224,8 @@ Re-compare these with their source after each Moodle upgrade.
 | `templates/module_layout.mustache`, `layout/module.php` | `theme/boost/templates/drawers.mustache`, `theme/boost/layout/drawers.php` | No course index, block drawer or drawer toggles; the band (header, chips, steps) above two columns, the content and the rail. The layout builds Boost's context minus the drawers |
 
 The Program home's and module layout's own templates (`program_home`, `glance`, `module_card`, `module_page`,
-`module_tracker`, `module_aside`, `module_nav`, `coordinator_form`) are not overrides.
+`module_tracker`, `module_aside`, `module_nav`, `coordinator_form`), and those of Explore by topic and the
+cohort report (`explore`, `filters`, `cohort_report`), are not overrides.
 
 The language switch is its own template, `templates/language_toggle.mustache`, rendered by
 `core_renderer::language_toggle()` (top bar) and `language_toggle_full()` (footer and login). It uses core's
@@ -197,6 +239,8 @@ no language menu in the top bar (only in the user menu).
 - **About the program**: the link above the login card. The default is the site home.
 - **Program coordinator**: the username of the person who receives learners' messages from the Program home.
   Learners can only write to someone who shares a course with them. `apply-theme.php` sets `demo_admin_2`.
+- **Cohort report minimum group size**: figures based on fewer organizations or learners than this read
+  "Fewer than …" in the cohort report and its export. From 2 to 10; the default is 3.
 
 The logo is core's (*Appearance › Logos*). `scripts/apply-theme.php` sets `pix/logo-mark.svg` there when the
 site has no logo yet. The accessibility statement is a Page on the site home with the ID number
@@ -222,6 +266,8 @@ site has no logo yet. The accessibility statement is a Page on the site home wit
 | `scss/post/_pages.scss` | Every other page: the page header and its rule; data tables and long forms as white sheets; the profile banner; preferences, site administration and settings pages; calendar; course catalogue; forum and certificate pages; messaging and the notification popovers |
 | `scss/post/_quiz.scss` | The quiz page's facts; during an attempt, the question cards, answer rows, navigation squares and Your time; the attempt summary |
 | `scss/post/_certificate.scss` | The certificate's web page version, and its print styles |
+| `scss/post/_explore.scss` | The filter form (shared with the cohort report), tag chips and Explore by topic's list |
+| `scss/post/_report.scss` | The cohort report: the export button row, the privacy note and the table, which scrolls on its own on a phone |
 | `scss/post/_a11y.scss` | Breakpoints, touch targets, reduced motion, forced colours |
 
 To change a colour or size, edit `_tokens.scss`, then purge caches with

@@ -21,6 +21,7 @@ use moodle_url;
 use navigation_node;
 use pix_icon;
 use theme_educare\local\learning;
+use theme_educare\local\module_shell;
 
 /**
  * Hook callbacks of the EduCare theme.
@@ -35,8 +36,8 @@ class hook_callbacks {
      * The Learning Hub's top links: "Home" (the dashboard) and "My modules" (the program course).
      *
      * Site home and My courses are removed by the theme config ($THEME->removedprimarynavitems), so this only
-     * renames one node and adds one. Hooks run whatever the site theme is, so this does nothing unless the
-     * page uses EduCare.
+     * renames one node and adds one. "My modules" is the current tab on every page in the module layout. Hooks
+     * run whatever the site theme is, so this does nothing unless the page uses EduCare.
      *
      * @param primary_extend $hook
      */
@@ -66,6 +67,9 @@ class hook_callbacks {
             // Before Site administration, which core adds last.
             $before = $primary->find('siteadminnode', null) ? 'siteadminnode' : null;
             $primary->add_node($node, $before);
+            if ($PAGE->course->id == $course->id && module_shell::for_page($PAGE)) {
+                $PAGE->set_primary_active_tab('mymodules');
+            }
         }
     }
 }

@@ -308,6 +308,49 @@ class program {
     }
 
     /**
+     * The person's current module, where "My modules" opens: the module of their next step, or else the
+     * Program home's current module (the first in progress, or the first). Only a module that gets the module
+     * page counts; failing that, the first module that does.
+     *
+     * @param stdClass $course
+     * @param int $userid
+     * @return section_info|null None when no module gets the module page (the course page stays).
+     */
+    public static function current_module(stdClass $course, int $userid): ?section_info {
+        $progress = learning::progress($course, $userid);
+        [$modulesections] = self::module_sections(get_fast_modinfo($course, $userid));
+        $next = self::next_cm($course, $progress, $userid);
+        $number = $next ? learning::place($next)['module']->section :
+            array_key_first(array_filter(self::modules($course, $modulesections, $progress, null),
+                fn(array $module) => !empty($module['current'])));
+
+        $first = $number !== null && isset($modulesections[$number]) ? [$modulesections[$number]] : [];
+        foreach (array_merge($first, $modulesections) as $section) {
+            if (module_page::applies($section)) {
+                return $section;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * The activity of the next step: the first unfinished activity, or the first activity for someone who has
+     * not started.
+     *
+     * @param stdClass $course
+     * @param array|null $progress From learning::progress().
+     * @param int $userid
+     * @return cm_info|null
+     */
+    private static function next_cm(stdClass $course, ?array $progress, int $userid): ?cm_info {
+        $cm = $progress['next'] ?? null;
+        if (!$cm && ($progress['done'] ?? 0) == 0) {
+            $cm = learning::first_activity($course, $userid);
+        }
+        return $cm;
+    }
+
+    /**
      * The next step: the first unfinished activity, or the first activity for someone who has not started.
      *
      * @param stdClass $course
@@ -316,11 +359,8 @@ class program {
      * @return array|null
      */
     private static function next_step(stdClass $course, ?array $progress, int $userid): ?array {
-        $cm = $progress['next'] ?? null;
+        $cm = self::next_cm($course, $progress, $userid);
         $started = ($progress['done'] ?? 0) > 0;
-        if (!$cm && !$started) {
-            $cm = learning::first_activity($course, $userid);
-        }
         if (!$cm) {
             return null;
         }

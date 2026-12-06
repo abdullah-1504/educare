@@ -43,9 +43,6 @@ class access {
     /** Uploading and replacing the session recordings and their captions. */
     public const MANAGERECORDINGS = 'theme/educare:managerecordings';
 
-    /** The idnumber of the static cohort snapshot that the live report replaces (removed by the build script). */
-    public const COHORTREPORT = 'program-cohort-snapshot';
-
     /** Session recordings' idnumbers: "m{module}-watch-session", or "...-session{n}" for a module's segments. */
     protected const RECORDING = '/^m\d+-watch-session\d*$/';
 

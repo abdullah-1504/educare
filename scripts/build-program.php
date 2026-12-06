@@ -14,8 +14,9 @@
 //  - Items carry the client's metadata as tags: "capability: X", "tier: Y", and "type: session" or
 //    "type: template".
 //  - Existing items that carry demo data are kept and moved: the captioned recording (M2), the timed quiz
-//    with the extra-time override for one learner (M1), the announcements forum, the certificate and the
-//    static cohort snapshot. The old placeholder pages are removed.
+//    with the extra-time override for one learner (M1), the announcements forum and the certificate. The old
+//    placeholder pages are removed, and so is the static cohort snapshot: the live report replaces it
+//    (theme/educare/cohortreport.php).
 //  - Each module's check has five questions (placeholders until the curriculum developer writes them), gives
 //    feedback after each answer and is complete when submitted. The program is complete when all eight checks
 //    are, and the certificate opens then, in the learner's language.
@@ -904,13 +905,12 @@ $recordingcondition = \availability_grouping\condition::get_json($organisationsi
 // Existing items that carry demo data keep their history: they are given idnumbers on the first run.
 adopt_cm($course, 1, 'program-announcements');
 adopt_cm($course, 8, 'program-certificate');
-adopt_cm($course, 6, 'program-cohort-snapshot');
+adopt_cm($course, 6, 'program-cohort-snapshot');  // Only so the clean-up below finds it by idnumber.
 adopt_cm($course, 3, 'm2-watch-session');
 adopt_cm($course, 7, 'm1-check-quiz');
 adopt_cm($course, 4, 'wellness-january');
 rename_cm($course, 'program-announcements', ml('Announcements', 'Annonces'));
 rename_cm($course, 'program-certificate', ml('Certificate of completion', 'Certificat de réussite'));
-rename_cm($course, 'program-cohort-snapshot', ml('Cohort snapshot', 'Aperçu de cohorte'));
 
 // ---- Section 0: program home. ----
 cli_writeln('Program home');
@@ -934,29 +934,8 @@ $guide = ensure_cm($course, 'program-guide', 'page', 0, [
     ),
     'contentformat' => FORMAT_HTML,
 ], [], ['display' => RESOURCELIB_DISPLAY_OPEN, 'printintro' => 0, 'printlastmodified' => 0]);
-// The cohort snapshot: the existing synthetic example and its CSV, until the live report (Report Builder) replaces
-// it. Who may open it is set by scripts/apply-roles.php: administrators, facilitators and coaches.
-if ($snapshot = find_cm($course->id, 'program-cohort-snapshot')) {
-    $row = fn(string $item, string $done) => "<tr><th scope=\"row\">{$item}</th><td>{$done}</td><td>5</td></tr>";
-    $DB->set_field('page', 'content', ml(
-        '<p>Group totals only: no learner names or individual records. This is an example with synthetic figures; ' .
-            'the live report, by module and tag, will replace it. Wellness seminars are never tracked.</p>' .
-            '<table class="table"><caption>Five synthetic learner accounts</caption><thead><tr>' .
-            '<th scope="col">Learning item</th><th scope="col">Completed</th><th scope="col">Cohort</th></tr></thead>' .
-            '<tbody>' . $row('Lesson 1', '4') . $row('Session video', '2') . $row('Wellness seminar', 'Not tracked') .
-            '</tbody></table><p><a href="@@PLUGINFILE@@/cohort-progress.csv">Download the totals (CSV)</a></p>',
-        '<p>Totaux de groupe seulement : aucun nom ni dossier individuel. Il s\'agit d\'un exemple aux données ' .
-            'fictives; le rapport en direct, par module et par étiquette, le remplacera. Les séminaires bien-être ne ' .
-            'sont jamais suivis.</p>' .
-            '<table class="table"><caption>Cinq comptes fictifs d\'apprenants</caption><thead><tr>' .
-            '<th scope="col">Élément d\'apprentissage</th><th scope="col">Terminés</th><th scope="col">Cohorte</th>' .
-            '</tr></thead><tbody>' . $row('Leçon 1', '4') . $row('Vidéo de séance', '2') .
-            $row('Séminaire bien-être', 'Non suivi') . '</tbody></table>' .
-            '<p><a href="@@PLUGINFILE@@/cohort-progress.csv">Télécharger les totaux (CSV)</a></p>'
-    ), ['id' => $snapshot->instance]);
-}
 $home = [];
-foreach (['program-announcements', 'program-guide', 'program-certificate', 'program-cohort-snapshot'] as $idnumber) {
+foreach (['program-announcements', 'program-guide', 'program-certificate'] as $idnumber) {
     if ($cm = find_cm($course->id, $idnumber)) {
         $home[] = $cm;
     }
@@ -1305,6 +1284,11 @@ foreach (get_fast_modinfo($course)->get_cms() as $cm) {
         formatactions::cm($course->id)->delete($cm->id);
         cli_writeln("  removed old page: {$cm->name}");
     }
+}
+// The static cohort snapshot and its CSV: the live report replaces them.
+if ($snapshot = find_cm($course->id, 'program-cohort-snapshot')) {
+    formatactions::cm($course->id)->delete($snapshot->id);
+    cli_writeln('  removed the static cohort snapshot');
 }
 // The single group that restricted the recordings before the organizations had groups of their own.
 foreach ($DB->get_records('groups', ['courseid' => $course->id, 'idnumber' => '']) as $group) {

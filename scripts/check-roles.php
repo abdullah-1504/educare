@@ -55,7 +55,6 @@ $cmid = function(string $idnumber) use ($DB, $course): int {
 $published = $cmid('m1-start-goals');
 $unpublished = $cmid('m7-start-goals');
 $recording = $cmid('m2-watch-session');
-$report = $cmid(access::COHORTREPORT);
 $quiz = context_module::instance($cmid('m1-check-quiz'));
 $recordingcontext = context_module::instance($recording);
 
@@ -77,8 +76,7 @@ $checks = [
     'Preview unpublished modules' => fn($u) => opens($course, $unpublished, $u),
     'Watch session recordings' => fn($u) => opens($course, $recording, $u),
     'See learner progress and records' => fn($u) => has_capability('moodle/grade:viewall', $context, $u),
-    'Cohort-level reports (no names)' => fn($u) => has_capability(access::VIEWCOHORTREPORT, $context, $u)
-        && opens($course, $report, $u),
+    'Cohort-level reports (no names)' => fn($u) => access::can_view_cohort_report($course, $u),
     'See or set accommodations' => fn($u) => has_capability('mod/quiz:manageoverrides', $quiz, $u),
     'Create and edit course content' => fn($u) => has_capability('moodle/course:manageactivities', $context, $u),
     'Upload recordings and captions' => fn($u) => has_capability(access::MANAGERECORDINGS, $context, $u)

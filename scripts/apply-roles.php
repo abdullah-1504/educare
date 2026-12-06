@@ -23,8 +23,8 @@
 // developer).
 //
 // Part 1 sets the role definitions (system context). Privacy limits are set as "prohibit", which no course or
-// activity override can undo. Part 2 guards the program items those two rows are about, so it runs after
-// scripts/build-program.php. No user, enrolment or learner data is touched.
+// activity override can undo. Part 2 guards the session recordings, so it runs after scripts/build-program.php;
+// the cohort report page checks its capability itself. No user, enrolment or learner data is touched.
 
 define('CLI_SCRIPT', true);
 require('/var/www/html/config.php');
@@ -212,29 +212,17 @@ cli_writeln('EduCare role permissions applied.');
 // Each is guarded by a program capability, so only the roles that hold it get past: see access::gate().
 $course = $DB->get_record('course', ['shortname' => 'EDUCARE-DEMO']);
 $modinfo = $course ? get_fast_modinfo($course) : null;
-$report = null;
-foreach ($modinfo ? $modinfo->get_cms() : [] as $cm) {
-    if ($cm->idnumber === access::COHORTREPORT) {
-        $report = $cm;
-    }
-}
-if (!$report) {
+$recordings = $modinfo ? access::recordings($modinfo) : [];
+if (!$recordings) {
     cli_writeln('The program course is not built yet: run scripts/build-program.php, then this script again.');
     exit(0);
 }
 
-// The cohort report: only roles with cohort-level reports open it (its CSV download included). It is then
-// published, so that roles which do not see unpublished items, such as coaches, can open it too.
-access::gate(context_module::instance($report->id), 'mod/page:view', access::VIEWCOHORTREPORT);
-if (!$report->visible) {
-    set_coursemodule_visible($report->id, 1);
-}
-
-// The session recordings: only roles that upload recordings may edit, replace or delete them.
-$recordings = access::recordings($modinfo);
+// The session recordings: only roles that upload recordings may edit, replace or delete them. (The cohort report
+// needs no item of its own: its page checks access::VIEWCOHORTREPORT itself.)
 foreach ($recordings as $cm) {
     access::gate(context_module::instance($cm->id), 'moodle/course:manageactivities', access::MANAGERECORDINGS);
 }
 
 accesslib_clear_all_caches(true);
-cli_writeln(sprintf('Program items guarded: the cohort report and %d session recordings.', count($recordings)));
+cli_writeln(sprintf('Program items guarded: %d session recordings.', count($recordings)));

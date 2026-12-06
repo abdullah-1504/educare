@@ -176,7 +176,8 @@ class cohort_report {
                 }
             }
             $open = !empty($shares);
-            $average = $open ? (int) floor(array_sum($shares) / count($shares) * 100) : null;
+            // Rounded down, after rounding away floating-point error (0.29 * 100 is 28.999...).
+            $average = $open ? (int) floor(round(array_sum($shares) / count($shares) * 100, 6)) : null;
             $modules[$num] = [
                 'open' => $open,
                 'learners' => count($shares),

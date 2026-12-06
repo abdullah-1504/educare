@@ -75,39 +75,93 @@
     }
 }
 
-// Primary links as pills; the current page is filled teal.
+// Primary links (Home, My modules) as large buttons, easy to read and to tap: 18px semi-bold text, at least
+// 44px tall (WCAG 2.5.5). The current page is filled with the logo's teal and white text (7.3:1); the others
+// are dark text on a light teal (14:1).
+// The design system's colour variables are set as well as the rules below: Boost colours the current pill,
+// which links to the page it is on and so is always :visited, from --mds-bg-nav-pill-selected with a more
+// specific rule (theme/boost/scss/moodle/primarynavigation.scss), which otherwise left white text on light grey.
+$edu-nav-pill-hover: mix($edu-brand, $edu-brand-tint, 14%); // Dark text on it 11:1.
+
+.primary-navigation {
+    --mds-bg-nav-pill-selected: #{$edu-brand};
+    --mds-bg-nav-pill-hover: #{$edu-nav-pill-hover};
+    --mds-bg-nav-pill-pressed: #{$edu-nav-pill-hover};
+}
+
 .primary-navigation .navigation {
     .more-nav {
         gap: $edu-space-2;
     }
 
-    .mds-nav-pill {
+    .mds-nav-pill,
+    .mds-nav-pill:visited {
         display: inline-flex;
         align-items: center;
-        min-height: 2.5rem;
+        min-height: 2.75rem;
         margin: auto 0;
         padding: 0 $edu-space-4;
         border: 0;
         border-radius: $edu-radius;
-        background-color: $edu-brand-wash;
-        color: $edu-brand-strong;
-        font-weight: $edu-weight-bold;
+        background-color: $edu-brand-tint;
+        color: $edu-ink;
+        font-size: 1.125rem;
+        font-weight: $edu-weight-semibold;
         transition: $edu-transition;
+    }
+
+    // The label carries the design system's own small, medium-weight type: it follows the button instead.
+    .mds-nav-pill__label {
+        font-size: inherit;
+        font-weight: inherit;
+        line-height: $edu-line-height-tight;
+        color: inherit;
+    }
+
+    .mds-nav-pill:hover:not(.mds-nav-pill--selected) {
+        background-color: $edu-nav-pill-hover;
+        color: $edu-ink;
+    }
+
+    .mds-nav-pill.mds-nav-pill--selected,
+    .mds-nav-pill.mds-nav-pill--selected:visited {
+        background-color: $edu-brand;
+        color: #fff;
 
         &:hover {
-            background-color: $edu-brand-tint;
-            color: $edu-brand-deep;
-        }
-
-        &.mds-nav-pill--selected {
-            background-color: $edu-brand;
+            background-color: $edu-brand-strong;
             color: #fff;
         }
+    }
 
-        // The design system marks the current item with a dot; the filled pill replaces it.
-        .mds-nav-pill__indicator {
-            display: none;
-        }
+    // The design system marks the current item with a dot; the filled button replaces it.
+    .mds-nav-pill__indicator {
+        display: none;
+    }
+}
+
+// The same links in the drawer that replaces them on phones and tablets: 18px semi-bold rows at least 44px tall,
+// the current page filled with the logo's teal and white text.
+#theme_boost-drawers-primary .list-group-item {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: $edu-ink;
+    font-size: 1.125rem;
+    font-weight: $edu-weight-semibold;
+
+    &:hover,
+    &:focus {
+        background-color: $edu-brand-tint;
+        color: $edu-ink;
+    }
+
+    &.active,
+    &.active:hover,
+    &.active:focus {
+        border-color: $edu-brand;
+        background-color: $edu-brand;
+        color: #fff;
     }
 }
 

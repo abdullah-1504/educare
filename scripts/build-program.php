@@ -3,7 +3,7 @@
 // admin/cli/upgrade.php has installed filter_multilang2 and the Learning Hub plugins. scripts/apply-roles.php
 // runs after it: it sets who may open or edit some of the items built here.
 //
-// Builds the Black Opportunity Fund Learning Hub program in the demo course (EDUCARE-DEMO): one bilingual
+// Builds the Black Opportunity Learning Hub program in the demo course (EDUCARE-DEMO): one bilingual
 // course of eight modules, each with the same six steps (Start here, Watch the session, Resources, Practice,
 // Check your learning, Reflect), plus the program home section and the untracked wellness seminars.
 //
@@ -759,8 +759,8 @@ function ensure_certificate(stdClass $course, cm_info $cm, array $checks): void 
         ['Introduction', 'text', 85, ['text' => ml('Presented to', 'Remis à')] + $style(14, '#333333')],
         ['Recipient', 'studentname', 100, $style(24, '#000000')],
         ['Completion statement', 'text', 130, ['text' => ml(
-            'for completing the eight modules of the Black Opportunity Fund leadership program',
-            'pour avoir terminé les huit modules du programme de leadership du Black Opportunity Fund'
+            'for completing the eight modules of the Black Opportunity Learning Hub',
+            'pour avoir terminé les huit modules du Centre d\'apprentissage Black Opportunity'
         )] + $style(14, '#333333')],
         ['Completion date', 'date', 165, ['dateitem' => '-2', 'dateformat' => 'strftimedate'] + $style(14, '#333333')],
         ['Verification label', 'text', 240, ['text' => ml('Verification code', 'Code de vérification')] +
@@ -928,7 +928,7 @@ filter_set_applies_to_strings('multilang2', true);
 // The course itself.
 $DB->update_record('course', (object) [
     'id' => $course->id,
-    'fullname' => ml('Black Opportunity Fund leadership program', 'Programme de leadership du Black Opportunity Fund'),
+    'fullname' => ml('Black Opportunity Learning Hub', 'Centre d\'apprentissage Black Opportunity'),
     'summary' => ml('<p>Eight modules for the leaders of five participating organizations. Every module has the same ' .
         'six steps, so you always know where things are. Learn at your own pace, in English or French.</p>',
         '<p>Huit modules pour les leaders de cinq organisations participantes. Chaque module comporte les mêmes six ' .

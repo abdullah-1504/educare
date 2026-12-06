@@ -1,6 +1,6 @@
 # EduCare theme (`theme_educare`)
 
-The look of the **Black Opportunity Fund Learning Hub**: warm paper, a deep teal, an amber highlight, and
+The look of the **Black Opportunity Learning Hub**: warm paper, a deep teal, an amber highlight, and
 **Atkinson Hyperlegible Next** for all text. It follows the client's clickable prototype.
 
 It is a **child of Boost**. Boost's layouts, and every template except those listed below, are used
@@ -11,7 +11,7 @@ modified, and Moodle security updates apply as usual.
 
 | Where | What | How |
 |---|---|---|
-| Top bar | The logo and "Black Opportunity Fund · Learning Hub" (translated). Two links: **Home** (the dashboard) and **My modules** (the program course). The language switch is one link to the other language | `templates/theme_boost/navbar.mustache`, `classes/hook_callbacks.php`, `config.php` |
+| Top bar | The logo and "Black Opportunity · Learning Hub" (translated). Two links: **Home** (the dashboard) and **My modules** (the program course), as buttons at least 44px tall with 18px semi-bold text: the current page filled with the logo's teal and white text, the other dark text on light teal (the same in the phone drawer). The language switch is one link to the other language | `templates/theme_boost/navbar.mustache`, `classes/hook_callbacks.php`, `config.php` |
 | Footer | A visible band with support hours, the accessibility statement and the language switch, then everything Boost's footer shows (help and support links, login information, data-privacy links, "Powered by Moodle") | `templates/theme_boost/footer.mustache` |
 | Side drawers | On wide screens the course index and the block drawer start level with the page content and always end above the footer, as the page scrolls or changes size | `lib.php` (`theme_educare_page_init()`) loads `amd/src/drawer_bounds.js`; `scss/post/_shell.scss` |
 | Login | One centred card with core's login form, "About the program" and the language switch above it, and a help panel below it. A site's own login instructions (`auth_instructions`) replace the help text | `templates/core/login_layout.mustache` |
@@ -262,7 +262,13 @@ no language menu in the top bar (only in the user menu).
 
 The logo is core's (*Appearance › Logos*). `scripts/apply-theme.php` sets `pix/logo-mark.svg` there when the
 site has no logo yet. The accessibility statement is a Page on the site home with the ID number
-`site-accessibility`, which the footer links to. The program team edits it in Moodle.
+`site-accessibility`, which the footer links to. The program team edits it in Moodle; `apply-theme.php` gives it
+the client's text once per `STATEMENT_VERSION`, so raise that constant when the text in the script changes.
+
+Display settings are the Accessibility plugin's (`local/accessibility`). `apply-theme.php` chooses its features
+and names its menu entry, close and reset buttons ("Display settings", "Reset to default") through Language
+customisation, once per `DISPLAY_SETTINGS_VERSION`. `scss/post/_a11y.scss` keeps the panel's title readable on
+its header.
 
 ## Design system
 

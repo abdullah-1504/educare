@@ -1,6 +1,6 @@
-# EduCare Moodle demo: Black Opportunity Fund Learning Hub
+# EduCare Moodle demo: Black Opportunity Learning Hub
 
-A local Moodle 5.3 prototype of the Black Opportunity Fund Learning Hub: one bilingual (English / Canadian French) leadership program, with synthetic accounts and data, packaged to run on any computer with Docker. The presenter walkthrough and test checklist are in [DEMO-TEST-MANUAL.md](DEMO-TEST-MANUAL.md).
+A local Moodle 5.3 prototype of the Black Opportunity Learning Hub: one bilingual (English / Canadian French) leadership program, with synthetic accounts and data, packaged to run on any computer with Docker. The presenter walkthrough and test checklist are in [DEMO-TEST-MANUAL.md](DEMO-TEST-MANUAL.md).
 
 ## The program
 
@@ -98,12 +98,13 @@ export COMPOSE_PROJECT_NAME=educare2 MOODLE_DOCKER_WEB_PORT=127.0.0.1:8086
 | `moodle/public/theme/educare/` | The EduCare theme: the Learning Hub look, top bar, footer, login page, Program home, the module layout (the six steps at the top and every module on the right, on every page inside a module), module page, course headers, the quiz attempt page and the certificate's web page version (see its README) |
 | `moodle/public/course/format/educare/` | The Learning Hub modules course format: Custom sections, where a module opens as the module page and "My modules" opens the person's current module (see its README) |
 | `moodle/public/filter/multilang2/` | The [Multi-Language Content (v2)](https://moodle.org/plugins/filter_multilang2) filter, 2.0.5.5, which shows the course content in one language at a time |
+| `moodle/public/local/accessibility/` | The [Accessibility](https://moodle.org/plugins/local_accessibility) plugin, 3.0.9, unchanged: **Display settings** on every page, the sign-in page included (text size, font with a dyslexia-friendly choice, line, letter and word spacing, colours, link highlighting, hiding or dimming images, stopping motion, and Reset to default). `apply-theme.php` turns on those features and turns off the plugin's others (*Site administration › Plugins › Local plugins › Accessibility › Manage features*) |
 | `scripts/build-program.php` | Builds the program course from the loaded demo data: sections, the six steps, tags, dates, calendar sessions, the five organizations, each module's five-question check (complete when graded, with immediate feedback), the program's completion (all eight checks), the certificate (open once they are complete, one language at a time, with a date and verification code), and the demo learners' progress |
-| `scripts/apply-roles.php`, `scripts/apply-theme.php` | Role permissions from the client's account and roles tables; the theme and site settings |
+| `scripts/apply-roles.php`, `scripts/apply-theme.php` | Role permissions from the client's account and roles tables; the theme and site settings, the accessibility statement and Display settings (each of these two once per version, so later edits in Moodle are kept) |
 | `scripts/check-roles.php` | Checks each role's real access against the client's roles table, cell by cell |
 | `scripts/check-report.php` | Checks the cohort report: its counting rules, the demo's figures with the minimum group size, and that no learner is named |
 | `setup.sh`, `env.sh`, `scripts/` | Setup and environment |
 
 All accounts and data are synthetic. The exported database contains no passwords, sessions, site keys or salts: `setup.sh` sets the password you choose and generates new keys for each install.
 
-Moodle, moodle-docker, mod_customcert and filter_multilang2 are GPL v3; see their own licence files. The Atkinson Hyperlegible Next font is under the SIL Open Font License 1.1.
+Moodle, moodle-docker, mod_customcert, filter_multilang2 and local_accessibility are GPL v3; see their own licence files. The Atkinson Hyperlegible Next font is under the SIL Open Font License 1.1; the fonts local_accessibility includes are listed with their licences in its `thirdpartylibs.xml`.

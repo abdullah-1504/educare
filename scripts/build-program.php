@@ -36,10 +36,12 @@ require_once($CFG->dirroot . '/course/modlib.php');
 require_once($CFG->dirroot . '/calendar/lib.php');
 require_once($CFG->libdir . '/questionlib.php');
 require_once($CFG->dirroot . '/mod/quiz/locallib.php');
+require_once($CFG->dirroot . '/group/lib.php');
 
 use core_availability\tree;
 use core_courseformat\formatactions;
 use mod_quiz\question\display_options;
+use theme_educare\local\organisations;
 
 \core\session\manager::set_user(get_admin());
 
@@ -794,6 +796,65 @@ function ensure_certificate(stdClass $course, cm_info $cm, array $checks): void 
     }
 }
 
+/**
+ * The participating organizations: one group each, in the grouping the theme reports on (see
+ * theme_educare\local\organisations). The demo has five synthetic organizations with one learner each, in user
+ * order. Groups and grouping are matched by ID number, so running this again changes nothing.
+ *
+ * @param stdClass $course
+ * @param stdClass[] $learners The synthetic learners, in user order.
+ * @return int The grouping's id.
+ */
+function ensure_organisations(stdClass $course, array $learners): int {
+    global $DB;
+
+    $grouping = $DB->get_record('groupings', ['courseid' => $course->id, 'idnumber' => organisations::GROUPING]);
+    $groupingdata = (object) [
+        'courseid' => $course->id,
+        'idnumber' => organisations::GROUPING,
+        'name' => ml('Organizations', 'Organisations'),
+        'description' => ml('<p>One group per participating organization. The cohort report counts organizations ' .
+            'from these groups.</p>', '<p>Un groupe par organisation participante. Le rapport de cohorte compte les ' .
+            'organisations à partir de ces groupes.</p>'),
+        'descriptionformat' => FORMAT_HTML,
+    ];
+    if ($grouping) {
+        groups_update_grouping((object) (['id' => $grouping->id] + (array) $groupingdata));
+        $groupingid = (int) $grouping->id;
+    } else {
+        $groupingid = (int) groups_create_grouping($groupingdata);
+        cli_writeln('  created the Organizations grouping');
+    }
+
+    foreach (array_values($learners) as $i => $learner) {
+        $n = $i + 1;
+        $idnumber = "org-{$n}";
+        $groupdata = (object) [
+            'courseid' => $course->id,
+            'idnumber' => $idnumber,
+            'name' => ml("Synthetic organization {$n}", "Organisation fictive {$n}"),
+            'description' => '',
+            'descriptionformat' => FORMAT_HTML,
+        ];
+        if ($group = $DB->get_record('groups', ['courseid' => $course->id, 'idnumber' => $idnumber])) {
+            groups_update_group((object) (['id' => $group->id] + (array) $groupdata));
+            $groupid = (int) $group->id;
+        } else {
+            $groupid = (int) groups_create_group($groupdata);
+            cli_writeln("  created {$idnumber}");
+        }
+        groups_assign_grouping($groupingid, $groupid);
+        // Each synthetic learner belongs to exactly one organization: their own.
+        foreach (groups_get_members($groupid, 'u.id') as $member) {
+            if ((int) $member->id !== (int) $learner->id) {
+                groups_remove_member($groupid, $member->id);
+            }
+        }
+        groups_add_member($groupid, $learner->id);
+    }
+    return $groupingid;
+}
+
 // =====================================================================================================
 // Build.
 // =====================================================================================================
@@ -828,20 +889,17 @@ if ($course->format !== 'educare') {
 }
 course_create_sections_if_missing($course, range(0, 9));
 
-// The group whose members may watch recordings: the one the existing recording is restricted to.
-$recordinggroupid = 0;
-$recording = $DB->get_record('course_modules', ['id' => 3, 'course' => $course->id]);
-if ($recording && $recording->availability) {
-    foreach (json_decode($recording->availability)->c ?? [] as $condition) {
-        if (($condition->type ?? '') === 'group') {
-            $recordinggroupid = (int) $condition->id;
-        }
-    }
-}
-if (!$recordinggroupid) {
-    $recordinggroupid = (int) $DB->get_field_sql('SELECT MIN(id) FROM {groups} WHERE courseid = ?', [$course->id]);
-}
-$groupcondition = \availability_group\condition::get_json($recordinggroupid);
+// The synthetic learners, in user order: one per organization, and the demo progress below follows the same order.
+$learners = array_values(get_role_users(
+    $DB->get_field('role', 'id', ['shortname' => 'educare_demo_learner']) ?: 0,
+    $context, false, 'u.id, u.username', 'u.id ASC'
+));
+
+// The participating organizations, one group each. Only their members may watch the recordings; roles that see
+// every group (facilitators, coaches, administrators) may too.
+cli_writeln('Organizations');
+$organisationsid = ensure_organisations($course, $learners);
+$recordingcondition = \availability_grouping\condition::get_json($organisationsid);
 
 // Existing items that carry demo data keep their history: they are given idnumbers on the first run.
 adopt_cm($course, 1, 'program-announcements');
@@ -966,7 +1024,7 @@ foreach ($modules as $num => $module) {
                 if (isset($module['sessions'])) {
                     foreach ($module['sessions'] as $i => [$title, $brief, $date]) {
                         $n = $i + 1;
-                        $conditions = [$groupcondition];
+                        $conditions = [$recordingcondition];
                         $show = [false];
                         if ($date) {
                             $conditions[] = \availability_date\condition::get_json('>=', $opens($date));
@@ -1013,7 +1071,7 @@ foreach ($modules as $num => $module) {
                     'name' => $name,
                     'content' => $content,
                     'contentformat' => FORMAT_HTML,
-                ], $watchcompletion + ['availability' => all_of([$groupcondition], [false])],
+                ], $watchcompletion + ['availability' => all_of([$recordingcondition], [false])],
                     ['display' => RESOURCELIB_DISPLAY_OPEN, 'printintro' => 0, 'printlastmodified' => 0]);
                 $items[] = $cm;
                 $tagged[$cm->id] = ['type: session'];
@@ -1248,6 +1306,13 @@ foreach (get_fast_modinfo($course)->get_cms() as $cm) {
         cli_writeln("  removed old page: {$cm->name}");
     }
 }
+// The single group that restricted the recordings before the organizations had groups of their own.
+foreach ($DB->get_records('groups', ['courseid' => $course->id, 'idnumber' => '']) as $group) {
+    if (str_contains($group->name, 'Synthetic organization cohort')) {
+        groups_delete_group($group);
+        cli_writeln('  removed the old group: Synthetic organization cohort');
+    }
+}
 foreach ($legacytags as $name) {
     if ($tag = core_tag_tag::get_by_name(core_tag_collection::get_default(), $name)) {
         core_tag_tag::delete_tags([$tag->id]);
@@ -1261,10 +1326,6 @@ refresh_modinfo($course->id);
 if (!get_config('core', 'educaredemo_progressseeded')) {
     cli_writeln('Seeding demo progress');
     $completion = new completion_info($course);
-    $learners = array_values(get_role_users(
-        $DB->get_field('role', 'id', ['shortname' => 'educare_demo_learner']) ?: 0,
-        $context, false, 'u.id, u.username', 'u.id ASC'
-    ));
     // Start from a clean slate for the synthetic learners only, so every setup shows the same picture.
     foreach ($learners as $learner) {
         $DB->delete_records_select('course_modules_completion',

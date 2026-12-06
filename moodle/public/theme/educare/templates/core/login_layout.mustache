@@ -20,8 +20,8 @@
     Login page layout.
 
     EduCare override of Boost's split login layout (theme/boost/templates/core/login_layout.mustache,
-    Moodle 5.3): one centred column instead of two. Above the card, a link back to the program's page and the
-    language switch; in the card, core's login form unchanged (output.main_content); below it, help for first
+    Moodle 5.3): one centred column instead of two. Above the card, a link back to the program's page, the
+    Accessibility button and the language switch; in the card, core's login form unchanged (output.main_content); below it, help for first
     sign-in (or the site's own login instructions, auth_instructions, when set) and a short note on who the Learning Hub is for.
 
     Context variables required for this template:
@@ -33,6 +33,7 @@
             "main_content": "<h1>Login form goes here</h1>",
             "about_program_url": "http://localhost/",
             "support_form_url": "http://localhost/user/contactsitesupport.php",
+            "accessibility_toggle": "<a href=\"#local-accessibility-panel\">Accessibility</a>",
             "language_toggle_full": "<a href=\"#\">Français</a>"
         },
         "leftinstructions": ""
@@ -43,7 +44,10 @@
         <a class="edu-login__back" href="{{output.about_program_url}}">
             <i class="icon fa fa-arrow-left fa-fw" aria-hidden="true"></i>{{#str}}aboutprogram, theme_educare{{/str}}
         </a>
-        {{{ output.language_toggle_full }}}
+        <div class="edu-login__tools">
+            {{{ output.accessibility_toggle }}}
+            {{{ output.language_toggle_full }}}
+        </div>
     </div>
     <div id="region-main" class="edu-login__main">
         <div id="region-main-box" class="login-container edu-login__card">

@@ -113,9 +113,14 @@ $string['youraccess'] = 'Your access';
 $string['yourrole'] = 'Your role';
 
 // Learning Hub shell: brand, top bar, footer, login page and settings.
+$string['a11yquickprofiles'] = 'Quick profiles';
+$string['a11ysavedaccount'] = 'Your settings are saved to your account and work on every page.';
+$string['a11ysaveddevice'] = 'Your settings are saved on this device and work on every page.';
+$string['a11ysettings'] = 'Settings';
 $string['aboutprogram'] = 'About the program';
 $string['abouturl'] = 'About the program: address';
 $string['abouturl_desc'] = 'Where "About the program" on the login page leads. Leave empty for the site\'s front page.';
+$string['accessibilitybutton'] = 'Accessibility';
 $string['accessibilitystatement'] = 'Accessibility statement';
 $string['brandname'] = 'Black Opportunity';
 $string['brandsub'] = 'Learning Hub';

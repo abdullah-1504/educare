@@ -11,10 +11,11 @@ modified, and Moodle security updates apply as usual.
 
 | Where | What | How |
 |---|---|---|
-| Top bar | The logo and "Black Opportunity · Learning Hub" (translated). Two links: **Home** (the dashboard) and **My modules** (the program course), as buttons at least 44px tall with 18px semi-bold text: the current page filled with the logo's teal and white text, the other dark text on light teal (the same in the phone drawer). The language switch is one link to the other language | `templates/theme_boost/navbar.mustache`, `classes/hook_callbacks.php`, `config.php` |
+| Top bar | The logo and "Black Opportunity · Learning Hub" (translated). Two links: **Home** (the dashboard) and **My modules** (the program course), as buttons at least 44px tall with 18px semi-bold text: the current page filled with the logo's teal and white text, the other dark text on light teal (the same in the phone drawer). **Accessibility** next to the language switch: a teal-outlined button with the icon and the word (the icon alone below 992px wide) that opens the Accessibility plugin's panel and fills teal while it is open. The language switch is one link to the other language | `templates/theme_boost/navbar.mustache`, `templates/accessibility_toggle.mustache`, `classes/hook_callbacks.php`, `config.php` |
 | Footer | A visible band with support hours, the accessibility statement and the language switch, then everything Boost's footer shows (help and support links, login information, data-privacy links, "Powered by Moodle") | `templates/theme_boost/footer.mustache` |
+| Accessibility panel | The Accessibility plugin's panel as a drawer on the right, from under the top bar to the foot of the window (the whole width on a phone), over the dimmed page: a teal header with Reset to default and Close, "Quick profiles", "Settings" with each setting's name and value, and a line saying the settings are saved to the account (or on this device, before signing in). A click on the dimmed page closes it. The plugin's round floating button is hidden wherever the page has the Accessibility button | `templates/local_accessibility/panel.mustache`, `classes/output/core_renderer.php` (`render_panel`), `scss/post/_displaysettings.scss` |
 | Side drawers | On wide screens the course index and the block drawer start level with the page content and always end above the footer, as the page scrolls or changes size | `lib.php` (`theme_educare_page_init()`) loads `amd/src/drawer_bounds.js`; `scss/post/_shell.scss` |
-| Login | One centred card with core's login form, "About the program" and the language switch above it, and a help panel below it. A site's own login instructions (`auth_instructions`) replace the help text | `templates/core/login_layout.mustache` |
+| Login | One centred card with core's login form, "About the program", the Accessibility button and the language switch above it, and a help panel below it. A site's own login instructions (`auth_instructions`) replace the help text | `templates/core/login_layout.mustache` |
 | Home (dashboard) | **Program home** for learners in the program course: a welcome and "Your next step" (the step and module, and "Continue where you left off"), then their figures, what is coming up (the next live session, a new recording, their pace), a card per module with its status and one action, the wellness seminars, how-to guides and a private message to the coordinator. Learners outside the program get their courses' figures and the course to continue. Every other role: their role's figures and a "Your role" card with the role's tasks, plus the limits of the role | `classes/output/core_renderer.php` (`dashboard_header()`, `custom_block_region()`), `classes/local/program.php`, `classes/local/roles.php` → `templates/header_dashboard.mustache`, `program_home`, `glance`, `module_card`; `amd/src/coordinator_message.js` |
 | Module layout | Every page inside a program module (the module page, its steps' pages and every activity, quiz attempts included), as in the prototype: a white band with the breadcrumb, "Module 2 of 8 · Watch the session", the title, the module's chips and **the six steps as a row of cards** (Done / You are here / Not started); below it the content, beside a rail with the page's blocks (the quiz panel first), **every module**, Your progress, the next live session and "Stuck?" (a private message to the coordinator). No course index or block drawer. On narrow screens the rail goes below the content | `config.php` (`course` and `incourse` layouts) → `layout/module.php`; `classes/local/module_shell.php` → `templates/module_layout.mustache`, `module_tracker`, `module_aside`, `module_nav`, `coordinator_form` |
 | Module page | A module's own page, in the module layout: a card per step with the step's activities, then "Back to home" and "Next step". On a phone, the current step comes first | The course format `format_educare` (`course/format/educare`) chooses the page; `classes/local/module_page.php` → `templates/module_page.mustache` |
@@ -267,8 +268,9 @@ the client's text once per `STATEMENT_VERSION`, so raise that constant when the 
 
 Display settings are the Accessibility plugin's (`local/accessibility`). `apply-theme.php` chooses its features
 and names its menu entry, close and reset buttons ("Display settings", "Reset to default") through Language
-customisation, once per `DISPLAY_SETTINGS_VERSION`. `scss/post/_a11y.scss` keeps the panel's title readable on
-its header.
+customisation, and turns the plugin's floating button off (its *Launcher* setting: user menu only), once per
+`DISPLAY_SETTINGS_VERSION`. The theme's Accessibility button opens the panel; `scss/post/_displaysettings.scss`
+places and styles it.
 
 ## Design system
 
@@ -292,6 +294,7 @@ its header.
 | `scss/post/_certificate.scss` | The certificate's web page version, and its print styles |
 | `scss/post/_explore.scss` | The filter form (shared with the cohort report), tag chips and Explore by topic's list |
 | `scss/post/_report.scss` | The cohort report: the export button row, the privacy note and the table, which scrolls on its own on a phone |
+| `scss/post/_displaysettings.scss` | The Accessibility button, and the Accessibility plugin's panel as a drawer under the top bar |
 | `scss/post/_a11y.scss` | Breakpoints, touch targets, reduced motion, forced colours |
 
 To change a colour or size, edit `_tokens.scss`, then purge caches with

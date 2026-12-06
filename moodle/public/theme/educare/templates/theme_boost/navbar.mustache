@@ -22,8 +22,9 @@
 
     EduCare override of Boost's navbar (theme/boost/templates/navbar.mustache, Moodle 5.3). The only change is
     the brand link: the compact logo (core setting, Appearance > Logos) followed by the Learning Hub name in
-    two lines, shown at every width; and the language switch, shown to everyone as one link to the other
-    language (core_renderer::language_toggle). Everything else is Boost's markup.
+    two lines, shown at every width; the Accessibility button (core_renderer::accessibility_toggle); and the
+    language switch, shown to everyone as one link to the other language (core_renderer::language_toggle).
+    Everything else is Boost's markup.
 
     Example context (json):
     {
@@ -94,6 +95,10 @@
             {{# output.search_box }}
                 {{{ output.search_box }}}
             {{/output.search_box}}
+            {{! EduCare: the Accessibility button, which opens the Accessibility plugin's panel. }}
+            {{# output.accessibility_toggle }}
+                {{{ . }}}
+            {{/ output.accessibility_toggle }}
             {{! EduCare: the language switch for everyone, not only for visitors who are not logged in. }}
             {{# output.language_toggle }}
                 {{{ . }}}

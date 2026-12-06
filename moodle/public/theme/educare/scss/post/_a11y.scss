@@ -133,6 +133,7 @@
     .course-linear-navigation-link,
     .primary-navigation .mds-nav-pill,
     .edu-langtoggle,
+    .edu-a11ytoggle,
     .edu-comingup__link,
     .edu-wellness__item,
     .edu-modnav__link,
@@ -221,13 +222,8 @@
 
     #courseindex .pageitem,
     .mds-nav-pill--selected,
-    .nav-pills .nav-link.active {
+    .nav-pills .nav-link.active,
+    .edu-a11ytoggle[aria-expanded="true"] {
         outline: 2px solid Highlight;
     }
-}
-
-// Display settings (local/accessibility): the panel's title is an h2, which the heading colour would turn dark on
-// the panel's teal header. It follows the header's own colour instead: white, or the chosen colour scheme's text.
-.local-accessibility-panel .la-title {
-    color: inherit;
 }

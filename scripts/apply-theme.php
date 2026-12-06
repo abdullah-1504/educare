@@ -35,7 +35,7 @@ require_once($CFG->dirroot . '/admin/tool/customlang/locallib.php');
 // Raise these when the statement's text, or the Display settings set up below, change: each is applied once
 // per version, so what the program team changes in Moodle afterwards is kept.
 const STATEMENT_VERSION = 2;
-const DISPLAY_SETTINGS_VERSION = 1;
+const DISPLAY_SETTINGS_VERSION = 2;
 
 if (!file_exists($CFG->dirroot . '/theme/educare/config.php')) {
     cli_error('The EduCare theme is missing from theme/educare.');
@@ -213,8 +213,8 @@ if ($statementcm && (int) get_config('theme_educare', 'statementversion') < STAT
     cli_writeln('Accessibility statement created.');
 }
 
-// Display settings: the Accessibility plugin's panel, opened from the floating button, the user menu or Alt+A, on
-// every page including the sign-in page. The client's features are on, in the panel's order; the plugin's other
+// Display settings: the Accessibility plugin's panel, opened from the theme's Accessibility button in the top bar
+// (and on the sign-in page), the user menu or Alt+A, on every page including the sign-in page. The client's features are on, in the panel's order; the plugin's other
 // features (alignment, line width, reading guide, read aloud, saturation, focus ring, cursor) are off, and can be
 // turned on in Site administration > Plugins > Local plugins > Accessibility > Manage features.
 if (get_config('local_accessibility', 'version')
@@ -236,7 +236,9 @@ if (get_config('local_accessibility', 'version')
         }
     }
     \cache::make('local_accessibility', 'enabled')->purge();
-    set_config('launcher', 'both', 'local_accessibility');
+    // The theme's Accessibility button in the top bar opens the panel, so the plugin's round floating button is off
+    // (the plugin still shows it to visitors who are not logged in; the theme hides it where its own button is).
+    set_config('launcher', 'menu', 'local_accessibility');
 
     // The panel's entry and buttons use the statement's words, through Language customisation (Site
     // administration > Language > Language customisation), so the program team can change them there.

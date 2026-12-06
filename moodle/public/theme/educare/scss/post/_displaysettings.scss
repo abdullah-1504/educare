@@ -1,0 +1,261 @@
+// =====================================================================================================
+// Accessibility (local/accessibility): the button in the top bar and on the login page
+// (templates/accessibility_toggle.mustache), and the plugin's panel as a drawer on the right under the
+// top bar (templates/local_accessibility/panel.mustache). The plugin's own styles still apply; this
+// changes the panel's place and look only. Under one of the plugin's colour schemes (html[data-a11y-colour])
+// the panel keeps the scheme's colours.
+// =====================================================================================================
+
+// The button: a teal-outlined pill with the icon and "Accessibility"; filled teal while the panel is open.
+.edu-a11ytoggle {
+    display: inline-flex;
+    align-items: center;
+    gap: $edu-space-2;
+    min-height: 2.5rem;
+    padding: 0 $edu-space-4 0 $edu-space-3;
+    border: 2px solid $edu-brand;
+    border-radius: $edu-radius-pill;
+    background-color: $edu-surface;
+    color: $edu-brand-strong;  // 9.9:1 on white.
+    font-weight: $edu-weight-bold;
+    line-height: $edu-line-height-tight;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: $edu-transition;
+
+    .icon {
+        margin: 0;
+        font-size: 1.25rem;
+        width: auto;
+        height: auto;
+    }
+
+    &:hover {
+        background-color: $edu-brand-wash;
+        color: $edu-brand-deep;
+        text-decoration: none;
+    }
+
+    &[aria-expanded="true"],
+    &[aria-expanded="true"]:hover {
+        background-color: $edu-brand;
+        color: #fff;  // 7.3:1.
+    }
+}
+
+#usernavigation .edu-a11ytoggle {
+    margin: auto $edu-space-2 auto 0;
+}
+
+// Below the lg width the top bar has no room for the word beside the language switch, Edit mode (on the Dashboard),
+// notifications and the user menu: the button shows its icon only and keeps "Accessibility" as its name for screen
+// readers, and the language switch shows its code only (FR). On a phone the dividers go too, so the user menu stays
+// on screen down to 360px.
+@include media-breakpoint-down(lg) {
+    #usernavigation .edu-a11ytoggle {
+        justify-content: center;
+        width: 2.75rem;
+        min-height: 2.75rem;
+        margin-right: $edu-space-1;
+        padding: 0;
+
+        .edu-a11ytoggle__label {
+            @include visually-hidden();
+        }
+    }
+
+    #usernavigation .edu-langtoggle .icon {
+        display: none;
+    }
+}
+
+@include media-breakpoint-down(md) {
+    #usernavigation > .divider {
+        display: none;
+    }
+}
+
+body.pagelayout-login .edu-login__tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $edu-space-3;
+}
+
+// The plugin's round button is not needed where the page has this one (it stays on pages without the top bar).
+body:has(.edu-a11ytoggle) .local-accessibility-launcher {
+    display: none;
+}
+
+// The panel: from under the top bar (from the top on the login page, which has none) to the foot of the window, on
+// the right; the whole width on a phone. The second selector outranks the plugin's rule that moves the panel beside
+// an open block drawer.
+body {
+    --edu-a11y-top: var(--navbar-height, 60px);
+}
+
+body.pagelayout-login {
+    --edu-a11y-top: 0;
+}
+
+body:has(.edu-a11ytoggle) .local-accessibility-panel,
+body:has(.edu-a11ytoggle):has(#page.drawers.show-drawer-right) .local-accessibility-panel {
+    inset-block: var(--edu-a11y-top) 0;
+    inset-inline: auto 0;
+    inline-size: min(26rem, 100%);
+    max-block-size: none;
+    border-width: 0;
+    border-inline-start-width: 1px;
+    border-radius: 0;
+    box-shadow: $edu-shadow-3;
+}
+
+// The page under the top bar is dimmed while the panel is open. A click there closes the panel (the plugin closes it
+// on any click outside it).
+body:has(.edu-a11ytoggle):has(#local-accessibility-panel:not([hidden]))::after {
+    content: "";
+    position: fixed;
+    inset: var(--edu-a11y-top) 0 0;
+    z-index: 1029;  // Under the top bar (1030) and the panel (1060).
+    background-color: rgba(27, 31, 30, .4);
+}
+
+.local-accessibility-panel {
+    // The header: the panel's name, Reset to default and Close, on teal (the plugin's colour, Bootstrap's primary).
+    .la-head {
+        gap: .5em;
+        padding: .75em 1em;
+    }
+
+    // The title is an h2, which the heading colour would turn dark on the teal header: it follows the header's own
+    // colour instead, white or the chosen colour scheme's text.
+    .la-title {
+        color: inherit;
+        font-size: 1.125em;
+        font-weight: $edu-weight-bold;
+    }
+
+    .la-head .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.25em;
+        border-radius: $edu-radius-pill;
+        font-weight: $edu-weight-semibold;
+    }
+
+    .la-head .la-reset {
+        padding: 0 .875em;
+    }
+
+    .la-head .la-close {
+        width: 2.25em;
+        padding: 0;
+    }
+
+    .la-profiles {
+        gap: $edu-space-2;
+        padding: $edu-space-4 $edu-space-4 0;
+    }
+
+    .la-grid {
+        gap: $edu-space-2;
+        padding: $edu-space-4;
+    }
+
+    .la-view {
+        padding: $edu-space-4;
+    }
+
+    // "Quick profiles" and "Settings".
+    .edu-la-heading {
+        flex-basis: 100%;
+        grid-column: 1 / -1;
+        margin: 0;
+        color: inherit;
+        font-size: .9375rem;
+        font-weight: $edu-weight-bold;
+        line-height: $edu-line-height-tight;
+    }
+
+    .la-profile {
+        min-height: 2.25rem;
+        padding: 0 $edu-space-3;
+        border: 2px solid var(--la-accent);
+        border-radius: $edu-radius-pill;
+        color: var(--a11y-link, #{$edu-brand-strong});
+        font-weight: $edu-weight-semibold;
+
+        &:hover {
+            background-color: color-mix(in srgb, var(--la-accent) 10%, transparent);
+        }
+    }
+
+    // A tile: its name and its value, at the start; the plugin's icon is left out.
+    .la-tile {
+        align-items: flex-start;
+        justify-content: center;
+        min-block-size: 4em;
+        padding: .5em .75em;
+        text-align: start;
+
+        > .icon:not(.la-lock):not(.la-warn) {
+            display: none;
+        }
+
+        .la-label {
+            font-weight: $edu-weight-bold;
+        }
+    }
+
+    // Where the settings are kept. Hidden with the grid while a setting's own view is open.
+    .edu-la-note {
+        margin: 0 $edu-space-4 $edu-space-4;
+        font-size: $edu-font-size-sm;
+    }
+
+    &:has(> .la-grid[hidden]) .edu-la-note {
+        display: none;
+    }
+}
+
+// Without a colour scheme: the theme's colours inside the panel.
+html:not([data-a11y-colour]) .local-accessibility-panel {
+    --la-accent: #{$edu-brand};
+    border-color: $edu-line-strong;
+    background-color: $edu-surface;
+    color: $edu-ink;
+
+    .la-head {
+        --edu-focus-color: #{$edu-accent-soft};
+        border-color: $edu-brand;
+        background-color: $edu-brand;
+        color: #fff;
+    }
+
+    .la-head .btn:hover {
+        background-color: rgba(255, 255, 255, .14);
+        color: #fff;
+    }
+
+    .la-tile {
+        border-color: $edu-line;
+        background-color: $edu-paper;
+
+        &:hover {
+            border-color: $edu-line-control;
+        }
+
+        .la-value {
+            color: $edu-ink-muted;  // 6.2:1 on paper.
+        }
+    }
+
+    .la-tile[data-active] {
+        border-color: $edu-brand;
+    }
+
+    .edu-la-note {
+        color: $edu-ink-muted;
+    }
+}

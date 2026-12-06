@@ -431,6 +431,38 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
+     * The Accessibility button of the top bar and the login page. It opens the Accessibility plugin's panel
+     * (local_accessibility), which the plugin adds at the foot of every page it runs on; the plugin's own script
+     * opens it from any link to #local-accessibility-panel and keeps its aria-expanded in step.
+     *
+     * @return string HTML, or '' where the plugin adds no panel (not installed, no feature on, or a
+     *     popup/embedded page).
+     */
+    public function accessibility_toggle(): string {
+        if (!class_exists(\local_accessibility\hook_callbacks::class)
+                || \local_accessibility\hook_callbacks::is_suppressed($this->page)
+                || !\local_accessibility\preferences::enabled_ids()) {
+            return '';
+        }
+        return $this->render_from_template('theme_educare/accessibility_toggle', []);
+    }
+
+    /**
+     * The Accessibility plugin's panel (rendered by the plugin's footer hook), with the line under its settings
+     * saying where they are kept: in the person's account, or in a cookie on this device for visitors who are not
+     * logged in. The template is the theme's override of local_accessibility/panel.
+     *
+     * @param \local_accessibility\output\panel $panel
+     * @return string HTML
+     */
+    public function render_panel(\local_accessibility\output\panel $panel): string {
+        $data = $panel->export_for_template($this);
+        $data['savednote'] = get_string(\local_accessibility\preferences::uses_cookie() ? 'a11ysaveddevice' : 'a11ysavedaccount',
+            'theme_educare');
+        return $this->render_from_template('local_accessibility/panel', $data);
+    }
+
+    /**
      * The address of the accessibility statement: a Page on the site front page with the idnumber
      * site-accessibility (created by scripts/apply-theme.php, editable in Moodle).
      *

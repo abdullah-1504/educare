@@ -42,7 +42,7 @@ Do not describe the recording requirement as complete. The cohort report is live
 - Type a short message to the coordinator and send it. It goes privately to `demo_admin_2` as a Moodle message: log in as `demo_admin_2` later to show it arrived.
 - Open **My modules**. It opens the learner's current module (module 2), with the six steps at the top and every module on the right. Each module has the same six steps.
 - Use **FR** in the top bar to switch to Canadian French and back. You stay on the same page; the interface, module names and page text all change language, and the progress ring does not change. Only one language shows at a time.
-- Open **Display settings** from the user menu (or the round button at the bottom right, or Alt+A). Raise the text size, choose the OpenDyslexic Alta font and a colour scheme: the whole page changes at once, and the choice is saved to the account. Press **Reset to default** to return to the standard look. The same button is on the sign-in page, where the choice is kept in the browser.
+- Open **Accessibility** from the button next to FR at the top of the page (or **Display settings** in the user menu, or Alt+A). The settings open on the right, over the dimmed page. Raise the text size, choose the OpenDyslexic Alta font and a colour scheme: the whole page changes at once, and the choice is saved to the account. Press **Reset to default** to return to the standard look. The same button is on the sign-in page, where the choice is kept in the browser.
 
 **Say:** “The interface language and course materials support English and Canadian French. This local language-switch scenario has been checked; a full accessibility audit has not.”
 
@@ -132,8 +132,8 @@ Record each result as **Pass**, **Fail**, or **Not tested**. Include the browser
 - [ ] Test the website (not just the Moodle app) with VoiceOver on iPhone and TalkBack on Android.
 - [ ] Switch English/Canadian French while viewing course content. Confirm the page remains usable and progress indicators remain available.
 - [ ] Check that English and French passages are announced in the correct language by the screen reader.
-- [ ] In **Display settings**, try each feature (text size, font, line height, letter and word spacing, colours, links, images, motion) on the Home page, a module page and a check, then **Reset to default**: every page returns to the standard look, including after a reload.
-- [ ] Open and use **Display settings** with the keyboard only and with a screen reader, on the sign-in page and once signed in.
+- [ ] In **Accessibility**, try each feature (text size, font, line height, letter and word spacing, colours, links, images, motion) on the Home page, a module page and a check, then **Reset to default**: every page returns to the standard look, including after a reload.
+- [ ] Open and use **Accessibility** with the keyboard only (Enter on the button opens it, Escape closes it and returns to the button) and with a screen reader, on the sign-in page and once signed in.
 
 ### Content, reports, and privacy
 

@@ -1,0 +1,92 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_accessibility/panel
+
+    EduCare override of the Accessibility plugin's panel (local/accessibility/templates/panel.mustache, 3.0.9).
+    The changes: a "Quick profiles" heading inside the profiles group (which the plugin's script hides with the
+    group), a "Settings" heading at the top of the grid (hidden with the grid), and a line under the settings
+    saying where they are kept (savednote, from core_renderer::render_panel()). Everything the plugin's script
+    uses is unchanged. The floating launcher stays for pages without the theme's Accessibility button; the
+    theme's styles hide it wherever that button is on the page.
+
+    Context variables required for this template:
+    * floating - whether to show the floating launcher button
+    * state - JSON: per enabled feature its value, default, tile, kind, locked and options (value, label, css)
+    * tiles - one per tile (see local_accessibility/tile)
+    * drawers - one per enabled short-list feature (see local_accessibility/drawer)
+    * views - one per rich tile, with a flag naming its partial: issize, isfont, isspacing or iscolour
+    * profiles - preset profiles: id, name, values (JSON of feature values)
+    * custom - the user's custom scheme, or null
+    * lowcontrast - whether the current scheme is exact and under 7:1 (shows the colour tile's warning icon)
+    * savednote - optional: where the settings are kept
+
+    Example context (json):
+    {
+        "floating": false,
+        "state": "{}",
+        "tiles": [
+            {"id": "colour", "label": "Colours", "icon": "fa-palette", "kind": "detail", "isdrawer": false,
+             "valuetext": "Site default", "active": false, "locked": false, "iscolour": true, "members": ["colour"]}
+        ],
+        "drawers": [],
+        "views": [],
+        "profiles": [{"id": "dyslexia", "name": "Dyslexia", "values": "{\"font\":\"dyslexic\"}"}],
+        "custom": null,
+        "lowcontrast": false,
+        "savednote": "Your settings are saved to your account and work on every page."
+    }
+}}
+{{#floating}}
+<button type="button" class="local-accessibility-launcher btn btn-primary"
+        aria-expanded="false" aria-controls="local-accessibility-panel"
+        title="{{#str}} accessibilitysettings, local_accessibility {{/str}}">
+    <i class="icon fa fa-universal-access" aria-hidden="true"></i>
+    <span class="la-visually-hidden">{{#str}} accessibilitysettings, local_accessibility {{/str}}</span>
+</button>
+{{/floating}}
+<div id="local-accessibility-panel" class="local-accessibility-panel" role="dialog" aria-modal="true"
+     aria-labelledby="local-accessibility-title" data-state="{{state}}" hidden>
+    <div class="la-head">
+        <h2 id="local-accessibility-title" class="la-title">{{#str}} pluginname, local_accessibility {{/str}}</h2>
+        <button type="button" class="btn btn-sm la-reset" data-action="reset">{{#str}} resetall, local_accessibility {{/str}}</button>
+        <button type="button" class="btn btn-sm la-close" data-action="close"
+                aria-label="{{#str}} closepanel, local_accessibility {{/str}}">
+            <i class="icon fa fa-xmark" aria-hidden="true"></i>
+        </button>
+    </div>
+    {{#profiles.0}}
+    <div class="la-profiles" role="group" aria-labelledby="edu-la-profiles-heading">
+        <h3 id="edu-la-profiles-heading" class="edu-la-heading">{{#str}} a11yquickprofiles, theme_educare {{/str}}</h3>
+        {{#profiles}}<button type="button" class="la-profile" data-profile="{{id}}" data-values="{{values}}">{{name}}</button>{{/profiles}}
+    </div>
+    {{/profiles.0}}
+    <div class="la-grid">
+        <h3 class="edu-la-heading">{{#str}} a11ysettings, theme_educare {{/str}}</h3>
+        {{#tiles}}{{> local_accessibility/tile }}{{/tiles}}
+        {{#drawers}}{{> local_accessibility/drawer }}{{/drawers}}
+    </div>
+    {{#views}}
+        {{#issize}}{{> local_accessibility/view_size }}{{/issize}}
+        {{#isfont}}{{> local_accessibility/view_font }}{{/isfont}}
+        {{#isspacing}}{{> local_accessibility/view_spacing }}{{/isspacing}}
+        {{#iscolour}}{{> local_accessibility/view_colour }}{{/iscolour}}
+    {{/views}}
+    {{#savednote}}<p class="edu-la-note">{{.}}</p>{{/savednote}}
+    <div class="la-live la-visually-hidden" aria-live="polite"></div>
+</div>
+{{> local_accessibility/readbar }}

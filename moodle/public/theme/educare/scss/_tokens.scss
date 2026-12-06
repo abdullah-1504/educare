@@ -111,6 +111,7 @@ $edu-transition: color $edu-duration $edu-ease, background-color $edu-duration $
     border-color $edu-duration $edu-ease, box-shadow $edu-duration $edu-ease;
 
 // ---- Layout. ----
-$edu-content-width: 1180px;   // Dashboard and wide pages.
-$edu-course-width: 960px;     // Course home and activity pages.
+$edu-content-width: 90rem;    // 1440px: the module layout, the dashboard and the footer. Wider than the
+                              // prototype's 1216px, at the client's request: less empty space at the sides.
+$edu-course-width: 1180px;    // Boost's limited-width pages beside the course index (Program home, profile).
 $edu-index-width: 320px;      // Course index drawer.

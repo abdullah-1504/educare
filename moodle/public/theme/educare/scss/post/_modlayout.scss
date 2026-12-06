@@ -5,7 +5,7 @@
 // block drawer: the page's blocks open the rail.
 // =====================================================================================================
 
-$edu-modlayout-width: 76rem;   // The prototype's 1216px.
+$edu-modlayout-width: $edu-content-width;   // Wider than the prototype's 1216px (see _tokens.scss).
 
 body.edu-modlayout {
     #page {

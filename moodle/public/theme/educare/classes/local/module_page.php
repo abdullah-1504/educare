@@ -37,7 +37,7 @@ class module_page {
     /**
      * Whether a section gets the module page: a module the person can open, whose items are all steps
      * (subsections). A module that also holds activities of its own keeps core's page, so nothing in it is left
-     * out; a module that is not open yet keeps core's restricted-section page, which explains why.
+     * out. A module that is not open yet has its own variant ({@see module_shell::is_locked()}).
      *
      * @param section_info $section
      * @return bool
@@ -80,6 +80,9 @@ class module_page {
     public static function data(\core_courseformat\base $format, section_info $module, renderer_base $output): array {
         $course = $format->get_course();
         $state = module_shell::state($course, $module);
+        if (!$module->uservisible) {
+            return self::locked_data($course, $module, $state);
+        }
 
         $steps = self::steps($format, $module, $output, $state);
         $current = module_shell::current_step($steps, $state);
@@ -93,6 +96,7 @@ class module_page {
         $nextstep = $next ? learning::place($next)['step'] : null;
 
         return [
+            'locked' => null,
             'steps' => $steps,
             'current' => $current !== null ? [
                 'number' => $steps[$current]['number'],
@@ -102,6 +106,29 @@ class module_page {
                 'activity' => $next ? learning::activity($next) : null,
             ] : null,
             'nav' => self::nav($course, $state['modules'], $module->section, $state['card'], $next, $nextstep),
+            'sectionreturn' => $module->section,
+            'pagesectionid' => $module->id,
+        ];
+    }
+
+    /**
+     * The page of a module that is not open yet ({@see module_shell::is_locked()}): when it opens, in Moodle's
+     * own words, and the way back. None of its activities are listed.
+     *
+     * @param \stdClass $course
+     * @param section_info $module
+     * @param array $state From module_shell::state().
+     * @return array Template data for theme_educare/module_page.
+     */
+    private static function locked_data(\stdClass $course, section_info $module, array $state): array {
+        return [
+            'locked' => [
+                'title' => get_string('modulenotopen', 'theme_educare'),
+                'availability' => $state['card']['availability'] ?? '',
+            ],
+            'steps' => [],
+            'current' => null,
+            'nav' => self::nav($course, $state['modules'], $module->section, $state['card'], null, null),
             'sectionreturn' => $module->section,
             'pagesectionid' => $module->id,
         ];

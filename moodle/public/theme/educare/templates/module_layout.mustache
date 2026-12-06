@@ -58,6 +58,12 @@
         <div class="edu-band">
             <div class="edu-band__inner">
                 {{{ output.full_header }}}
+                {{#locked}}
+                <p class="edu-band__locked">
+                    <span class="edu-pill edu-pill--locked">{{#str}}status_locked, theme_educare{{/str}}</span>
+                    {{#availability}}<span class="edu-band__when">{{.}}</span>{{/availability}}
+                </p>
+                {{/locked}}
                 {{#haschips}}
                 <ul class="edu-module__chips edu-band__chips">
                     {{#chips}}<li><a class="edu-chip" href="{{url}}">{{text}}</a></li>{{/chips}}

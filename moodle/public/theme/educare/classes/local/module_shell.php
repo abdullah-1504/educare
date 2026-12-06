@@ -35,9 +35,22 @@ use stdClass;
 class module_shell {
 
     /**
+     * Whether a module is published but not open to the person yet, with a reason Moodle shows (an opening
+     * date): core then sends its own page to the restricted-section page, which explains why.
+     *
+     * @param section_info $module
+     * @return bool
+     */
+    public static function is_locked(section_info $module): bool {
+        return program::is_module($module) && !$module->uservisible && $module->visible
+            && !empty($module->availableinfo);
+    }
+
+    /**
      * Where a page sits in the program, when it gets the module layout: a page inside a module the person can
-     * open, outside editing mode, in the Learning Hub modules format. Otherwise null, and the page keeps Boost's
-     * layout (section 0, the wellness seminars, other courses, editing).
+     * open, or the page of a module that is not open yet ({@see is_locked()}), outside editing mode, in the
+     * Learning Hub modules format. Otherwise null, and the page keeps Boost's layout (section 0, the wellness
+     * seminars, other courses, editing, a module hidden from the person).
      *
      * @param moodle_page $page
      * @return array|null ['module' => section_info, 'step' => section_info|null, 'onmodulepage' => bool]
@@ -69,7 +82,8 @@ class module_shell {
             $onmodulepage = $step === null && module_page::applies($module);
         }
 
-        if (!program::is_module($module) || !$module->uservisible) {
+        // An activity can't be opened in a module that is not open yet: Moodle's own error page explains.
+        if (!program::is_module($module) || !($module->uservisible || (!$page->cm && self::is_locked($module)))) {
             return null;
         }
         return ['module' => $module, 'step' => $step, 'onmodulepage' => $onmodulepage];
@@ -89,7 +103,9 @@ class module_shell {
         global $USER;
 
         $state = self::state($course, $module);
-        $steps = self::steps($module, $state['tracked'], $state['stepstate']);
+        $card = $state['card'];
+        $locked = !$module->uservisible;
+        $steps = self::steps($module, $state['tracked'], $state['stepstate'], $locked);
 
         // The step marked "You are here": the page's own step, or on the module page the learner's current one.
         $current = $onmodulepage ? self::current_step($steps, $state) : null;
@@ -97,11 +113,15 @@ class module_shell {
             $here = $onmodulepage ? $i === $current : ($pagestep && $step['id'] == $pagestep->id);
             $steps[$i]['iscurrent'] = $here;
             $steps[$i]['statetext'] = $here ? get_string('stepstatus_current', 'theme_educare') : $step['statuslabel'];
-            $steps[$i]['url'] = $onmodulepage ? '#' . $step['anchor'] :
-                (new moodle_url('/course/section.php', ['id' => $module->id], $step['anchor']))->out(false);
+            if ($locked) {
+                // Nothing to open yet: the steps are listed, not linked.
+                $steps[$i]['url'] = '';
+            } else {
+                $steps[$i]['url'] = $onmodulepage ? '#' . $step['anchor'] :
+                    (new moodle_url('/course/section.php', ['id' => $module->id], $step['anchor']))->out(false);
+            }
         }
 
-        $card = $state['card'];
         // Each chip opens Explore by topic with that capability or level.
         $chips = array_map(fn(array $chip) => $chip + [
             'url' => explore::url($course, [$chip['kind'] => $chip['slug']])->out(false),
@@ -117,7 +137,8 @@ class module_shell {
             'modules' => array_values($state['modules']),
             'moduletotal' => $state['total'],
             'exploreurl' => explore::url($course)->out(false),
-            'progress' => $state['tracked'] && $card ? [
+            'locked' => $locked ? ['availability' => $card['availability'] ?? ''] : null,
+            'progress' => $state['tracked'] && $card && !$locked ? [
                 'stepstext' => $card['stepstext'],
                 'percent' => $card['percent'],
             ] : null,
@@ -176,18 +197,22 @@ class module_shell {
      * @param section_info $module
      * @param bool $tracked Whether the person's completion is tracked (otherwise steps have no status).
      * @param array $stepstate [step section id => done] from learning::progress().
+     * @param bool $locked Whether the module is not open yet ({@see is_locked()}): its published steps are all
+     *     "Not open yet".
      * @return array
      */
-    public static function steps(section_info $module, bool $tracked, array $stepstate): array {
+    public static function steps(section_info $module, bool $tracked, array $stepstate, bool $locked = false): array {
         $steps = [];
         foreach ($module->get_sequence_cm_infos() as $cm) {
             $section = $cm->get_delegated_section_info();
-            if (!$section || (!$section->uservisible && (!$section->visible || empty($section->availableinfo)))) {
+            $hidden = $locked ? !$section?->visible :
+                (!$section || (!$section->uservisible && (!$section->visible || empty($section->availableinfo))));
+            if (!$section || $hidden) {
                 // Hidden from this person, as on the course page.
                 continue;
             }
             $number = count($steps) + 1;
-            if (!$section->available) {
+            if ($locked || !$section->available) {
                 $status = 'locked';
             } else if (!$tracked) {
                 $status = '';

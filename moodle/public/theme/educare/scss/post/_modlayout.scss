@@ -46,6 +46,19 @@ body.edu-modlayout {
         margin: $edu-space-3 0 0;
     }
 
+    // A module that is not open yet: the state and when it opens, under the title.
+    .edu-band__locked {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: $edu-space-2;
+        margin: $edu-space-3 0 0;
+    }
+
+    .edu-band__when {
+        font-weight: $edu-weight-bold;
+    }
+
     // ---- The two columns: the content, then the rail; the rail goes below when there is no room. ----
     // #page is a flex column, and auto margins stop a flex item stretching: the width keeps it to the page.
     .edu-modlayout__inner {
@@ -138,7 +151,7 @@ body.edu-modlayout {
     text-decoration: none;
     transition: border-color $edu-transition, background-color $edu-transition;
 
-    &:hover {
+    &[href]:hover {
         border-color: $edu-brand;
         color: $edu-ink;
     }

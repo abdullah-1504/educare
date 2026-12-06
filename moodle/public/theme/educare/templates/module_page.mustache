@@ -41,6 +41,13 @@
     }
 }}
 <div class="edu-modpage">
+    {{#locked}}
+    <section class="edu-locked" aria-labelledby="edu-locked-title">
+        <h2 class="edu-locked__title" id="edu-locked-title">{{title}}</h2>
+        {{#availability}}<p class="edu-locked__when">{{.}}</p>{{/availability}}
+        <p class="edu-locked__text">{{#str}}modulenotopen_desc, theme_educare{{/str}}</p>
+    </section>
+    {{/locked}}
     {{#current}}
     <section class="edu-here d-md-none" aria-labelledby="edu-here-title">
         <p class="edu-here__eyebrow">{{#str}}stepstatus_current, theme_educare{{/str}}</p>
@@ -59,6 +66,7 @@
     </section>
     {{/current}}
 
+    {{^locked}}
     <section class="edu-modpage__steps" aria-labelledby="edu-steps-title">
         <h2 class="visually-hidden" id="edu-steps-title">{{#str}}modulesteps, theme_educare{{/str}}</h2>
         <ol class="edu-steps">
@@ -75,6 +83,7 @@
             {{/steps}}
         </ol>
     </section>
+    {{/locked}}
 
     <div class="edu-modpage__nav">
         <a class="btn btn-outline-primary" href="{{nav.homeurl}}">{{#str}}backtohome, theme_educare{{/str}}</a>
@@ -85,8 +94,10 @@
         {{/nav.nexturl}}
     </div>
 </div>
+{{^locked}}
 {{#js}}
 require(['core_courseformat/local/content'], function(component) {
     component.init('#page', {}, {{sectionreturn}}, {{pagesectionid}});
 });
 {{/js}}
+{{/locked}}

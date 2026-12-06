@@ -130,10 +130,10 @@ rules, the demo's figures and that no learner is named.
 `config.php` gives Moodle's `course` and `incourse` page layouts the theme's `layout/module.php`. It asks
 `module_shell::for_page()` whether the page belongs to a program module: someone logged in, not a guest and not
 editing, in a course in the `format_educare` format, on an activity page or a section's own page whose module
-(`program::is_module()`) they can open. If so it renders `module_layout`; if not it hands the page to Boost's
-`drawers.php` unchanged. So section 0 (Program home, announcements, how-to guides, the certificate), the
-wellness seminars, other courses, editing mode and a module that is not open yet keep Boost's pages, course
-index included. The `secure`, `popup` and `embedded` layouts are untouched.
+(`program::is_module()`) they can open, or the page of a module that is not open yet (below). If so it renders
+`module_layout`; if not it hands the page to Boost's `drawers.php` unchanged. So section 0 (Program home,
+announcements, how-to guides, the certificate), the wellness seminars, other courses, editing mode and a module
+hidden from the person keep Boost's pages, course index included. The `secure`, `popup` and `embedded` layouts are untouched.
 
 `module_shell` holds the band's and rail's data once for every page in a module (the module page reuses it):
 - the steps' states come from `learning::progress()`. **You are here** marks the page's own step on an activity
@@ -155,8 +155,12 @@ one addition. A module's own page (`course/section.php`) shows the module page, 
 format's single output class picks the template; the data and template are the theme's, next to the Program
 home's, and use the same structure rules:
 - the page is used for a **module** the person can open, whose items are all steps (subsections). Every other
-  section, editing mode, a module that also holds activities of its own, and a module that is not open yet
-  (core's restricted-section page explains why) keep Moodle's own pages;
+  section, editing mode, and a module that also holds activities of its own keep Moodle's own pages;
+- a module that is **not open yet** (`module_shell::is_locked()`: published, with a reason Moodle shows, such as
+  an opening date) gets a variant in the same layout. Core sends its page to the restricted-section page, which
+  uses this format's output class too. The band says "Not open yet" with when it opens, the six steps are listed
+  as "Not open yet" without links, and the content is one card with the opening date and "Back to home". None of
+  its activities are listed. An activity or step inside it keeps Moodle's own refusal;
 - a step is **Done** when all its tracked activities are complete (`learning::progress()`). **You are here** is
   the step holding the module's next activity. A step whose subsection is not open yet says so. People whose
   completion is not tracked (staff) see the steps without statuses;

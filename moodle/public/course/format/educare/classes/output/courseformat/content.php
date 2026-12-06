@@ -19,10 +19,12 @@ namespace format_educare\output\courseformat;
 use renderer_base;
 use section_info;
 use theme_educare\local\module_page;
+use theme_educare\local\module_shell;
 
 /**
- * The course content. A module's own page shows the module page outside editing mode; every other page
- * (the course page, other sections, editing mode) is Topics' content.
+ * The course content. A module's own page shows the module page outside editing mode, and so does a module
+ * that is not open yet (core's restricted-section page uses this class too); every other page (the course page,
+ * other sections, editing mode) is Topics' content.
  *
  * @package   format_educare
  * @copyright 2026 EduCare
@@ -41,7 +43,7 @@ class content extends \format_topics\output\courseformat\content {
             return null;
         }
         $section = $this->format->get_modinfo()->get_section_info_by_id($sectionid);
-        return $section && module_page::applies($section) ? $section : null;
+        return $section && (module_page::applies($section) || module_shell::is_locked($section)) ? $section : null;
     }
 
     /**

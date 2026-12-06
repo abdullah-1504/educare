@@ -57,7 +57,7 @@ Do not describe the recording requirement as complete. The cohort report is live
 - Narrow the window to phone width and switch to **FR**. The steps at the top wrap into two columns. Below them, the module page starts with the current step ("Vous êtes ici"), then the step cards, then the modules and help.
 - Open module 1 from the list on the right. Demo Learner 1 has completed all six steps; the page offers **Next module**.
 - In module 1 Start here, point out the short French passage: it stays in French in both languages and is marked so screen readers read it in French.
-- Show modules 3–6 with their opening dates (opening one shows Moodle's "not available yet" page), and the Public speaking segments, where only session 1 is open.
+- Show modules 3–6 with their opening dates: opening one from the list on the right keeps the same layout, with every step "Not open yet" and the date it opens. Then show the Public speaking segments, where only session 1 is open.
 - Show the tags on module 2: the chips under its title read **Capability: Planning** and **Level: Foundations** (in French, *Capacité : Planification*, *Niveau : Fondements*). Select a chip: **Explore by topic** opens, filtered to that tag, with every planning activity in the program by module and step. Change the filters and select **Apply filters**; locked modules show when they open.
 - Open the wellness seminars. They are never tracked: they have no completion mark and do not count toward progress.
 - Module 7 is not visible to learners: it is unpublished. Show it later as the reviewer.

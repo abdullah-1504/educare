@@ -20,6 +20,7 @@
     The module's six steps, in the module layout's band: a card per step with its number (a tick when done,
     decorative), its name and its state in words. The step the page is about says "You are here" and carries
     aria-current. On the module page each step links to its card; elsewhere, to the module page at that step.
+    In a module that is not open yet the steps have no url, and are listed without links.
 
     Example context (json):
     {
@@ -37,13 +38,14 @@
     <ol class="edu-steps-nav__list">
         {{#tracker}}
         <li class="edu-steps-nav__item">
-            <a class="edu-steps-nav__link edu-steps-nav__link--{{status}}{{#iscurrent}} is-current{{/iscurrent}}" href="{{url}}"{{#iscurrent}} aria-current="step"{{/iscurrent}}>
+            {{#url}}<a class="edu-steps-nav__link edu-steps-nav__link--{{status}}{{#iscurrent}} is-current{{/iscurrent}}" href="{{url}}"{{#iscurrent}} aria-current="step"{{/iscurrent}}>{{/url}}
+            {{^url}}<span class="edu-steps-nav__link edu-steps-nav__link--{{status}}">{{/url}}
                 <span class="edu-steps-nav__dot" aria-hidden="true">{{#isdone}}&#10003;{{/isdone}}{{^isdone}}{{number}}{{/isdone}}</span>
                 <span class="edu-steps-nav__text">
                     <span class="edu-steps-nav__name"><span class="visually-hidden">{{#str}}stepnumber, theme_educare, {{number}}{{/str}} </span>{{{name}}}</span>
                     {{#statetext}}<span class="edu-steps-nav__state">{{.}}</span>{{/statetext}}
                 </span>
-            </a>
+            {{#url}}</a>{{/url}}{{^url}}</span>{{/url}}
         </li>
         {{/tracker}}
     </ol>

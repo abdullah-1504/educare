@@ -25,11 +25,11 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'format_educare';
-$plugin->version   = 2026120901;
+$plugin->version   = 2026120902;
 $plugin->requires  = 2026100500;
-$plugin->release   = '1.1.0';
+$plugin->release   = '1.1.1';
 $plugin->maturity  = MATURITY_STABLE;
 $plugin->dependencies = [
     'format_topics' => 2026100500,
-    'theme_educare' => 2026120906,
+    'theme_educare' => 2026120907,
 ];

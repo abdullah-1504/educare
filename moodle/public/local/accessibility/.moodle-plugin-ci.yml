@@ -1,0 +1,5 @@
+# The widgets/ directory (a subplugin type kept declared in db/subplugins.json so 2.x widget
+# plugins can still be uninstalled cleanly) is not checked.
+filter:
+  notPaths:
+    - '#^widgets/#'

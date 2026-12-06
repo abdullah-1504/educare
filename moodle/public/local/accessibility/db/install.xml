@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="local/accessibility/db" VERSION="20230505" COMMENT="XMLDB file for Moodle local/accessibility"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
+>
+  <TABLES>
+    <TABLE NAME="local_accessibility_widgets" COMMENT="Enabled accessibility widgets">
+      <FIELDS>
+        <FIELD NAME="id" SEQUENCE="true" TYPE="int" LENGTH="11" NOTNULL="true" />
+        <FIELD NAME="name" SEQUENCE="false" TYPE="char" LENGTH="255" NOTNULL="true" />
+        <FIELD NAME="enabled" SEQUENCE="false" TYPE="int" LENGTH="1" NOTNULL="true" />
+        <FIELD NAME="sequence" SEQUENCE="false" TYPE="int" LENGTH="11" NOTNULL="true" />
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="pk_id" TYPE="primary" FIELDS="id" />
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="idx_name" UNIQUE="true" FIELDS="name" />
+        <INDEX NAME="idx_sequence" UNIQUE="false" FIELDS="sequence" />
+      </INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>

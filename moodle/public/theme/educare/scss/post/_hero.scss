@@ -199,7 +199,7 @@ $edu-banner-stripe: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 
 .edu-banner__eyebrow {
     margin: 0 0 $edu-space-2;
-    font-size: .6875rem;
+    font-size: .875rem;
     font-weight: $edu-weight-bold;
     letter-spacing: $edu-eyebrow-tracking;
     line-height: $edu-line-height-tight;
@@ -209,16 +209,31 @@ $edu-banner-stripe: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 
 .edu-banner__name {
     margin: 0;
-    font-size: 1.25rem;
+    font-size: 1.875rem;
     font-weight: $edu-weight-bold;
     line-height: $edu-line-height-tight;
 }
 
 .edu-banner__sub {
     margin: $edu-space-1 0 0;
-    font-size: $edu-font-size-sm;
+    font-size: 1.25rem;
     line-height: $edu-line-height-tight;
     color: $edu-on-brand-muted;  // 9.4:1 on brand-deep, 7.5:1 on brand-strong.
+}
+
+// On a phone the card is narrower: the words step down a little so the tagline stays on one line.
+@include media-breakpoint-down(sm) {
+    .edu-banner__eyebrow {
+        font-size: .75rem;
+    }
+
+    .edu-banner__name {
+        font-size: 1.5rem;
+    }
+
+    .edu-banner__sub {
+        font-size: 1.0625rem;
+    }
 }
 
 .edu-continue__body {

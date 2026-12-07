@@ -18,7 +18,8 @@
     @template theme_educare/header_dashboard
 
     The dashboard header: a welcome on a teal band, then the learner's next step in the program, the course
-    to continue (learners outside the program) or the role card (everyone else). The figures and the rest
+    to continue (learners outside the program) or the role card (everyone else), which opens with the Learning Hub
+    banner for the program course (theme_educare/program_banner). The figures and the rest
     of the Program home follow in the page content (theme_educare/program_home, theme_educare/glance).
 
     Example context (json):
@@ -105,9 +106,12 @@
 
             {{#rolecard}}
             <section class="edu-continue edu-rolecard" aria-labelledby="edu-rolecard-title">
+                {{#banner}}{{> theme_educare/program_banner }}{{/banner}}
+                {{^banner}}
                 {{#image}}
                 <div class="edu-continue__art" style="background-image: url('{{{image}}}');" aria-hidden="true"></div>
                 {{/image}}
+                {{/banner}}
                 <div class="edu-continue__body">
                     <p class="edu-continue__eyebrow">{{#str}}yourrole, theme_educare{{/str}} <span aria-hidden="true">·</span> {{rolelabel}}</p>
                     <h2 class="edu-continue__title" id="edu-rolecard-title">

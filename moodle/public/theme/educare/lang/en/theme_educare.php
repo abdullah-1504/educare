@@ -122,6 +122,7 @@ $string['abouturl'] = 'About the program: address';
 $string['abouturl_desc'] = 'Where "About the program" on the login page leads. Leave empty for the site\'s front page.';
 $string['accessibilitybutton'] = 'Accessibility';
 $string['accessibilitystatement'] = 'Accessibility statement';
+$string['bannertagline'] = 'Strengthening the BD3 sector';
 $string['brandname'] = 'Black Opportunity';
 $string['brandsub'] = 'Learning Hub';
 $string['loginfirsttime'] = 'First time here? Your invitation email has everything you need.';

@@ -122,6 +122,7 @@ $string['abouturl'] = 'À propos du programme : adresse';
 $string['abouturl_desc'] = 'Page ouverte par « À propos du programme » sur la page de connexion. Laissez vide pour la page d\'accueil du site.';
 $string['accessibilitybutton'] = 'Accessibilité';
 $string['accessibilitystatement'] = 'Déclaration d\'accessibilité';
+$string['bannertagline'] = 'Renforcer le secteur BD3';
 $string['brandname'] = 'Black Opportunity';
 $string['brandsub'] = 'Centre d\'apprentissage';
 $string['loginfirsttime'] = 'Première visite ? Votre courriel d\'invitation contient tout ce dont vous avez besoin.';

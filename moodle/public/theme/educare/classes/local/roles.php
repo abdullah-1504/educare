@@ -311,7 +311,15 @@ class roles {
             $card['name'] = format_string($course->fullname, true, ['context' => $context]);
             $card['url'] = (new moodle_url('/course/view.php', ['id' => $course->id]))->out(false);
             $card['category'] = learning::category_name($course);
-            $card['image'] = learning::course_image($course);
+            // The program course shows the Learning Hub banner (theme_educare/program_banner) unless it has an image of
+            // its own; any other course shows its image or generated artwork.
+            $program = learning::program_course();
+            if ($program && (int) $program->id === (int) $course->id
+                    && !\core_course\external\course_summary_exporter::get_course_image($course)) {
+                $card['banner'] = true;
+            } else {
+                $card['image'] = learning::course_image($course);
+            }
         } else {
             $card['name'] = format_string(get_site()->fullname);
         }

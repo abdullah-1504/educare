@@ -165,6 +165,62 @@
     background-position: center;
 }
 
+// The Learning Hub banner (templates/program_banner.mustache): the tagline and name on deep teal, a diamond pattern
+// that fades in towards the right, and a kente-inspired stripe along the foot.
+$edu-banner-diamonds: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cg fill='none' stroke='%23ffffff'%3E%3Cpath d='M18 1 35 18 18 35 1 18Z' stroke-opacity='.14'/%3E%3Cpath d='M18 10 26 18 18 26 10 18Z' stroke-opacity='.09'/%3E%3C/g%3E%3C/svg%3E";
+$edu-banner-stripe: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14'%3E%3Crect width='120' height='14' fill='%232b1d16'/%3E%3Cg transform='translate(0 2)'%3E%3Crect x='2' width='16' height='10' fill='%23c2410c'/%3E%3Crect x='21' width='3' height='10' fill='%23f3e7cf'/%3E%3Crect x='26' width='3' height='10' fill='%23f3e7cf'/%3E%3Crect x='32' width='16' height='10' fill='%23d99a2b'/%3E%3Crect x='51' width='4' height='10' fill='%238fb8b0'/%3E%3Crect x='58' width='16' height='10' fill='%231f6f6c'/%3E%3Crect x='77' width='3' height='10' fill='%23f3e7cf'/%3E%3Crect x='83' width='16' height='10' fill='%23c2410c'/%3E%3Crect x='102' width='4' height='10' fill='%23d99a2b'/%3E%3Crect x='109' width='9' height='10' fill='%231f6f6c'/%3E%3C/g%3E%3C/svg%3E";
+
+.edu-banner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    aspect-ratio: 16 / 6;
+    padding: $edu-space-4 $edu-space-5 calc(#{$edu-space-4} + .875rem);
+    background-color: $edu-brand-deep;
+    background-image:
+        linear-gradient(90deg, $edu-brand-deep 25%, rgba($edu-brand-deep, 0) 80%),
+        url($edu-banner-diamonds),
+        linear-gradient(135deg, $edu-brand-deep, $edu-brand-strong);
+    background-position: 0 0, right top, 0 0;
+    color: #fff;
+
+    // The stripe.
+    &::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: .875rem;
+        background: url($edu-banner-stripe) repeat-x left center / auto 100%;
+    }
+}
+
+.edu-banner__eyebrow {
+    margin: 0 0 $edu-space-2;
+    font-size: .6875rem;
+    font-weight: $edu-weight-bold;
+    letter-spacing: $edu-eyebrow-tracking;
+    line-height: $edu-line-height-tight;
+    text-transform: uppercase;
+    color: $edu-accent-soft;  // 7.6:1 on brand-deep, 6.0:1 on brand-strong.
+}
+
+.edu-banner__name {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: $edu-weight-bold;
+    line-height: $edu-line-height-tight;
+}
+
+.edu-banner__sub {
+    margin: $edu-space-1 0 0;
+    font-size: $edu-font-size-sm;
+    line-height: $edu-line-height-tight;
+    color: $edu-on-brand-muted;  // 9.4:1 on brand-deep, 7.5:1 on brand-strong.
+}
+
 .edu-continue__body {
     padding: $edu-space-5;
 }
